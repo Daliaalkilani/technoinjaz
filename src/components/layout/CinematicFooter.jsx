@@ -466,6 +466,9 @@ export function CinematicFooter() {
               <MagneticButton as={Link} href="/" prefetch={true} className="footer-glass-pill footer-pill-secondary">
                 {t.footer?.home || t.nav.home}
               </MagneticButton>
+              <MagneticButton as={Link} href="/services" prefetch={true} className="footer-glass-pill footer-pill-secondary">
+                {t.nav?.services || (lang === 'en' ? 'Services' : 'الخدمات')}
+              </MagneticButton>
               <MagneticButton as={Link} href="/articles" prefetch={true} className="footer-glass-pill footer-pill-secondary">
                 {t.footer?.articles || t.nav.articles}
               </MagneticButton>

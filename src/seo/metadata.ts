@@ -46,8 +46,8 @@ export function buildRootMetadata(lang: Lang = 'ar'): Metadata {
           template: '%s | تكنو إنجاز | Techno Enjaz'
         },
     description: en
-      ? 'Techno Enjaz is an engineering office building AI systems, cloud solutions, automation and IoT — real, documented projects delivered from Hama, Syria.'
-      : 'تكنو إنجاز: مكتب هندسي يطوّر أنظمة ذكاء اصطناعي، حلولاً سحابية، وأتمتة وإنترنت أشياء — مشاريع حقيقية موثقة بخبرة تنفيذية من حماة، سوريا.',
+      ? 'Techno Enjaz builds websites, accounting software and ERP, mobile apps, AI and IoT systems for companies in Saudi Arabia and the Gulf — real, documented projects delivered remotely from Hama, Syria.'
+      : 'تكنو إنجاز: شركة برمجة ومكتب هندسي يصمم المواقع وبرامج المحاسبة وتطبيقات الجوال وأنظمة الذكاء الاصطناعي وإنترنت الأشياء للشركات في السعودية والخليج — مشاريع حقيقية موثقة، نعمل عن بُعد من حماة، سوريا.',
 
     applicationName: en ? 'Techno Enjaz' : 'تكنو إنجاز',
     creator: 'داليا الكيلاني و روان هبهاب (Dalia Alkilani & Rawan Habhab)',

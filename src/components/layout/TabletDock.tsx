@@ -11,7 +11,7 @@ import {
   type MotionValue,
   type SpringOptions
 } from 'framer-motion';
-import { Home, FolderGit2, Video, BookOpen, HelpCircle, Users, Send } from 'lucide-react';
+import { Home, Briefcase, FolderGit2, Video, BookOpen, HelpCircle, Users, Send } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useThemeLanguage } from '@/context/ThemeLanguageContext';
 import './TabletDock.css';
@@ -33,7 +33,7 @@ export interface TabletDockProps {
   activeIndex: number;
 }
 
-const ICONS: LucideIcon[] = [Home, FolderGit2, Video, BookOpen, HelpCircle, Users, Send];
+const ICONS: LucideIcon[] = [Home, Briefcase, FolderGit2, Video, BookOpen, HelpCircle, Users, Send];
 
 const BASE_SIZE = 46;
 const MAGNIFICATION = 74;

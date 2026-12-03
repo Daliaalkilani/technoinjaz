@@ -9,6 +9,7 @@ export interface ProjectTranslation {
 export interface Translations {
   nav: {
     home: string;
+    services: string;
     projects: string;
     videos: string;
     articles: string;
@@ -134,6 +135,7 @@ export const translations: Record<'ar' | 'en', Translations> = {
   ar: {
     nav: {
       home: 'الرئيسية',
+      services: 'الخدمات',
       projects: 'المشاريع',
       videos: 'الفيديوهات',
       articles: 'المقالات',
@@ -350,6 +352,7 @@ export const translations: Record<'ar' | 'en', Translations> = {
   en: {
     nav: {
       home: 'Home',
+      services: 'Services',
       projects: 'Projects',
       videos: 'Videos',
       articles: 'Articles',

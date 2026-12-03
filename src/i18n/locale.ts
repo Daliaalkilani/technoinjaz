@@ -11,6 +11,7 @@ export const EN_PREFIX = '/en';
 const PAGE_SEGMENTS = new Set([
   '',
   'projects',
+  'services',
   'articles',
   'videos',
   'library',

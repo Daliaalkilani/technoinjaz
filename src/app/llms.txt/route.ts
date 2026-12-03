@@ -5,6 +5,7 @@ import { videosList } from '@/data/videosData';
 import { teamMembers as team } from '@/data/teamData';
 import { ORG, absoluteUrl } from '@/config/site';
 import { plainNameEn } from '@/seo/team';
+import { SERVICES, SERVED_COUNTRIES } from '@/data/servicesData';
 
 export const dynamic = 'force-static';
 
@@ -19,9 +20,14 @@ export async function GET() {
 ## Identity
 - Website: ${absoluteUrl('/')}
 - Location: ${ORG.address.addressLocality}, ${ORG.address.addressCountry}
+- Serves (remotely): ${SERVED_COUNTRIES.map((c) => c.en).join(', ')}
 - Phone: ${ORG.telephone}
 - Email: ${ORG.email}
 - Instagram: ${ORG.instagram}
+
+## Services (الخدمات)
+- [كل الخدمات](${absoluteUrl('/services')})
+${SERVICES.map((svc) => `- [${svc.name.ar} — ${svc.name.en}](${absoluteUrl('/services/' + svc.slug)}): ${svc.metaDescription.ar}`).join('\n')}
 
 ## Main Sections
 - [الرئيسية](${absoluteUrl('/')})
@@ -86,6 +92,8 @@ export async function GET() {
   text += `
 ## English Version
 - [Home](${absoluteUrl('/en')})
+- [Services](${absoluteUrl('/en/services')})
+${SERVICES.map((svc) => `  - [${svc.name.en}](${absoluteUrl('/en/services/' + svc.slug)}): ${svc.metaDescription.en}`).join('\n')}
 - [Engineering Projects](${absoluteUrl('/en/projects')})
 - [Engineering Blog](${absoluteUrl('/en/articles')})
 - [Live Projects & Videos](${absoluteUrl('/en/videos')})
