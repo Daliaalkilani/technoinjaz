@@ -12,6 +12,7 @@
     "lint": "oxlint",
     "typecheck": "tsc --noEmit",
     "verify": "node scripts/verify-site.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

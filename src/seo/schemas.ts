@@ -136,7 +136,13 @@ export function organization(lang: Lang = 'ar') {
     logo: ORG.logo,
     telephone: ORG.telephone,
     email: ORG.email,
-    sameAs: [ORG.instagram],
+    sameAs: [...ORG.sameAs],
+    slogan: en ? 'Transforming ideas into reality' : 'نحول الأفكار إلى واقع',
+    // Topics the entity is known for: helps Google's Knowledge Graph and AI answer
+    // engines match the company to "who builds X in Saudi Arabia" questions.
+    knowsAbout: en
+      ? ['Website design', 'E-commerce development', 'Accounting software', 'ERP systems', 'E-invoicing (ZATCA)', 'Mobile app development', 'Flutter', 'Custom business software', 'Staff software training', 'Artificial intelligence', 'WhatsApp chatbots', 'Computer vision', 'Internet of Things', 'Embedded systems', 'Industrial automation']
+      : ['تصميم المواقع', 'برمجة المتاجر الإلكترونية', 'برامج المحاسبة', 'أنظمة ERP', 'الفوترة الإلكترونية', 'برمجة تطبيقات الجوال', 'Flutter', 'البرمجيات المخصصة للشركات', 'تدريب الموظفين على الأنظمة', 'الذكاء الاصطناعي', 'شات بوت واتساب', 'الرؤية الحاسوبية', 'إنترنت الأشياء', 'الأنظمة المدمجة', 'الأتمتة الصناعية'],
     founder: abdulghaniPersonSchema(lang),
     contactPoint: {
       '@type': 'ContactPoint',

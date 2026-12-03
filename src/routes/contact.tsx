@@ -8,11 +8,11 @@ import type { Lang } from '@/i18n/locale';
 export const contactMetadata = (lang: Lang): Metadata =>
   pageMetadata({
     lang,
-    title: lang === 'en' ? 'Contact Us & Consult Our Engineering Team' : 'اتصل بنا واستشر فريقنا الهندسي',
+    title: lang === 'en' ? 'Request a Quote: Website, App or Accounting Software' : 'اطلب عرض سعر لموقعك أو تطبيقك أو برنامج المحاسبة',
     description:
       lang === 'en'
-        ? 'Talk directly with Techno Enjaz engineers about your project: AI consulting, computer vision and robotics, and cloud solutions. Fill in the contact form and we reply within one business day.'
-        : 'تواصل مباشرة مع مهندسي تكنو إنجاز لمناقشة مشروعك: استشارات ذكاء اصطناعي، رؤية حاسوبية وروبوتات، وحلول سحابية. املأ نموذج التواصل وسنرد عليك خلال يوم عمل واحد.',
+        ? 'Talk to Techno Enjaz engineers about your website, mobile app, accounting/ERP system or custom software. Companies in Saudi Arabia and the Gulf: free discovery call, reply within one business day.'
+        : 'تواصل مع مهندسي تكنو إنجاز بخصوص موقعك أو تطبيق الجوال أو برنامج المحاسبة أو نظامك الخاص. للشركات في السعودية والخليج: جلسة تحليل مجانية ورد خلال يوم عمل واحد.',
     path: '/contact'
   });
 

@@ -1,0 +1,62 @@
+// Maps articles and projects to the service page they support, so every article and
+// project page links to one money page (/services/<slug>) with descriptive anchor text.
+// New articles fall back to keyword matching on their category, tags and title.
+
+import { SERVICES, type ServiceItem } from '@/data/servicesData';
+
+const ARTICLE_SERVICE: Record<string, string> = {
+  'digital-twin': 'iot-embedded-systems',
+  'affective-computing': 'ai-solutions',
+  'emotion-aware-recommendation': 'ai-solutions',
+  'model-context-protocol-mcp': 'ai-solutions',
+  'next-token-prediction': 'ai-solutions',
+  '5g-iot': 'iot-embedded-systems',
+  'facial-expression-recognition-ai': 'ai-solutions',
+  'internet-of-things-iot': 'iot-embedded-systems',
+  'embedded-serial-protocols': 'iot-embedded-systems',
+  'ai-image-classification': 'ai-solutions',
+  '5g-nr-radio-architecture': 'iot-embedded-systems',
+  'smart-ai-ride-pooling': 'ai-solutions',
+  'ai-agent-benchmark-zeros-vs-opens': 'ai-solutions'
+};
+
+const PROJECT_CATEGORY_SERVICE: Record<string, string> = {
+  web: 'website-design',
+  mobile: 'mobile-app-development',
+  ai: 'ai-solutions',
+  vision: 'ai-solutions',
+  systems: 'iot-embedded-systems'
+};
+
+// Order matters: the most specific intent first.
+const KEYWORD_SERVICE: [RegExp, string][] = [
+  [/محاسب|فاتور|فوترة|ERP|زاتكا|ZATCA|نقاط البيع|accounting|invoice/i, 'accounting-software'],
+  [/تطبيق(?:ات)? (?:ال)?جوال|موبايل|أندرويد|آيفون|Flutter|mobile app|android|ios/i, 'mobile-app-development'],
+  [/موقع|مواقع|متجر|ويب|SEO|سيو|website|e-?commerce|web/i, 'website-design'],
+  [/تدريب|برنامج خاص|برمجيات مخصصة|أتمتة|custom software|training/i, 'custom-software'],
+  [/إنترنت الأشياء|مدمج|أردوينو|PLC|حساس|5G|IoT|embedded|arduino/i, 'iot-embedded-systems'],
+  [/ذكاء|رؤية حاسوبية|شات ?بوت|تعلم آلي|AI|chatbot|vision|LLM/i, 'ai-solutions']
+];
+
+const bySlug = (slug?: string) => (slug ? SERVICES.find((s) => s.slug === slug) : undefined);
+
+function byKeywords(text: string): ServiceItem | undefined {
+  for (const [re, slug] of KEYWORD_SERVICE) if (re.test(text)) return bySlug(slug);
+  return undefined;
+}
+
+export function serviceForArticle(a: { slug: string; title?: string; category?: string; tags?: string[] }): ServiceItem {
+  return (
+    bySlug(ARTICLE_SERVICE[a.slug]) ??
+    byKeywords([a.category, a.title, ...(a.tags ?? [])].filter(Boolean).join(' ')) ??
+    bySlug('custom-software')!
+  );
+}
+
+export function serviceForProject(p: { slug: string; category?: string }): ServiceItem {
+  return (
+    SERVICES.find((s) => s.relatedProjects.includes(p.slug)) ??
+    bySlug(PROJECT_CATEGORY_SERVICE[p.category ?? '']) ??
+    bySlug('custom-software')!
+  );
+}

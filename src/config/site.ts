@@ -11,14 +11,22 @@ export const ORG = {
   email: 'info@technoenjaz.com',
   instagram: 'https://instagram.com/TECHNO_ENJAZ',
   whatsapp: 'https://wa.me/963958794195',
+  /** Official profiles of the company (Organization.sameAs). Add the Google Business
+   *  Profile, LinkedIn company page and Gulf directory listings here once they exist:
+   *  matching profiles are how Google and AI answer engines confirm the entity. */
+  sameAs: [
+    'https://instagram.com/TECHNO_ENJAZ',
+    'https://www.facebook.com/profile.php?id=100094977108171'
+  ],
   address: {
-    streetAddress: 'طريق دمشق - حماة',
+    // Same address as the contact page, FAQ and Google Business Profile (owner, 2026-12-03).
+    streetAddress: 'ساحة العاصي، بناء الخاني، بجوار أفران السلام، الطابق الرابع',
     addressLocality: 'حماة',
     addressRegion: 'حماة',
     addressCountry: 'SY',
   },
   addressEn: {
-    streetAddress: 'Damascus–Hama Road',
+    streetAddress: 'Al-Assi Square, Al-Khani Building, next to Al-Salam Bakeries, 4th Floor',
     addressLocality: 'Hama',
     addressRegion: 'Hama Governorate'
   },

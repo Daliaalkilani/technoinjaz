@@ -16,7 +16,7 @@
   const LOADER_TEMPLATE = `<div id="te-loader" data-phase="idle">
     <canvas id="space" aria-hidden="true"></canvas>
     <div class="ambient" aria-hidden="true"></div>
-    <main class="loader-container">
+    <div class="loader-container">
       <div class="stage" id="stage">
         <div class="orbit-system" aria-hidden="true">
           <svg class="orbit-static" viewBox="0 0 400 400">
@@ -70,7 +70,7 @@
         </div>
       </div>
       <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
-    </main>
+    </div>
   </div>`;
 
   const loaderHost = document.documentElement;

@@ -50,6 +50,17 @@
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
+.initial-kicker {
+  display: block;
+  margin: 0 auto 0.6rem;
+  max-width: 34ch;
+  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.88);
+}
+
 /* Expanded Content Overlay */
 .expanded-overlay-wrapper {
   display: flex;

@@ -16,7 +16,8 @@ export function languageAlternates(path: string) {
   return { ar, en: absoluteUrl(localePath('en', path)), 'x-default': ar };
 }
 
-const OG_LOCALE = { ar: 'ar_SY', en: 'en_US' } as const;
+// ar_AR = Arabic for all regions (the site targets Saudi Arabia and the Gulf, not one country).
+const OG_LOCALE = { ar: 'ar_AR', en: 'en_US' } as const;
 const SITE_NAME = { ar: 'تكنو إنجاز | Techno Enjaz', en: 'Techno Enjaz | تكنو إنجاز' } as const;
 
 const OG_IMAGE = {
@@ -38,12 +39,14 @@ export function buildRootMetadata(lang: Lang = 'ar'): Metadata {
     metadataBase: new URL(SITE_URL),
     title: en
       ? {
-          default: 'Techno Enjaz | AI Systems & Engineering Solutions',
+          default: 'Techno Enjaz | Software, Website & App Development Company in Saudi Arabia',
           template: '%s | Techno Enjaz'
         }
       : {
-          default: 'تكنو إنجاز | أنظمة ذكاء اصطناعي وحلول هندسية — Techno Enjaz',
-          template: '%s | تكنو إنجاز | Techno Enjaz'
+          default: 'تكنو إنجاز | شركة برمجة وتصميم مواقع وتطبيقات في السعودية والخليج',
+          // Short suffix: Google cuts titles at ~60 characters, and the old
+          // "| تكنو إنجاز | Techno Enjaz" pushed the keywords of long titles out of view.
+          template: '%s | تكنو إنجاز'
         },
     description: en
       ? 'Techno Enjaz builds websites, accounting software and ERP, mobile apps, AI and IoT systems for companies in Saudi Arabia and the Gulf — real, documented projects delivered remotely from Hama, Syria.'

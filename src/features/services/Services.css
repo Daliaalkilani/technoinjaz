@@ -366,3 +366,18 @@
     transform: none;
   }
 }
+
+/* Home page services block (src/features/home/HomeServicesSection.tsx) */
+.svc-home {
+  padding-top: 64px;
+  padding-bottom: 48px;
+}
+.svc-home .svc-lead {
+  max-width: 820px;
+  margin-bottom: 28px;
+}
+.svc-home-all {
+  display: flex;
+  justify-content: center;
+  margin: 28px 0 0;
+}

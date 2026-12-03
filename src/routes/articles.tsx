@@ -11,6 +11,8 @@ import { pageMetadata } from '@/seo/metadata';
 import { JsonLd } from '@/seo/JsonLd';
 import { webPage, itemList, blogPosting, breadcrumb, qaSchema } from '@/seo/schemas';
 import { localizeHtmlLinks, type Lang } from '@/i18n/locale';
+import { RelatedServiceCallout } from '@/features/services/RelatedServiceCallout';
+import { serviceForArticle } from '@/features/services/relatedService';
 
 export const articleParams = () => getAllArticles().map((a) => ({ slug: a.slug }));
 
@@ -94,7 +96,12 @@ export async function ArticleRoute({ lang, slug }: { lang: Lang; slug: string })
           toc={toc}
           tocEn={mdEn ? toc : null}
           related={related}
-          qa={<ContentQA items={qaItems} title="الأسئلة الشائعة حول المقال"  titleEn="Frequently Asked Questions" />}
+          qa={
+            <>
+              <RelatedServiceCallout lang={lang} service={serviceForArticle(article)} />
+              <ContentQA items={qaItems} title="الأسئلة الشائعة حول المقال"  titleEn="Frequently Asked Questions" />
+            </>
+          }
         >
           <ArticleBody html={bodyHtml} htmlEn={mdEn ? bodyHtml : null} />
         </ArticleDetailView>
