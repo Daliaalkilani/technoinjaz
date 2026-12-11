@@ -17,7 +17,7 @@ export const homeMetadata = (lang: Lang): Metadata =>
         : 'تكنو إنجاز | أنظمة ذكاء اصطناعي وحلول هندسية — Techno Enjaz',
     description:
       lang === 'en'
-        ? 'Techno Enjaz is an engineering office building AI systems, cloud solutions, automation and IoT — real, documented projects delivered with hands-on expertise from Hama, Syria.'
+        ? 'Techno Enjaz is an engineering office in Hama, Syria building AI systems, cloud solutions, automation and IoT — with real, documented projects.'
         : 'تكنو إنجاز: مكتب هندسي يطوّر أنظمة ذكاء اصطناعي، حلولاً سحابية، وأتمتة وإنترنت أشياء — مشاريع حقيقية موثقة بخبرة تنفيذية من حماة، سوريا.',
     path: '/',
     absoluteTitle: true

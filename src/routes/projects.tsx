@@ -26,8 +26,8 @@ export const projectsMetadata = (lang: Lang): Metadata =>
     title: lang === 'en' ? 'Engineering Projects' : 'المشاريع الهندسية',
     description:
       lang === 'en'
-        ? 'Explore projects delivered by Techno Enjaz: AI systems, computer vision, robotics and cloud platforms — real applied prototypes with full technical details and footage from the actual build.'
-        : 'استعرض مشاريع تكنو إنجاز المنفذة: أنظمة ذكاء اصطناعي، رؤية حاسوبية، روبوتات، وأنظمة سحابية — نماذج تطبيقية حقيقية بتفاصيل تقنية كاملة ولقطات من التنفيذ الفعلي.',
+        ? 'Explore Techno Enjaz projects: AI systems, computer vision, robotics and cloud platforms — real applied prototypes with full technical details.'
+        : 'استعرض مشاريع تكنو إنجاز: أنظمة ذكاء اصطناعي، رؤية حاسوبية، روبوتات، وأنظمة سحابية — نماذج تطبيقية حقيقية بتفاصيل تقنية كاملة ولقطات من التنفيذ.',
     path: '/projects'
   });
 

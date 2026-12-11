@@ -12,8 +12,8 @@ export const faqMetadata = (lang: Lang): Metadata =>
     title: lang === 'en' ? 'Frequently Asked Questions' : 'الأسئلة الشائعة',
     description:
       lang === 'en'
-        ? 'Detailed answers about Techno Enjaz engineering services: how we work, delivery time, pricing, applied prototypes and post-delivery technical support — everything to know before starting your project.'
-        : 'إجابات شاملة ومفصلة عن الخدمات الهندسية في تكنو إنجاز: آلية العمل، مدة التنفيذ، الأسعار، النماذج التطبيقية، وشروط الدعم التقني بعد التسليم — كل ما تحتاج معرفته قبل بدء مشروعك.',
+        ? 'Detailed answers on Techno Enjaz engineering services: how we work, delivery time, pricing, applied prototypes and post-delivery support.'
+        : 'إجابات مفصلة عن الخدمات الهندسية في تكنو إنجاز: آلية العمل، مدة التنفيذ، الأسعار، النماذج التطبيقية، والدعم التقني بعد التسليم — ما تحتاجه قبل بدء مشروعك.',
     path: '/faq'
   });
 

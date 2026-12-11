@@ -11,7 +11,7 @@ export const contactMetadata = (lang: Lang): Metadata =>
     title: lang === 'en' ? 'Contact Us & Consult Our Engineering Team' : 'اتصل بنا واستشر فريقنا الهندسي',
     description:
       lang === 'en'
-        ? 'Talk directly with Techno Enjaz engineers about your project: AI consulting, computer vision and robotics, and cloud solutions. Fill in the contact form and we reply within one business day.'
+        ? 'Talk directly with Techno Enjaz engineers about AI consulting, computer vision, robotics and cloud solutions — we reply within one business day.'
         : 'تواصل مباشرة مع مهندسي تكنو إنجاز لمناقشة مشروعك: استشارات ذكاء اصطناعي، رؤية حاسوبية وروبوتات، وحلول سحابية. املأ نموذج التواصل وسنرد عليك خلال يوم عمل واحد.',
     path: '/contact'
   });

@@ -6,7 +6,7 @@ import type { Lang } from '@/i18n/locale';
 export const libraryMetadata = (lang: Lang): Metadata =>
   pageMetadata({
     lang,
-    title: lang === 'en' ? 'Interactive Library of Engineering Reports' : 'المكتبة التفاعلية للتقارير الهندسية',
+    title: lang === 'en' ? 'Interactive Library of Engineering Reports' : 'المكتبة الهندسية التفاعلية',
     description:
       lang === 'en'
         ? 'Browse Techno Enjaz engineering curricula and documentation reports with interactive 3D page-flipping.'

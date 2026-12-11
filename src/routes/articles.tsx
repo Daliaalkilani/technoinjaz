@@ -20,7 +20,7 @@ export const articlesMetadata = (lang: Lang): Metadata =>
     title: lang === 'en' ? 'Engineering Blog' : 'المدونة الهندسية',
     description:
       lang === 'en'
-        ? 'Read the latest in-depth engineering articles on artificial intelligence, the Internet of Things and modern software systems, written by the Techno Enjaz team.'
+        ? 'Read in-depth engineering articles on artificial intelligence, the Internet of Things and modern software systems, written by the Techno Enjaz team.'
         : 'استكشف أحدث المقالات الهندسية المتخصصة في الذكاء الاصطناعي، إنترنت الأشياء، وبناء الأنظمة البرمجية الحديثة الصادرة عن فريق تكنو إنجاز.',
     path: '/articles'
   });

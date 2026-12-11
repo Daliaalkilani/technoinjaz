@@ -9,12 +9,12 @@ const TEXT = {
   ar: {
     title: 'سياسة الخصوصية',
     description:
-      'سياسة الخصوصية في تكنو إنجاز: ما البيانات التي نجمعها عبر نموذج التواصل والنشرة البريدية، وكيف نحفظها بأمان، واستخدام التخزين المحلي للتفضيلات، دون تتبع أو بيع للبيانات.'
+      'سياسة الخصوصية في تكنو إنجاز: البيانات التي نجمعها عبر نموذج التواصل والنشرة البريدية، وكيف نحفظها بأمان، واستخدام التخزين المحلي — دون تتبع أو بيع للبيانات.'
   },
   en: {
     title: 'Privacy Policy',
     description:
-      'Techno Enjaz privacy policy: what data we collect through the contact form and newsletter, how we store it securely, and how local storage keeps your preferences — no tracking and no selling of data.'
+      'Techno Enjaz privacy policy: data collected via the contact form and newsletter, how we store it securely and local storage use — no data selling.'
   }
 } as const;
 
