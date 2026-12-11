@@ -50,7 +50,7 @@ export function RootDocument({ lang, children }: { lang: Lang; children: React.R
           }}
         />
         <link rel="stylesheet" href="/fonts/readex-pro.css" />
-        <link rel="alternate" type="application/rss+xml" title="تكنو إنجاز — المقالات الهندسية" href="/feed.xml" hrefLang="ar" />
+        <link rel="alternate" type="application/rss+xml" title="تكنو إنجاز — المقالات الهندسية" href="/feed.xml" />
         <style dangerouslySetInnerHTML={{ __html: 'html[data-skip-loader] #te-loader{display:none!important;}' }} />
         {/* Rocket artwork: start downloading in parallel with the HTML itself. On slow
             connections the loader background would otherwise sit as a plain dark box

@@ -795,4 +795,31 @@ export const ARTICLE_QA: Record<string, QAItem[]> = {
     },
   ],
 
+  'ai-robotics-project-ideas': [
+    { q: 'ما أسهل مشروع أكاديمي في الروبوتات؟', a: 'مشاريع الحساسات البسيطة مثل قياس مستوى الماء بـ Arduino وHC-SR04، لأنها تعلّمك القراءة من الحساس والعرض والاتصال بالهاتف دون ميكانيك معقد.', qEn: 'What is the easiest robotics academic project?', aEn: 'Simple sensor projects such as water-level measurement with Arduino and an HC-SR04, because they teach sensor reading, display and phone connection without complex mechanics.' },
+    { q: 'هل أحتاج كرت شاشة قوي لمشروع رؤية حاسوبية؟', a: 'ليس بالضرورة. يمكن التدريب على Google Colab كما في مشروع حساب السعرات الحرارية، ثم تشغيل نموذج صغير على حاسوب عادي.', qEn: 'Do I need a powerful graphics card for a computer vision project?', aEn: 'Not necessarily. You can train on Google Colab, as in the calorie counting project, then run a small model on an ordinary computer.' },
+    { q: 'هل يمكن أن يجمع المشروع بين البرمجة والإلكترونيات؟', a: 'نعم، وهذا ما تفعله مشاريع مثل الكف الروبوتية والتعرف على لوحات المركبات: رؤية حاسوبية على الحاسوب، ولوحة تحكم تنفذ الحركة.', qEn: 'Can a project combine software and electronics?', aEn: 'Yes, and projects such as the robotic hand and license plate recognition do exactly that: computer vision on the computer, and a controller board that carries out the motion.' },
+    { q: 'كيف أعرض مشروعي أمام اللجنة؟', a: 'اعرض المشكلة أولًا، ثم النظام وهو يعمل، ثم نتائج الاختبار بالأرقام، وأخيرًا حدود النظام وما يمكن تطويره.', qEn: 'How do I present my project to the committee?', aEn: 'Show the problem first, then the working system, then the test results in numbers, and finally the system\'s limits and what could be improved.' },
+  ],
+  'yolo-object-detection-guide': [
+    { q: 'هل أحتاج بطاقة رسوميات لتدريب YOLO؟', a: 'التدريب على المعالج ممكن لكنه بطيء، ويمكنك استخدام Google Colab كما فعلنا في مشروع عداد السعرات.', qEn: 'Do I need a GPU to train YOLO?', aEn: 'Training on a CPU is possible but slow, and you can use Google Colab, as we did in the calorie counter project.' },
+    { q: 'كم صورة أحتاج؟', a: 'يعتمد على عدد الفئات وصعوبتها، والأهم أن تكون الصور متنوعة وتشبه الواقع.', qEn: 'How many images do I need?', aEn: 'It depends on the number of classes and how hard they are; what matters most is that the images are varied and close to real conditions.' },
+    { q: 'ما الفرق بين كشف الأجسام والتصنيف؟', a: 'التصنيف يعطي فئة واحدة للصورة كلها، أما كشف الأجسام فيحدد مكان كل جسم ونوعه داخل الصورة.', qEn: 'What is the difference between object detection and classification?', aEn: 'Classification gives one class for the whole image, while object detection finds the location and type of each object inside the image.' },
+    { q: 'هل يمكن تتبع الأشخاص بين الإطارات؟', a: 'نعم، بإضافة خوارزمية تتبع مثل DeepSORT فوق YOLO، كما في مشروع تتبع الحضور.', qEn: 'Can people be tracked across frames?', aEn: 'Yes, by adding a tracking algorithm such as DeepSORT on top of YOLO, as in the presence tracking project.' },
+  ],
+  'face-recognition-attendance-system': [
+    { q: 'هل يمكن خداع نظام الحضور بصورة؟', a: 'النظام بدون كشف انتحال قد يقبل صورة واضحة للشخص، ولذلك نضيف فحوصات الرمش والعمق والنسيج.', qEn: 'Can an attendance system be fooled with a photo?', aEn: 'A system without anti-spoofing may accept a clear photo of the person, which is why we add blink, depth and texture checks.' },
+    { q: 'ما الفرق بين كشف الوجه والتعرف عليه؟', a: 'الكشف يحدد مكان الوجه في الصورة، والتعرف يحدد صاحب هذا الوجه.', qEn: 'What is the difference between face detection and face recognition?', aEn: 'Detection finds where the face is in the image, and recognition identifies whose face it is.' },
+    { q: 'هل يعمل النظام على عدة قاعات؟', a: 'يمكن تصميمه لذلك، ونظام الحضور مع كشف الانتحال يدعم شاشة تعرف مباشرة لحتى أربع قاعات.', qEn: 'Can the system work across several rooms?', aEn: 'It can be designed to, and the anti-spoofing attendance system supports a live recognition screen for up to four rooms.' },
+  ],
+  'arduino-vs-esp32': [
+    { q: 'هل يمكن برمجة ESP32 من Arduino IDE؟', a: 'نعم، بعد إضافة حزمة لوحات ESP32 يمكنك برمجتها بنفس أسلوب Arduino تقريبًا.', qEn: 'Can the ESP32 be programmed from the Arduino IDE?', aEn: 'Yes. After adding the ESP32 board package, you can program it in much the same way as an Arduino.' },
+    { q: 'هل ESP32 أفضل من Arduino دائمًا؟', a: 'لا، هو أقوى، لكن Arduino أبسط وأنسب لكثير من المشاريع المحلية وللقطع التي تعمل على 5 فولت.', qEn: 'Is the ESP32 always better than the Arduino?', aEn: 'No. It is more powerful, but the Arduino is simpler and better suited to many local projects and to parts that run at 5 V.' },
+    { q: 'أيهما أنسب لمشروع أكاديمي؟', a: 'يعتمد على الفكرة: إذا كانت تحتاج إنترنت أو تطبيقًا يتصل لاسلكيًا فـ ESP32، وإذا كانت تحكمًا محليًا فـ Arduino يكفي.', qEn: 'Which is better for an academic project?', aEn: 'It depends on the idea: if it needs the internet or a wirelessly connected app, choose the ESP32; if it is local control, an Arduino is enough.' },
+  ],
+  'arduino-projects-for-beginners': [
+    { q: 'هل أحتاج خبرة برمجة قبل Arduino؟', a: 'لا، المشاريع الأولى بسيطة جدًا وتتعلم البرمجة معها خطوة خطوة.', qEn: 'Do I need programming experience before Arduino?', aEn: 'No. The first projects are very simple, and you learn programming along with them step by step.' },
+    { q: 'ما الفرق بين Arduino Uno وArduino Nano؟', a: 'الاثنتان من نفس العائلة، وNano أصغر حجمًا وتناسب المشاريع التي تحتاج مساحة صغيرة.', qEn: 'What is the difference between the Arduino Uno and the Arduino Nano?', aEn: 'Both are from the same family; the Nano is smaller and suits projects with little space.' },
+    { q: 'هل أبدأ بـ Arduino أم ESP32؟', a: 'للبداية Arduino Uno أسهل، وعندما يحتاج مشروعك Wi-Fi انتقل إلى ESP32. اقرأ [مقارنتنا بين Arduino وESP32](/articles/arduino-vs-esp32) للتفاصيل.', qEn: 'Should I start with Arduino or ESP32?', aEn: 'The Arduino Uno is easier to start with, and when your project needs Wi-Fi you can move to the ESP32. Read our [Arduino vs ESP32 comparison](/en/articles/arduino-vs-esp32) for details.' },
+  ],
 };
