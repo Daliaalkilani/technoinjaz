@@ -51,9 +51,17 @@ const nextConfig: NextConfig = {
       { source: '/en/403', destination: '/en/access-denied', permanent: false },
       { source: '/en/access-error', destination: '/en/access-denied', permanent: false },
       { source: '/en/projects/military-war-robot-ai', destination: '/en/projects/remote-controlled-ground-robot', permanent: true },
-      // The team lives on the About page (profiles are /team/<id>).
-      { source: '/team', destination: '/about', permanent: false },
-      { source: '/en/team', destination: '/en/about', permanent: false }
+      // The team lives on the About page (profiles are /team/<id>) — permanent move.
+      // statusCode: 301 (not permanent: true) so crawlers see a 301, which is what the
+      // indexing diagnosis asked for; Next otherwise answers 308.
+      { source: '/team', destination: '/about', statusCode: 301 },
+      { source: '/en/team', destination: '/en/about', statusCode: 301 },
+      // There is no /services page: the closest real page is the projects index, where
+      // every service we sell is documented. 301 instead of a soft-404.
+      { source: '/services', destination: '/projects', statusCode: 301 },
+      { source: '/services/:path*', destination: '/projects', statusCode: 301 },
+      { source: '/en/services', destination: '/en/projects', statusCode: 301 },
+      { source: '/en/services/:path*', destination: '/en/projects', statusCode: 301 }
     ];
   },
 };

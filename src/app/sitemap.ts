@@ -11,6 +11,12 @@ import { videosList, durationSeconds, searchThumbnail, localVideoPath } from '@/
 
 export const dynamic = 'force-static';
 
+// Next escapes <loc>/<lastmod> itself, but NOT the video:* fields — one raw "&" in a
+// video title makes the whole file invalid XML and Google drops every URL in it
+// (technoenjaz.com was down to 4 indexed pages out of 166 that way). Escape defensively.
+const xmlText = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // Every page is listed twice — the Arabic URL and its /en twin — each carrying the
   // same ar ↔ en (+ x-default → ar) hreflang alternates. Entries are built for the
@@ -41,11 +47,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...s('/videos', gitLastModified(['src/data/videosData.ts', 'src/data/projectReelsData.ts'])),
       // Video sitemap entries: lets Google index the engineering demo videos themselves.
       videos: videosList.map((v) => ({
-        title: v.title,
-        titleEn: v.titleEn,
+        title: xmlText(v.title),
+        titleEn: xmlText(v.titleEn),
         thumbnail_loc: absoluteUrl(searchThumbnail(v)),
-        description: v.description,
-        descriptionEn: v.descriptionEn || v.description,
+        description: xmlText(v.description),
+        descriptionEn: xmlText(v.descriptionEn || v.description),
         content_loc: absoluteUrl(localVideoPath(v)),
         player_loc: v.youtubeUrl.replace('watch?v=', 'embed/'),
         duration: durationSeconds(v.duration),
