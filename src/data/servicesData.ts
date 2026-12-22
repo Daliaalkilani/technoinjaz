@@ -53,66 +53,34 @@ export const SERVED_COUNTRIES = [
   { code: 'SY', ar: 'سوريا', en: 'Syria' }
 ] as const;
 
-/** Shared delivery process shown on every service page. */
+/** From first message to handover, shown on the hub and on every service page. */
 export const SERVICE_PROCESS: { title: Bi; text: Bi }[] = [
   {
-    title: { ar: 'جلسة تحليل مجانية', en: 'Free discovery call' },
+    title: { ar: 'تخبرنا بما يعطّلك', en: 'You tell us what is slowing you down' },
     text: {
-      ar: 'نجتمع معك عن بُعد (Zoom أو Google Meet أو واتساب) لفهم نشاطك وطريقة عملك الحالية والمشكلة التي تريد حلها.',
-      en: 'A remote meeting (Zoom, Google Meet or WhatsApp) to understand your business, your current workflow and the problem to solve.'
+      ar: 'رسالة قصيرة على واتساب أو من نموذج التواصل، ثم جلسة مجانية عن بُعد نفهم فيها كيف تعملون اليوم.',
+      en: 'A short message on WhatsApp or the contact form, then a free remote call where we learn how you work today.'
     }
   },
   {
-    title: { ar: 'عرض فني ومالي واضح', en: 'Clear technical & price proposal' },
+    title: { ar: 'يصلك عرض مكتوب', en: 'You get a written proposal' },
     text: {
-      ar: 'نرسل لك نطاق العمل والمراحل والمدة والتكلفة مكتوبة، قبل أي التزام منك.',
-      en: 'You receive the scope, milestones, timeline and cost in writing before you commit to anything.'
+      ar: 'فيه ما سنبنيه، والمراحل، والمدة، والتكلفة. تقرؤه وتسأل عنه قبل أي التزام.',
+      en: 'It states what we will build, the stages, the time and the cost. Read it and ask about it before you commit to anything.'
     }
   },
   {
-    title: { ar: 'تنفيذ على مراحل مع نسخ تجريبية', en: 'Milestone delivery with live previews' },
+    title: { ar: 'تجرّب العمل كل أسبوع', en: 'You try the work every week' },
     text: {
-      ar: 'تتابع التقدم أسبوعياً على رابط تجريبي حي، وتعدّل وتعلّق قبل الإطلاق.',
-      en: 'You follow progress weekly on a live preview link and give feedback before launch.'
+      ar: 'رابط تجريبي تفتحه وتكتب ملاحظاتك عليه قبل الإطلاق. والدفعات مقسّمة عادةً على المراحل، تدفع كلاً منها بعد مراجعتها.',
+      en: 'A preview link you open and comment on before launch. Payments are usually split by stage, each due after you review it.'
     }
   },
   {
-    title: { ar: 'إطلاق وتدريب ودعم', en: 'Launch, training & support' },
+    title: { ar: 'تستلم النظام وكوده', en: 'You receive the system and its code' },
     text: {
-      ar: 'نطلق النظام على استضافة سريعة وآمنة، وندرّب فريقك على استخدامه، ونرافقك بالدعم الفني بعد التسليم.',
-      en: 'We launch on fast, secure hosting, train your team to use the system, and stay with you for technical support after delivery.'
-    }
-  }
-];
-
-/** Why-us points shown on the hub and on each service page. */
-export const WHY_US: { title: Bi; text: Bi }[] = [
-  {
-    title: { ar: 'أعمال حقيقية يمكنك تجربتها', en: 'Real work you can try' },
-    text: {
-      ar: 'منصات حية ومشاريع موثقة بالتقارير والفيديو، لا مجرد صور تصميم.',
-      en: 'Live platforms and projects documented with reports and video, not just mock-ups.'
-    }
-  },
-  {
-    title: { ar: 'فريق عربي يفهم السوق الخليجي', en: 'An Arabic team that knows the Gulf market' },
-    text: {
-      ar: 'واجهات عربية أولاً، دعم كامل للغتين، والتزام بمتطلبات السوق السعودي مثل الفوترة الإلكترونية والريال السعودي.',
-      en: 'Arabic-first interfaces, full bilingual support, and Saudi market requirements such as e-invoicing and SAR built in.'
-    }
-  },
-  {
-    title: { ar: 'تكلفة مناسبة وعمل عن بُعد', en: 'Competitive cost, fully remote' },
-    text: {
-      ar: 'نعمل عن بُعد مع عملائنا في السعودية والخليج، فتحصل على جودة عالية بتكلفة أقل من الوكالات التقليدية.',
-      en: 'We work remotely with clients across Saudi Arabia and the Gulf, giving you high quality at a lower cost than traditional agencies.'
-    }
-  },
-  {
-    title: { ar: 'الكود والملكية لك', en: 'You own the code' },
-    text: {
-      ar: 'تستلم الكود المصدري وكامل الحقوق والتوثيق، ونبني على تقنيات حديثة قابلة للتوسع.',
-      en: 'You receive the source code, full rights and documentation, built on modern, scalable technology.'
+      ar: 'نطلقه وندرّب فريقك عليه، ونسلّمك الكود المصدري والتوثيق وكامل الحقوق. ونبقى معك بالدعم الفني بعد التسليم.',
+      en: 'We launch it, train your team, and hand over the source code, documentation and full rights. Technical support continues after delivery.'
     }
   }
 ];
@@ -135,8 +103,8 @@ export const SERVICES: ServiceItem[] = [
       en: 'Professional Website Design for Companies in Saudi Arabia and the Gulf'
     },
     lead: {
-      ar: 'نصمم ونبرمج مواقع إلكترونية ومتاجر إلكترونية سريعة وآمنة تعكس هوية شركتك، تعمل بسلاسة على الجوال، وتظهر في نتائج البحث لتجلب لك عملاء جدداً. من موقع تعريفي بسيط إلى منصة متكاملة بلوحة تحكم.',
-      en: 'We design and build fast, secure websites and online stores that reflect your brand, work smoothly on mobile, and rank in search results to bring you new customers. From a simple company site to a full platform with an admin dashboard.'
+      ar: 'نصمم ونبرمج مواقع إلكترونية ومتاجر للشركات: صفحات تشرح ما تقدّمه، وطلب أو حجز من الجوال، ولوحة تعدّل منها المحتوى بنفسك. ونجهّز الموقع لمحركات البحث من أول يوم.',
+      en: 'We design and build company websites and online stores: pages that explain what you offer, ordering or booking from a phone, and a dashboard where you edit the content yourself. The site is prepared for search engines from day one.'
     },
     summary: {
       ar: 'مواقع شركات ومتاجر إلكترونية ومنصات ويب سريعة، عربية وإنجليزية، مهيأة لمحركات البحث.',
@@ -247,8 +215,8 @@ export const SERVICES: ServiceItem[] = [
       en: 'Custom Accounting Software and ERP Built for Your Business'
     },
     lead: {
-      ar: 'عندما لا تناسبك البرامج الجاهزة، نبني لك نظاماً محاسبياً سحابياً يطابق طريقة عمل شركتك: فواتير ومخزون ونقاط بيع وفروع متعددة وتقارير لحظية، مع دعم ضريبة القيمة المضافة والفوترة الإلكترونية في السعودية.',
-      en: 'When off-the-shelf software doesn’t fit, we build a cloud accounting system that matches how your company works: invoicing, inventory, point of sale, multiple branches and real-time reports, with VAT and Saudi e-invoicing support.'
+      ar: 'عندما لا تناسبك البرامج الجاهزة، نبني نظاماً محاسبياً على طريقة عمل شركتك: فواتير ومخزون ونقاط بيع وفروع وتقارير في مكان واحد، مع ضريبة القيمة المضافة ومراعاة متطلبات الفوترة الإلكترونية في السعودية.',
+      en: 'When off-the-shelf software doesn’t fit, we build an accounting system around how your company works: invoices, stock, point of sale, branches and reports in one place, with VAT and Saudi e-invoicing requirements in mind.'
     },
     summary: {
       ar: 'نظام محاسبي سحابي مخصص: فواتير، مخزون، نقاط بيع، فروع، وتقارير، مع دعم الفوترة الإلكترونية.',
@@ -359,8 +327,8 @@ export const SERVICES: ServiceItem[] = [
       en: 'Professional Mobile App Development for Android and iPhone'
     },
     lead: {
-      ar: 'نحوّل فكرتك أو خدمتك إلى تطبيق جوال سهل الاستخدام يعمل على أندرويد وآيفون، مع لوحة تحكم لإدارة المحتوى والطلبات، ونرافقك حتى نشر التطبيق على المتاجر.',
-      en: 'We turn your idea or service into an easy-to-use mobile app for Android and iPhone, with an admin dashboard for content and orders, and stay with you until it is published on the stores.'
+      ar: 'نبرمج تطبيقك لأندرويد وآيفون من كود واحد، ومعه لوحة ويب لإدارة المحتوى والطلبات. تجرّب نسخاً أولية على جوالك أثناء العمل، ثم ننشر التطبيق على المتاجر بحساباتك.',
+      en: 'We build your app for Android and iPhone from one codebase, with a web dashboard for content and orders. You test early builds on your own phone, then we publish it on the stores under your accounts.'
     },
     summary: {
       ar: 'تطبيقات أندرويد وآيفون بلوحة تحكم، من الفكرة حتى النشر على المتاجر.',
@@ -471,8 +439,8 @@ export const SERVICES: ServiceItem[] = [
       en: 'Custom Software for Your Company, with Training for Your Team'
     },
     lead: {
-      ar: 'نطوّر لك برنامجاً خاصاً بشركتك يطابق إجراءاتك تماماً بدل التكيّف مع برامج عامة، ثم ندرّب موظفيك عليه خطوة بخطوة حتى يعتمدوا عليه في عملهم اليومي. وإن كان لديك نظام قائم، نطوّره وندرّب فريقك عليه.',
-      en: 'We build software made for your company that matches your procedures exactly instead of bending to generic tools, then train your staff on it step by step until they rely on it every day. If you already have a system, we can extend it and train your team on it.'
+      ar: 'نبني برنامجاً على خطوات العمل في شركتك كما هي، ثم ندرّب موظفيك عليه قسماً بعد قسم. وإن كان لديك نظام قائم، نطوّره وندرّب فريقك عليه.',
+      en: 'We build software on the steps your company already follows, then train your staff on it, one department at a time. If you already have a system, we extend it and train your team on it.'
     },
     summary: {
       ar: 'برنامج خاص بشركتك يطابق إجراءاتك، مع تدريب الموظفين وأدلة استخدام ودعم مستمر.',
@@ -583,8 +551,8 @@ export const SERVICES: ServiceItem[] = [
       en: 'AI Solutions for Companies in Saudi Arabia and the Gulf'
     },
     lead: {
-      ar: 'نطبّق الذكاء الاصطناعي على مشكلات عملك الحقيقية: مساعد ذكي يرد على عملائك بالعربية على مدار الساعة، كاميرات تفهم ما تراه، وأنظمة تحلل بياناتك وتختصر ساعات العمل اليدوي.',
-      en: 'We apply AI to real business problems: a smart assistant that answers customers in Arabic around the clock, cameras that understand what they see, and systems that analyse your data and save hours of manual work.'
+      ar: 'نستخدم الذكاء الاصطناعي في مهام محددة: مساعد يرد على عملائك بالعربية، وكاميرا تتعرف على ما أمامها، وبرنامج يستخرج البيانات من المستندات. نتفق أولاً على المهمة، ثم على طريقة قياس نجاحها.',
+      en: 'We use AI for specific tasks: an assistant that answers customers in Arabic, a camera that recognises what is in front of it, software that pulls data out of documents. We agree on the task first, then on how to measure whether it works.'
     },
     summary: {
       ar: 'شات بوت عربي، رؤية حاسوبية، وأتمتة بالذكاء الاصطناعي مبنية على مشاريع منفذة فعلياً.',
@@ -695,8 +663,8 @@ export const SERVICES: ServiceItem[] = [
       en: 'IoT and Embedded Systems for Factories and Buildings'
     },
     lead: {
-      ar: 'نربط أجهزتك ومعداتك بالإنترنت لتراقبها وتتحكم بها من الجوال: حساسات وقراءات لحظية وتنبيهات وتقارير، من النموذج الأولي إلى التشغيل الفعلي.',
-      en: 'We connect your devices and equipment to the internet so you can monitor and control them from your phone: sensors, live readings, alerts and reports, from prototype to production.'
+      ar: 'نربط أجهزتك ومعداتك بالإنترنت لتقرأ حالتها وتتحكم بها من الجوال: حساسات وتنبيهات وسجل للقراءات. نبدأ بنموذج أولي صغير، ثم نوسّعه بعد أن يثبت.',
+      en: 'We connect your devices and equipment to the internet so you can read their state and control them from your phone: sensors, alerts and a log of readings. We start with a small prototype and expand once it proves itself.'
     },
     summary: {
       ar: 'حساسات ومراقبة عن بُعد ولوحات تحكم سحابية وأتمتة صناعية وبرمجة PLC.',
