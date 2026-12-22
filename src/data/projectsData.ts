@@ -1166,7 +1166,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "آلة تفرز القطع إلى خمسة ألوان عبر مسار مائل، تستخدم كاميرا وOpenCV للتعرف وArduino Nano ومحركي سيرفو للتوجيه، مع عداد على شاشة LCD.",
     "altText": "نموذج آلة الفرز بمسار مائل وخمسة صناديق ملونة",
     "image": "/images/projects/five-color-sorting-machine-arduino-nano.jpg",
-    "tags": ["فرز الألوان", "Arduino Nano", "OpenCV", "سيرفو", "أتمتة"]
+    "tags": ["فرز الألوان", "Arduino Nano", "OpenCV", "سيرفو", "أتمتة"],
+    "pdfUrl": "/docs/projects/five-color-sorting-machine-arduino-nano.pdf"
   },
   {
     "id": "stair-climbing-electric-wheelchair",
@@ -1188,7 +1189,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "نموذج كرسي متحرك كهربائي يصعد الدرج وينزله بسيور مسننة، ويحافظ على استواء المقعد بحساس ميلان ومشغل خطي، ونجح على درج مصغر بزاوية 30°.",
     "altText": "النموذج النهائي لكرسي متحرك كهربائي بسيور مسننة لصعود الدرج",
     "image": "/images/projects/stair-climbing-electric-wheelchair.jpg",
-    "tags": ["كرسي متحرك", "صعود الدرج", "ميكاترونيكس", "Arduino", "طباعة ثلاثية الأبعاد"]
+    "tags": ["كرسي متحرك", "صعود الدرج", "ميكاترونيكس", "Arduino", "طباعة ثلاثية الأبعاد"],
+    "pdfUrl": "/docs/projects/stair-climbing-electric-wheelchair.pdf"
   },
   {
     "id": "smart-vital-signs-monitoring",
@@ -1210,7 +1212,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "نظام يقيس النبض والأكسجين بحساس MAX30100، ويقرأ جهاز الضغط وورقة تخطيط القلب بالكاميرا، ويعرض السجل والتنبيهات في لوحة ويب.",
     "altText": "حامل يثبت كاميرا أمام ورقة تخطيط قلب لقراءتها في مشروع المؤشرات الحيوية",
     "image": "/images/projects/smart-vital-signs-monitoring.jpg",
-    "tags": ["مؤشرات حيوية", "ESP8266", "MAX30100", "تخطيط القلب", "FastAPI"]
+    "tags": ["مؤشرات حيوية", "ESP8266", "MAX30100", "تخطيط القلب", "FastAPI"],
+    "pdfUrl": "/docs/projects/smart-vital-signs-monitoring.pdf"
   },
   {
     "id": "jewelry-store-theft-detection-camera",
@@ -1232,7 +1235,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "نظام يراقب درج المجوهرات بالرؤية الحاسوبية، يتتبع حركة اليد بـ YOLO Pose ويرسل تنبيهاً عبر Telegram عند الاشتباه بسرقة والبائع ملتفت.",
     "altText": "النظام يعرض تنبيه سرقة محتملة عند دخول يد إلى منطقة الدرج",
     "image": "/images/projects/jewelry-store-theft-detection-camera.jpg",
-    "tags": ["كشف السرقة", "YOLO Pose", "مراقبة ذكية", "محلات المجوهرات", "Telegram"]
+    "tags": ["كشف السرقة", "YOLO Pose", "مراقبة ذكية", "محلات المجوهرات", "Telegram"],
+    "pdfUrl": "/docs/projects/jewelry-store-theft-detection-camera.pdf"
   },
   {
     "id": "fire-smoke-detection-yolo",
@@ -1254,7 +1258,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "نظام يكشف النار والدخان من كاميرا أو فيديو باستخدام YOLO وOpenCV، ويطلق إنذاراً صوتياً، مع نتائج اختبار توضح دقة النموذج وحدوده.",
     "altText": "برنامج كشف الحرائق يحدد دخاناً كثيفاً ويعرض تنبيه الخطر",
     "image": "/images/projects/fire-smoke-detection-yolo.jpg",
-    "tags": ["كشف الحرائق", "YOLO", "OpenCV", "رؤية حاسوبية", "سلامة"]
+    "tags": ["كشف الحرائق", "YOLO", "OpenCV", "رؤية حاسوبية", "سلامة"],
+    "pdfUrl": "/docs/projects/fire-smoke-detection-yolo.pdf"
   },
   {
     "id": "traffic-reports-violations-system",
@@ -1276,7 +1281,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "نظام ويب يستقبل بلاغات المواطنين المرورية مع الموقع، ويصنفها بالذكاء الاصطناعي ويوجهها إلى الجهة المختصة، مع المركبات والمخالفات والتقارير.",
     "altText": "لوحة نظام السلامة المرورية وفيها رسوم للمخالفات والبلاغات حسب القسم",
     "image": "/images/projects/traffic-reports-violations-system.jpg",
-    "tags": ["بلاغات مرورية", "مخالفات", "Laravel", "Filament", "تحول رقمي"]
+    "tags": ["بلاغات مرورية", "مخالفات", "Laravel", "Filament", "تحول رقمي"],
+    "pdfUrl": "/docs/projects/traffic-reports-violations-system.pdf"
   },
   {
     "id": "ai-virtual-try-on-fashion-store",
@@ -1298,7 +1304,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "متجر أزياء تجرب فيه الزبونة الفستان على صورتها بالذكاء الاصطناعي قبل الشراء، مع لوحة للبائع وإدارة للمخزون، مبني بـ React وLaravel وGemini.",
     "altText": "صفحة فستان سهرة في المتجر وفيها زر التجربة الافتراضية بالذكاء الاصطناعي",
     "image": "/images/projects/ai-virtual-try-on-fashion-store.jpg",
-    "tags": ["تجربة افتراضية", "متجر أزياء", "Google Gemini", "React", "Laravel"]
+    "tags": ["تجربة افتراضية", "متجر أزياء", "Google Gemini", "React", "Laravel"],
+    "pdfUrl": "/docs/projects/ai-virtual-try-on-fashion-store.pdf"
   },
   {
     "id": "ai-jewelry-design-store",
@@ -1320,7 +1327,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "متجر مجوهرات يصمم فيه العميل خاتماً أو قلادة باختيار المعدن والعيار والحجر، ويولد Gemini صورة للقطعة، مبني بـ Next.js وFastAPI وMySQL.",
     "altText": "خاتم بحجر أحمر مولد بالذكاء الاصطناعي ونقش داخلي من منصة تصميم المجوهرات",
     "image": "/images/projects/ai-jewelry-design-store.jpg",
-    "tags": ["تصميم مجوهرات", "ذكاء اصطناعي توليدي", "Next.js", "FastAPI", "متجر إلكتروني"]
+    "tags": ["تصميم مجوهرات", "ذكاء اصطناعي توليدي", "Next.js", "FastAPI", "متجر إلكتروني"],
+    "pdfUrl": "/docs/projects/ai-jewelry-design-store.pdf"
   },
   {
     "id": "dealak-real-estate-app",
@@ -1342,7 +1350,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "تطبيق عقارات بـ Flutter وLaravel لعرض المنازل والمكاتب والأراضي للبيع أو الإيجار، مع فلاتر ومفضلة ومحادثة فورية ومتابعة للطلبات والصفقات.",
     "altText": "الشاشة الرئيسية لتطبيق DEALAK وفيها عقارات مميزة وتصنيفات",
     "image": "/images/projects/dealak-real-estate-app.jpg",
-    "tags": ["تطبيق عقاري", "Flutter", "Laravel", "بيع وإيجار", "محادثة فورية"]
+    "tags": ["تطبيق عقاري", "Flutter", "Laravel", "بيع وإيجار", "محادثة فورية"],
+    "pdfUrl": "/docs/projects/dealak-real-estate-app.pdf"
   },
   {
     "id": "smart-learn-lecture-summary-quiz-platform",
@@ -1364,7 +1373,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "منصة تعليم إلكتروني تلخص المحاضرات بثلاثة مستويات وتولد اختبارات اختيار من متعدد يراجعها الأستاذ قبل النشر، مبنية بـ Laravel وGemini.",
     "altText": "لوحة الطالب في منصة Smart Learn وتعرض المواد والاختبارات",
     "image": "/images/projects/smart-learn-lecture-summary-quiz-platform.jpg",
-    "tags": ["تعليم إلكتروني", "تلخيص المحاضرات", "توليد اختبارات", "Laravel", "Gemini"]
+    "tags": ["تعليم إلكتروني", "تلخيص المحاضرات", "توليد اختبارات", "Laravel", "Gemini"],
+    "pdfUrl": "/docs/projects/smart-learn-lecture-summary-quiz-platform.pdf"
   },
   {
     "id": "smart-quran-memorization-platform",
@@ -1386,7 +1396,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "منصة ويب لحفظ القرآن الكريم ومراجعته، فيها ورد يومي وتسميع صوتي وتكرار متباعد SM-2 واختبارات وإحصاءات، مبنية بـ Laravel وFilament.",
     "altText": "الصفحة الرئيسية للمنصة الذكية لحفظ القرآن الكريم",
     "image": "/images/projects/smart-quran-memorization-platform.jpg",
-    "tags": ["حفظ القرآن", "تسميع صوتي", "تكرار متباعد", "Laravel", "منصة تعليمية"]
+    "tags": ["حفظ القرآن", "تسميع صوتي", "تكرار متباعد", "Laravel", "منصة تعليمية"],
+    "pdfUrl": "/docs/projects/smart-quran-memorization-platform.pdf"
   },
   {
     "id": "small-business-erp-ai-platform",
@@ -1408,7 +1419,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "نظام ERP مصغر يجمع المحاسبة والمشاريع والموارد البشرية وبوابة العميل، مع تحليل السير الذاتية بالذكاء الاصطناعي، مبني بـ Laravel وFilament.",
     "altText": "لوحة المحاسب في منصة إدارة الشركات وتعرض الإيرادات والمصروفات والفواتير",
     "image": "/images/projects/small-business-erp-ai-platform.jpg",
-    "tags": ["نظام ERP", "إدارة الشركات", "Laravel", "موارد بشرية", "محاسبة"]
+    "tags": ["نظام ERP", "إدارة الشركات", "Laravel", "موارد بشرية", "محاسبة"],
+    "pdfUrl": "/docs/projects/small-business-erp-ai-platform.pdf"
   },
   {
     "id": "securecity-cybersecurity-simulation",
@@ -1430,7 +1442,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "منصة عربية لتعليم الأمن السيبراني باللعب، تحاكي الدفاع عن 28 موقعاً في مدينة ذكية بين مهاجم ومدافع، مع اختبار مستوى وخطة تعلم بالذكاء الاصطناعي.",
     "altText": "خريطة محاكاة SecureCity وعليها مواقع البنية التحتية التي يدافع عنها اللاعب",
     "image": "/images/projects/securecity-cybersecurity-simulation.jpg",
-    "tags": ["أمن سيبراني", "تعليم بالألعاب", "مدن ذكية", "محاكاة", "Cloudflare"]
+    "tags": ["أمن سيبراني", "تعليم بالألعاب", "مدن ذكية", "محاكاة", "Cloudflare"],
+    "pdfUrl": "/docs/projects/securecity-cybersecurity-simulation.pdf"
   },
   {
     "id": "real-time-arabic-english-ocr-reader",
@@ -1452,7 +1465,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "قارئ ذكي يلتقط النص بالكاميرا ويتعرف عليه بـ EasyOCR ثم ينطقه. دقته نحو 90% للعربية و93% للإنجليزية في الإضاءة الجيدة، ويرد خلال ثانية تقريباً.",
     "altText": "كاميرا مستندات تصور الورقة من الأعلى (صورة توضيحية) — المصدر: Samsung Techwin America، ويكيميديا كومنز، CC BY-SA 3.0",
     "image": "/images/projects/real-time-arabic-english-ocr-reader.jpg",
-    "tags": ["OCR", "قراءة النصوص", "EasyOCR", "تقنيات مساعدة", "تحويل النص إلى كلام"]
+    "tags": ["OCR", "قراءة النصوص", "EasyOCR", "تقنيات مساعدة", "تحويل النص إلى كلام"],
+    "pdfUrl": "/docs/projects/real-time-arabic-english-ocr-reader.pdf"
   },
   {
     "id": "voice-controlled-assistive-robotic-arm",
@@ -1474,7 +1488,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "يد روبوتية مساعدة بخمس أصابع تستجيب للأوامر الصوتية أو لتطبيق الهاتف عبر Bluetooth، بمحركات MG995 ولوحة Arduino Nano وبطاريات ليثيوم محمية.",
     "altText": "النموذج النهائي لليد الروبوتية بأصابعها الخمس فوق ساعد أسود",
     "image": "/images/projects/voice-controlled-assistive-robotic-arm.jpg",
-    "tags": ["يد روبوتية", "أوامر صوتية", "Arduino Nano", "تقنيات مساعدة", "MG995"]
+    "tags": ["يد روبوتية", "أوامر صوتية", "Arduino Nano", "تقنيات مساعدة", "MG995"],
+    "pdfUrl": "/docs/projects/voice-controlled-assistive-robotic-arm.pdf"
   },
   {
     "id": "elderly-care-robot-smart-bracelet",
@@ -1496,7 +1511,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "روبوت منزلي يتتبع وجه المسن ويحمل الدواء، مع سوار يقيس النبض ويرسل نداء استغاثة عبر Telegram، يعمل بـ Raspberry Pi وArduino.",
     "altText": "تصميم جسم روبوت رعاية المسنين وفيه حجرة أمامية للدواء والماء",
     "image": "/images/projects/elderly-care-robot-smart-bracelet.jpg",
-    "tags": ["رعاية المسنين", "روبوت", "Raspberry Pi", "ESP8266", "سوار ذكي"]
+    "tags": ["رعاية المسنين", "روبوت", "Raspberry Pi", "ESP8266", "سوار ذكي"],
+    "pdfUrl": "/docs/projects/elderly-care-robot-smart-bracelet.pdf"
   },
   {
     "id": "ai-medicine-donation-box",
@@ -1518,7 +1534,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "نظام ويب ينظم تبرع الصيدليات بالأدوية. تصور الكاميرا العلبة ويستخرج الذكاء الاصطناعي بياناتها، مع بحث عام وتوثيق للصرف وإحصاءات للإدارة.",
     "altText": "نتيجة استخراج بيانات علبة دواء من صورة الكاميرا",
     "image": "/images/projects/ai-medicine-donation-box.jpg",
-    "tags": ["تبرع بالأدوية", "ذكاء اصطناعي", "صيدليات", "جرد", "عمل خيري"]
+    "tags": ["تبرع بالأدوية", "ذكاء اصطناعي", "صيدليات", "جرد", "عمل خيري"],
+    "pdfUrl": "/docs/projects/ai-medicine-donation-box.pdf"
   },
   {
     "id": "rfid-wallet-arduino-flutter",
@@ -1540,7 +1557,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "محفظة إلكترونية للجامعات والشركات تعمل ببطاقات RFID ورمز PIN، بجهاز طرفي من Arduino Mega وبرنامج إدارة Python وتطبيق جوال Flutter.",
     "altText": "جهاز الدفع الطرفي في المشروع بشاشة LCD ولوحة مفاتيح وقارئ RFID",
     "image": "/images/projects/rfid-wallet-arduino-flutter.jpg",
-    "tags": ["RFID", "محفظة إلكترونية", "Arduino Mega", "Flutter", "Python"]
+    "tags": ["RFID", "محفظة إلكترونية", "Arduino Mega", "Flutter", "Python"],
+    "pdfUrl": "/docs/projects/rfid-wallet-arduino-flutter.pdf"
   },
   {
     "id": "deepfake-image-video-detector",
@@ -1562,7 +1580,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "نظام يكشف التزييف العميق بدمج EfficientNet-B7 وXception وResNet50، ويوضح بخرائط Grad-CAM الحرارية المناطق التي بنى عليها القرار.",
     "altText": "خريطة Grad-CAM الحرارية على وجه مع نتائج ثلاثة نماذج لكشف التزييف",
     "image": "/images/projects/deepfake-image-video-detector.jpg",
-    "tags": ["تزييف عميق", "تعلم عميق", "EfficientNet", "Grad-CAM", "أمن رقمي"]
+    "tags": ["تزييف عميق", "تعلم عميق", "EfficientNet", "Grad-CAM", "أمن رقمي"],
+    "pdfUrl": "/docs/projects/deepfake-image-video-detector.pdf"
   },
   {
     "id": "dermalyze-skin-analysis-weather-app",
@@ -1584,7 +1603,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "تطبيق Flutter يحلل صورة البشرة بـ Google Gemini ويربط النصيحة بالحرارة والرطوبة في موقع المستخدم، كاستشارة أولية لا تغني عن طبيب الجلدية.",
     "altText": "تقرير فحص البشرة في تطبيق Dermalyze مع الحالة المحتملة ومستوى الثقة",
     "image": "/images/projects/dermalyze-skin-analysis-weather-app.jpg",
-    "tags": ["تحليل البشرة", "Flutter", "Gemini", "بيانات الطقس", "صحة رقمية"]
+    "tags": ["تحليل البشرة", "Flutter", "Gemini", "بيانات الطقس", "صحة رقمية"],
+    "pdfUrl": "/docs/projects/dermalyze-skin-analysis-weather-app.pdf"
   },
   {
     "id": "modeya-fashion-design-platform",
@@ -1606,7 +1626,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "منصة أزياء تصمم فيها الزبونة فستانها بالذكاء الاصطناعي ثم ترسله إلى الخياط، مع متجر ومحادثة فورية وستة أدوار، مبنية بـ React وFastAPI.",
     "altText": "معرض تصاميم الفساتين المولدة بالذكاء الاصطناعي في حساب الزبونة على منصة موديا",
     "image": "/images/projects/modeya-fashion-design-platform.jpg",
-    "tags": ["منصة أزياء", "متجر إلكتروني", "ذكاء اصطناعي توليدي", "React", "FastAPI"]
+    "tags": ["منصة أزياء", "متجر إلكتروني", "ذكاء اصطناعي توليدي", "React", "FastAPI"],
+    "pdfUrl": "/docs/projects/modeya-fashion-design-platform.pdf"
   },
   {
     "id": "hersafe-women-safety-sos-app",
@@ -1650,7 +1671,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "منصة تجمع الأخبار من مصادر متعددة وتلخصها وتترجمها وتعيد صياغتها بالذكاء الاصطناعي بعد موافقة المحرر، مع خفض تكلفة النماذج الشهرية بنسبة 94%.",
     "altText": "الواجهة الرئيسية لمنصة SmartWire وتعرض الأخبار المجمعة مع التصنيفات",
     "image": "/images/projects/smartwire-ai-news-platform.jpg",
-    "tags": ["تجميع الأخبار", "نماذج لغوية", "Laravel", "أتمتة المحتوى", "منصة ويب"]
+    "tags": ["تجميع الأخبار", "نماذج لغوية", "Laravel", "أتمتة المحتوى", "منصة ويب"],
+    "pdfUrl": "/docs/projects/smartwire-ai-news-platform.pdf"
   },
   {
     "id": "ddos-server-monitoring-dashboard",
@@ -1672,7 +1694,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "لوحة ويب تراقب موارد خادم Ubuntu والاتصالات المشبوهة وتعرضها على خريطة، مع Nginx وFail2Ban وجدار ناري ومساعد ذكي يقترح خطوات الحماية.",
     "altText": "لوحة مراقبة الخادم وتعرض رسوم حركة الشبكة واستهلاك الموارد",
     "image": "/images/projects/ddos-server-monitoring-dashboard.jpg",
-    "tags": ["DDoS", "مراقبة الخوادم", "Fail2Ban", "Nginx", "أمن سيبراني"]
+    "tags": ["DDoS", "مراقبة الخوادم", "Fail2Ban", "Nginx", "أمن سيبراني"],
+    "pdfUrl": "/docs/projects/ddos-server-monitoring-dashboard.pdf"
   },
   {
     "id": "secure-ubuntu-server-bank-simulation",
@@ -1694,7 +1717,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "مشروع لتأمين خادم Ubuntu يستضيف موقعاً مصرفياً تجريبياً باستخدام SSH وجدار ناري وFail2Ban ومراقبة السجلات ولوحة تحكم بالاتصالات.",
     "altText": "لوحة مراقبة اتصالات خادم Ubuntu ومحاولات الدخول إليه",
     "image": "/images/projects/secure-ubuntu-server-bank-simulation.jpg",
-    "tags": ["أمن الخوادم", "Ubuntu Server", "SSH", "Fail2Ban", "جدار ناري"]
+    "tags": ["أمن الخوادم", "Ubuntu Server", "SSH", "Fail2Ban", "جدار ناري"],
+    "pdfUrl": "/docs/projects/secure-ubuntu-server-bank-simulation.pdf"
   },
   {
     "id": "multi-vendor-shopping-app-flutter",
@@ -1716,7 +1740,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "تطبيق تسوق بـ Flutter ولوحة إدارة بـ Laravel، يدعم عدة بائعين مع مقاسات وألوان وسلة ومفضلة وتتبع للطلبات، بواجهة عربية وإنجليزية.",
     "altText": "الشاشة الرئيسية لتطبيق المتجر الإلكتروني وتعرض المنتجات والتصنيفات",
     "image": "/images/projects/multi-vendor-shopping-app-flutter.jpg",
-    "tags": ["تطبيق متجر", "متعدد البائعين", "Flutter", "Laravel", "MySQL"]
+    "tags": ["تطبيق متجر", "متعدد البائعين", "Flutter", "Laravel", "MySQL"],
+    "pdfUrl": "/docs/projects/multi-vendor-shopping-app-flutter.pdf"
   },
   {
     "id": "electrical-appliance-store-chatbot",
@@ -1738,7 +1763,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "متجر إلكتروني للأجهزة الكهربائية مبني بـ Laravel، فيه بوت يجيب عن أسئلة المنتجات ويتابع الطلب، ورسوم شحن حسب المنطقة ولوحات للمدير وموظف الشحن.",
     "altText": "واجهة متجر الأجهزة الكهربائية وتعرض المنتجات والتصنيفات",
     "image": "/images/projects/electrical-appliance-store-chatbot.jpg",
-    "tags": ["متجر إلكتروني", "أجهزة كهربائية", "Laravel", "بوت دعم", "إدارة الطلبات"]
+    "tags": ["متجر إلكتروني", "أجهزة كهربائية", "Laravel", "بوت دعم", "إدارة الطلبات"],
+    "pdfUrl": "/docs/projects/electrical-appliance-store-chatbot.pdf"
   },
   {
     "id": "educational-games-app-kids-6-9",
@@ -1760,7 +1786,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "تطبيق Flutter يعلم الأطفال العربية والإنجليزية والحساب والمنطق بألعاب تناسب العمر، مع اختبار مستوى ونقاط وبوابة للآباء محمية برمز.",
     "altText": "ثلاث ألعاب في تطبيق تعليمي للأطفال لترتيب الحروف والجمع ومطابقة الألوان",
     "image": "/images/projects/educational-games-app-kids-6-9.jpg",
-    "tags": ["تطبيق أطفال", "ألعاب تعليمية", "Flutter", "تعليم مبكر", "تطبيق جوال"]
+    "tags": ["تطبيق أطفال", "ألعاب تعليمية", "Flutter", "تعليم مبكر", "تطبيق جوال"],
+    "pdfUrl": "/docs/projects/educational-games-app-kids-6-9.pdf"
   },
   {
     "id": "smart-sorting-robotic-arm",
@@ -1782,7 +1809,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "ذراع روبوتية مع سير ناقل تفرز المنتجات حسب اللون. كاميرا هاتف وOpenCV ونموذج HSV للتعرف على اللون، وArduino Mega ومحركات سيرفو للحركة.",
     "altText": "ذراع روبوتية تلتقط مكعباً أحمر من فوق السير الناقل في نموذج المشروع",
     "image": "/images/projects/smart-sorting-robotic-arm.jpg",
-    "tags": ["فرز آلي", "ذراع روبوتية", "OpenCV", "Arduino Mega", "مشروع تخرج"]
+    "tags": ["فرز آلي", "ذراع روبوتية", "OpenCV", "Arduino Mega", "مشروع تخرج"],
+    "pdfUrl": "/docs/projects/smart-sorting-robotic-arm.pdf"
   },
   {
     "id": "secure-messaging-arduino-bluetooth",
@@ -1804,7 +1832,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "نظام يرسل الرسائل المشفرة بين هاتف Android وحاسوب عبر Arduino Uno وHC-05، ويقارن خمس خوارزميات تشفير من حيث الزمن والذاكرة ومستوى الأمان.",
     "altText": "لوحة Arduino Uno موصولة بوحدة Bluetooth HC-05 في نموذج المراسلة المشفرة",
     "image": "/images/projects/secure-messaging-arduino-bluetooth.jpg",
-    "tags": ["تشفير", "Arduino", "Bluetooth HC-05", "Android", "أمن المعلومات"]
+    "tags": ["تشفير", "Arduino", "Bluetooth HC-05", "Android", "أمن المعلومات"],
+    "pdfUrl": "/docs/projects/secure-messaging-arduino-bluetooth.pdf"
   },
   {
     "id": "bilingual-kids-colors-numbers-animals",
@@ -1826,7 +1855,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "برنامج حاسوب يعلم الأطفال الألوان والأرقام والحيوانات بالعربية والإنجليزية. يتعرف على صورة أو شيء أمام الكاميرا وينطق اسمه مباشرة.",
     "altText": "واجهة تعلم الحيوانات وقد تعرفت على قطة وعصفور",
     "image": "/images/projects/bilingual-kids-colors-numbers-animals.jpg",
-    "tags": ["تعليم الأطفال", "YOLO", "HSV", "نطق ثنائي اللغة", "رؤية حاسوبية"]
+    "tags": ["تعليم الأطفال", "YOLO", "HSV", "نطق ثنائي اللغة", "رؤية حاسوبية"],
+    "pdfUrl": "/docs/projects/bilingual-kids-colors-numbers-animals.pdf"
   },
   {
     "id": "multi-camera-face-attendance-sessions",
@@ -1848,7 +1878,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     "metaDesc": "نظام حضور جامعي يعالج حتى أربع كاميرات معاً، ويربط الطالب بالقاعة والمادة والجلسة، مع كشف التلاعب وتقارير Excel، مبني بـ Python وDeepFace.",
     "altText": "لوحة نظام الحضور الجامعي وفيها إدارة الطلاب والجلسات والتقارير",
     "image": "/images/projects/multi-camera-face-attendance-sessions.jpg",
-    "tags": ["حضور الطلاب", "تعرف على الوجه", "DeepFace", "تعدد الكاميرات", "Excel"]
+    "tags": ["حضور الطلاب", "تعرف على الوجه", "DeepFace", "تعدد الكاميرات", "Excel"],
+    "pdfUrl": "/docs/projects/multi-camera-face-attendance-sessions.pdf"
   },
   {
     "id": "university-book-exchange-platform",
