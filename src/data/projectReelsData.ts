@@ -220,8 +220,8 @@ export const projectReelsData: ProjectReel[] = [
       roleEn: 'Lead Tech Director',
       avatar: '/images/team/abdulghani.jpg'
     },
-    description: 'متجر تجارة إلكترونية مبني بمعمارية Headless مع واجهة مستخدم فائقة الاستجابة، ونظام دفع متكامل يدعم المحافظ الإلكترونية المتعددة.',
-    descriptionEn: 'Headless eCommerce storefront delivering sub-second page loads, real-time inventory validation, and seamless multi-currency checkout.',
+    description: 'متجر تجارة إلكترونية مبني بمعمارية Headless مع واجهة مستخدم فائقة الاستجابة.',
+    descriptionEn: 'Headless eCommerce storefront delivering sub-second page loads and real-time inventory validation.',
     tags: ['#تجارة_إلكترونية', '#NextJS', '#Headless', '#سلة_تسوق'],
     duration: '00:44',
     initialLikes: 164,
