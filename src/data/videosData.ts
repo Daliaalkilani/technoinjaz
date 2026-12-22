@@ -36,7 +36,7 @@ export const videosList: VideoItem[] = [
   {
     id: 'video-drone-nano',
     title: 'طائرة درون ذكية بمتحكم Arduino وبث ESP-CAM اللحظي',
-    titleEn: 'Autonomous Smart Drone with Arduino & Real-Time ESP-CAM Streaming',
+    titleEn: 'Autonomous Smart Drone with Arduino and Real-Time ESP-CAM Streaming',
     tag: 'أنظمة طيران مسيّر',
     tagEn: 'Smart Drone',
     duration: '01:07',
@@ -62,7 +62,7 @@ export const videosList: VideoItem[] = [
   {
     id: 'video-arm-vision',
     title: 'التحكم في الذراع الروبوتية بالرؤية الحاسوبية والذكاء الاصطناعي',
-    titleEn: 'Vision-Guided AI Robotic Arm Control with Python & OpenCV',
+    titleEn: 'Vision-Guided AI Robotic Arm Control with Python and OpenCV',
     tag: 'رؤية حاسوبية',
     tagEn: 'Computer Vision',
     duration: '00:16',

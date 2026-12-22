@@ -18,8 +18,8 @@ export const homeMetadata = (lang: Lang): Metadata =>
         : 'تكنو إنجاز | شركة برمجة وتصميم مواقع وتطبيقات في السعودية والخليج',
     description:
       lang === 'en'
-        ? 'Website design, accounting/ERP software, mobile apps, custom software with staff training, and AI solutions for companies in Saudi Arabia and the Gulf. Free discovery call.'
-        : 'تكنو إنجاز شركة برمجة تصمم المواقع وتبرمج برامج المحاسبة وERP وتطبيقات الجوال وأنظمة خاصة مع تدريب موظفيك، وحلول ذكاء اصطناعي للشركات في السعودية والخليج. جلسة تحليل مجانية.',
+        ? 'Websites, accounting/ERP software, mobile apps, custom software with staff training, and AI solutions for companies in Saudi Arabia and the Gulf.'
+        : 'تكنو إنجاز شركة برمجة: تصميم مواقع، برامج محاسبة وERP، تطبيقات جوال، أنظمة خاصة مع تدريب موظفيك، وحلول ذكاء اصطناعي للشركات في السعودية والخليج.',
     path: '/',
     absoluteTitle: true
   });

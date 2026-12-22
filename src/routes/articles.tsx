@@ -22,7 +22,7 @@ export const articlesMetadata = (lang: Lang): Metadata =>
     title: lang === 'en' ? 'Engineering Blog' : 'المدونة الهندسية',
     description:
       lang === 'en'
-        ? 'Read the latest in-depth engineering articles on artificial intelligence, the Internet of Things and modern software systems, written by the Techno Enjaz team.'
+        ? 'Read in-depth engineering articles on artificial intelligence, the Internet of Things and modern software systems, written by the Techno Enjaz team.'
         : 'استكشف أحدث المقالات الهندسية المتخصصة في الذكاء الاصطناعي، إنترنت الأشياء، وبناء الأنظمة البرمجية الحديثة الصادرة عن فريق تكنو إنجاز.',
     path: '/articles'
   });
@@ -54,14 +54,16 @@ export function articleMetadata(lang: Lang, slug: string): Metadata {
   const article = getArticleMeta(slug);
   if (!article) return { title: lang === 'en' ? 'Article not found' : 'المقال غير موجود' };
   const en = lang === 'en';
-
+  // Articles use their own search title without the brand suffix: these titles run 50–60+ chars and the
+  // suffix (" | تكنو إنجاز | Techno Enjaz") only pushed them past the width Google shows before truncating.
   return pageMetadata({
     lang,
-    title: en ? article.titleEn || article.title : article.seoTitle || article.title,
-    description: en ? article.excerptEn || article.excerpt : article.metaDescription || article.excerpt,
+    title: en ? article.seoTitleEn || article.titleEn || article.title : article.seoTitle || article.title,
+    description: en ? article.metaDescriptionEn || article.excerptEn || article.excerpt : article.metaDescription || article.excerpt,
     path: `/articles/${article.slug}`,
     image: article.image,
     type: 'article',
+    absoluteTitle: true,
     publishedTime: `${article.publishedAt}T00:00:00+03:00`,
     modifiedTime: article.modifiedAt ? `${article.modifiedAt}T00:00:00+03:00` : undefined
   });

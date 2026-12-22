@@ -206,8 +206,8 @@ async function runVerification() {
 
     if (pagePath === '/faq') {
       const faqAnswers = document.querySelectorAll('[id^="faq-a-"]');
-      if (faqAnswers.length !== 14) {
-        errors.push(`[/faq] Expected 14 faq-a- elements, found ${faqAnswers.length}`);
+      if (faqAnswers.length !== 17) {
+        errors.push(`[/faq] Expected 17 faq-a- elements, found ${faqAnswers.length}`);
       }
       if (!htmlText.includes('FAQPage')) {
         errors.push(`[/faq] Missing FAQPage schema`);

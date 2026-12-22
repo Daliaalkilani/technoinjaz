@@ -51,9 +51,11 @@ const nextConfig: NextConfig = {
       { source: '/en/403', destination: '/en/access-denied', permanent: false },
       { source: '/en/access-error', destination: '/en/access-denied', permanent: false },
       { source: '/en/projects/military-war-robot-ai', destination: '/en/projects/remote-controlled-ground-robot', permanent: true },
-      // The team lives on the About page (profiles are /team/<id>).
-      { source: '/team', destination: '/about', permanent: false },
-      { source: '/en/team', destination: '/en/about', permanent: false }
+      // The team lives on the About page (profiles are /team/<id>) — permanent move.
+      // statusCode: 301 (not permanent: true) so crawlers see a 301, which is what the
+      // indexing diagnosis asked for; Next otherwise answers 308.
+      { source: '/team', destination: '/about', statusCode: 301 },
+      { source: '/en/team', destination: '/en/about', statusCode: 301 }
     ];
   },
 };

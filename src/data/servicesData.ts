@@ -124,11 +124,11 @@ export const SERVICES: ServiceItem[] = [
     name: { ar: 'تصميم وبرمجة المواقع', en: 'Website Design & Development' },
     metaTitle: {
       ar: 'تصميم مواقع إلكترونية احترافية في السعودية والخليج',
-      en: 'Website Design & Development for Saudi Arabia and the Gulf'
+      en: 'Website Design & Development in Saudi Arabia'
     },
     metaDescription: {
-      ar: 'تصميم مواقع إلكترونية وبرمجة متاجر إلكترونية للشركات في الرياض وجدة والدمام والخليج: موقع سريع متجاوب مع الجوال، عربي وإنجليزي، مهيأ لمحركات البحث. اطلب عرض سعر مجاني.',
-      en: 'Website design and e-commerce development for companies in Riyadh, Jeddah and across the Gulf: fast, mobile-friendly, bilingual and SEO-ready websites. Get a free quote.'
+      ar: 'تصميم مواقع ومتاجر إلكترونية للشركات في الرياض وجدة والدمام والخليج: موقع سريع متجاوب مع الجوال، عربي وإنجليزي، مهيأ لمحركات البحث. اطلب عرض سعر.',
+      en: 'Website design and e-commerce development for companies in Riyadh, Jeddah and the Gulf: fast, mobile-friendly, bilingual, SEO-ready websites.'
     },
     h1: {
       ar: 'تصميم مواقع إلكترونية احترافية للشركات في السعودية والخليج',
@@ -235,12 +235,12 @@ export const SERVICES: ServiceItem[] = [
     icon: 'accounting',
     name: { ar: 'برامج وأنظمة المحاسبة', en: 'Accounting Software & ERP' },
     metaTitle: {
-      ar: 'برنامج محاسبة للشركات ونظام ERP مخصص متوافق مع الفوترة الإلكترونية',
-      en: 'Custom Accounting Software & ERP with Saudi E-Invoicing Support'
+      ar: 'برنامج محاسبة للشركات ونظام ERP مخصص في السعودية',
+      en: 'Custom Accounting Software & ERP in Saudi Arabia'
     },
     metaDescription: {
-      ar: 'تطوير برنامج محاسبة سحابي ونظام ERP مخصص لشركتك في السعودية والخليج: فواتير، مخزون، نقاط بيع، تقارير مالية، وضريبة القيمة المضافة، مع تصميم يراعي متطلبات الفوترة الإلكترونية.',
-      en: 'Custom cloud accounting software and ERP for companies in Saudi Arabia and the Gulf: invoicing, inventory, point of sale, financial reports and VAT, designed around e-invoicing requirements.'
+      ar: 'برنامج محاسبة سحابي ونظام ERP مخصص لشركتك في السعودية والخليج: فواتير، مخزون، نقاط بيع، تقارير وضريبة القيمة المضافة، مع مراعاة الفوترة الإلكترونية.',
+      en: 'Custom cloud accounting software and ERP for companies in Saudi Arabia and the Gulf: invoicing, inventory, POS, financial reports, VAT and e-invoicing needs.'
     },
     h1: {
       ar: 'تطوير برنامج محاسبة ونظام ERP مخصص لشركتك',
@@ -347,12 +347,12 @@ export const SERVICES: ServiceItem[] = [
     icon: 'mobile',
     name: { ar: 'برمجة تطبيقات الجوال', en: 'Mobile App Development' },
     metaTitle: {
-      ar: 'برمجة تطبيقات الجوال iOS وأندرويد للشركات في السعودية والخليج',
-      en: 'iOS & Android Mobile App Development for Saudi Arabia and the Gulf'
+      ar: 'برمجة وتصميم تطبيقات الجوال في السعودية والخليج',
+      en: 'Mobile App Development in Saudi Arabia'
     },
     metaDescription: {
-      ar: 'تصميم وبرمجة تطبيقات جوال احترافية لأندرويد وآيفون للشركات في السعودية والخليج: تطبيقات خدمات وحجوزات ومتاجر ولوحة تحكم، مع نشر على متجر Google Play وApp Store.',
-      en: 'Professional Android and iPhone app design and development for companies in Saudi Arabia and the Gulf: service, booking and store apps with an admin dashboard, published to Google Play and the App Store.'
+      ar: 'تصميم وبرمجة تطبيقات جوال لأندرويد وآيفون للشركات في السعودية والخليج: خدمات وحجوزات ومتاجر مع لوحة تحكم، ونشر على Google Play وApp Store.',
+      en: 'Android and iPhone app development for companies in Saudi Arabia and the Gulf: service, booking and store apps with an admin dashboard and store publishing.'
     },
     h1: {
       ar: 'برمجة تطبيقات جوال احترافية لأندرويد وآيفون',
@@ -460,11 +460,11 @@ export const SERVICES: ServiceItem[] = [
     name: { ar: 'برمجيات مخصصة وتدريب الفرق', en: 'Custom Software & Team Training' },
     metaTitle: {
       ar: 'تطوير برامج خاصة للشركات وتدريب الموظفين عليها',
-      en: 'Custom Business Software Development and Staff Training'
+      en: 'Custom Business Software & Staff Training'
     },
     metaDescription: {
-      ar: 'شركة برمجة تطوّر لك برنامجاً خاصاً بشركتك وتدرّب موظفيك عليه: أتمتة العمليات، أنظمة إدارة داخلية، وجلسات تدريب وأدلة استخدام ودعم مستمر للشركات في السعودية والخليج.',
-      en: 'A software company that builds your own business system and trains your staff on it: process automation, internal management systems, training sessions, user guides and ongoing support for companies in Saudi Arabia and the Gulf.'
+      ar: 'شركة برمجة تطوّر برنامجاً خاصاً بشركتك وتدرّب موظفيك عليه: أتمتة العمليات، أنظمة إدارة داخلية، أدلة استخدام ودعم مستمر في السعودية والخليج.',
+      en: 'We build your company’s own software and train your staff on it: process automation, internal systems, user guides and support in Saudi Arabia and the Gulf.'
     },
     h1: {
       ar: 'برمجيات مخصصة لشركتك مع تدريب فريقك على استخدامها',
@@ -571,12 +571,12 @@ export const SERVICES: ServiceItem[] = [
     icon: 'ai',
     name: { ar: 'حلول الذكاء الاصطناعي', en: 'AI Solutions' },
     metaTitle: {
-      ar: 'حلول الذكاء الاصطناعي للشركات: شات بوت ورؤية حاسوبية وأتمتة',
-      en: 'AI Solutions for Businesses: Chatbots, Computer Vision & Automation'
+      ar: 'حلول الذكاء الاصطناعي للشركات في السعودية',
+      en: 'AI Solutions for Businesses in Saudi Arabia'
     },
     metaDescription: {
       ar: 'حلول ذكاء اصطناعي للشركات في السعودية والخليج: شات بوت واتساب يرد على عملائك، رؤية حاسوبية للمراقبة والحضور، وتحليل البيانات وأتمتة المهام بالذكاء الاصطناعي.',
-      en: 'AI solutions for companies in Saudi Arabia and the Gulf: WhatsApp chatbots that answer customers, computer vision for monitoring and attendance, data analysis and AI task automation.'
+      en: 'AI solutions for companies in Saudi Arabia and the Gulf: WhatsApp chatbots, computer vision for monitoring and attendance, data analysis and automation.'
     },
     h1: {
       ar: 'حلول الذكاء الاصطناعي للشركات في السعودية والخليج',
@@ -683,12 +683,12 @@ export const SERVICES: ServiceItem[] = [
     icon: 'iot',
     name: { ar: 'إنترنت الأشياء والأنظمة المدمجة', en: 'IoT & Embedded Systems' },
     metaTitle: {
-      ar: 'حلول إنترنت الأشياء والأنظمة المدمجة والأتمتة الصناعية',
-      en: 'IoT, Embedded Systems and Industrial Automation Solutions'
+      ar: 'حلول إنترنت الأشياء والأنظمة المدمجة للشركات',
+      en: 'IoT & Embedded Systems Solutions'
     },
     metaDescription: {
       ar: 'تصميم حلول إنترنت الأشياء والأنظمة المدمجة والأتمتة للمصانع والمزارع والمباني في السعودية والخليج: حساسات ومراقبة عن بُعد ولوحات تحكم سحابية وبرمجة PLC.',
-      en: 'IoT, embedded systems and automation for factories, farms and buildings in Saudi Arabia and the Gulf: sensors, remote monitoring, cloud dashboards and PLC programming.'
+      en: 'IoT and embedded systems for factories, farms and buildings in Saudi Arabia and the Gulf: sensors, remote monitoring, cloud dashboards and PLC.'
     },
     h1: {
       ar: 'حلول إنترنت الأشياء والأنظمة المدمجة للمصانع والمباني',

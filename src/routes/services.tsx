@@ -9,16 +9,16 @@ import type { Lang } from '@/i18n/locale';
 
 const HUB = {
   ar: {
-    title: 'خدمات البرمجة وتصميم المواقع وأنظمة المحاسبة في السعودية والخليج',
+    title: 'شركة برمجة في السعودية والخليج: مواقع وتطبيقات',
     name: 'الخدمات',
     description:
-      'تكنو إنجاز شركة برمجة تخدم السعودية والخليج عن بُعد: تصميم مواقع إلكترونية، برامج محاسبة وأنظمة ERP، برمجة تطبيقات الجوال، برمجيات مخصصة مع تدريب الموظفين، ذكاء اصطناعي وإنترنت أشياء.'
+      'شركة برمجة تخدم السعودية والخليج عن بُعد: تصميم مواقع، برامج محاسبة وERP، تطبيقات جوال، برمجيات مخصصة مع تدريب الموظفين، ذكاء اصطناعي وإنترنت أشياء.'
   },
   en: {
-    title: 'Software, Website & Accounting System Development in Saudi Arabia and the Gulf',
+    title: 'Software & Website Company in Saudi Arabia',
     name: 'Services',
     description:
-      'Techno Enjaz is a software company serving Saudi Arabia and the Gulf remotely: website design, accounting software and ERP, mobile apps, custom software with staff training, AI and IoT.'
+      'A software company serving Saudi Arabia and the Gulf remotely: websites, accounting software and ERP, mobile apps, custom software with training, AI and IoT.'
   }
 } as const;
 

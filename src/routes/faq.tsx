@@ -12,7 +12,7 @@ export const faqMetadata = (lang: Lang): Metadata =>
     title: lang === 'en' ? 'FAQ: Pricing, Timelines & How We Work' : 'الأسئلة الشائعة: التكلفة والمدة وطريقة العمل',
     description:
       lang === 'en'
-        ? 'Answers about Techno Enjaz services for companies in Saudi Arabia and the Gulf: website, app and accounting software pricing, timelines, staff training and support after delivery.'
+        ? 'Answers for companies in Saudi Arabia and the Gulf: website, app and accounting software pricing, timelines, staff training and support after delivery.'
         : 'إجابات عن خدمات تكنو إنجاز للشركات في السعودية والخليج: تكلفة ومدة تصميم المواقع والتطبيقات وبرامج المحاسبة، تدريب الموظفين، والدعم بعد التسليم.',
     path: '/faq'
   });

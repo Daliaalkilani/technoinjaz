@@ -11,8 +11,8 @@ export const contactMetadata = (lang: Lang): Metadata =>
     title: lang === 'en' ? 'Request a Quote: Website, App or Accounting Software' : 'اطلب عرض سعر لموقعك أو تطبيقك أو برنامج المحاسبة',
     description:
       lang === 'en'
-        ? 'Talk to Techno Enjaz engineers about your website, mobile app, accounting/ERP system or custom software. Companies in Saudi Arabia and the Gulf: free discovery call, reply within one business day.'
-        : 'تواصل مع مهندسي تكنو إنجاز بخصوص موقعك أو تطبيق الجوال أو برنامج المحاسبة أو نظامك الخاص. للشركات في السعودية والخليج: جلسة تحليل مجانية ورد خلال يوم عمل واحد.',
+        ? 'Talk to our engineers about your website, app, accounting/ERP or custom software. Serving Saudi Arabia and the Gulf: free discovery call, reply in one day.'
+        : 'تواصل مع مهندسي تكنو إنجاز بخصوص موقعك أو تطبيقك أو برنامج المحاسبة أو نظامك الخاص. للشركات في السعودية والخليج: جلسة تحليل مجانية ورد خلال يوم عمل.',
     path: '/contact'
   });
 

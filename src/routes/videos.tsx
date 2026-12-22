@@ -11,7 +11,7 @@ import { localePath, type Lang } from '@/i18n/locale';
 export const videosMetadata = (lang: Lang): Metadata =>
   pageMetadata({
     lang,
-    title: lang === 'en' ? 'Live Projects & Interactive Demos' : 'المشاريع الحية والنماذج التفاعلية',
+    title: lang === 'en' ? 'Live Projects & Interactive Demos' : 'مشاريع حية ونماذج تفاعلية',
     description:
       lang === 'en'
         ? 'Live walkthroughs and interactive videos of the latest engineering systems, cloud platforms and hardware built by Techno Enjaz.'

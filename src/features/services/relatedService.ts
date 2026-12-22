@@ -17,7 +17,12 @@ const ARTICLE_SERVICE: Record<string, string> = {
   'ai-image-classification': 'ai-solutions',
   '5g-nr-radio-architecture': 'iot-embedded-systems',
   'smart-ai-ride-pooling': 'ai-solutions',
-  'ai-agent-benchmark-zeros-vs-opens': 'ai-solutions'
+  'ai-agent-benchmark-zeros-vs-opens': 'ai-solutions',
+  'ai-robotics-project-ideas': 'ai-solutions',
+  'yolo-object-detection-guide': 'ai-solutions',
+  'face-recognition-attendance-system': 'ai-solutions',
+  'arduino-vs-esp32': 'iot-embedded-systems',
+  'arduino-projects-for-beginners': 'iot-embedded-systems'
 };
 
 const PROJECT_CATEGORY_SERVICE: Record<string, string> = {
