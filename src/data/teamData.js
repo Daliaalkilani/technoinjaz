@@ -25,10 +25,10 @@ export const teamMembers = [
     missionEn: 'Scientific and practical progress and advancement to elevate all disciplines.',
     goals: 'رفع الوعي للأشخاص الطموحين ومتابعتهم عن طريق استقطاب مشاريع وتدريبهم بها.',
     goalsEn: 'Raising awareness for ambitious talents and guiding them through project acquisition and intensive training.',
-    bio: 'مستشار في المشاريع الهندسية والتقنية، ومدرب في مجالات الأردوينو والروبوتيك وأنظمة التحكم والأتمتة، أشرف على أكثر من 500 مشروع تقني.',
-    bioEn: 'Engineering consultant specializing in graduation projects, and technical trainer in Arduino, robotics, and automation systems, supervised 500+ technical projects.',
-    shortBio: 'مستشار في المشاريع الهندسية والتقنية، ومدرب تقني في الروبوتيك والأردوينو، أشرف على أكثر من 500 مشروع تقني.',
-    shortBioEn: 'Engineering consultant & technical trainer in robotics and Arduino, supervised 500+ technical projects.',
+    bio: 'مستشار في المشاريع الهندسية والتقنية، ومدرب في مجالات الأردوينو والروبوتيك وأنظمة التحكم والأتمتة، أشرف على أكثر من 1000 مشروع تقني.',
+    bioEn: 'Engineering consultant specializing in graduation projects, and technical trainer in Arduino, robotics, and automation systems, supervised 1000+ technical projects.',
+    shortBio: 'مستشار في المشاريع الهندسية والتقنية، ومدرب تقني في الروبوتيك والأردوينو، أشرف على أكثر من 1000 مشروع تقني.',
+    shortBioEn: 'Engineering consultant & technical trainer in robotics and Arduino, supervised 1000+ technical projects.',
     education: [
       {
         degree: 'ماجستير في هندسة التحكم والأتمتة',
@@ -57,8 +57,8 @@ export const teamMembers = [
         titleEn: 'Al-Bassel Award for First Rank Academic Excellence'
       },
       {
-        title: 'إنجاز والإشراف على أكثر من 500 مشروع تقني خلال 5 سنوات',
-        titleEn: 'Supervision & Delivery of 500+ Technical & Graduation Projects'
+        title: 'إنجاز والإشراف على أكثر من 1000 مشروع تقني خلال 5 سنوات',
+        titleEn: 'Supervision & Delivery of 1000+ Technical & Graduation Projects'
       }
     ],
     trainings: [
@@ -97,7 +97,7 @@ export const teamMembers = [
     },
     projects: [
       {
-        name: 'إشراف على أكثر من 500 مشروع تقني',
+        name: 'إشراف على أكثر من 1000 مشروع تقني',
         desc: 'توجيه هندسي وتطبيقي شامل لطلاب كليات الهندسة والتقنيات مع نماذج عملية واختبارات حقيقية.'
       },
       {
@@ -111,7 +111,7 @@ export const teamMembers = [
     ],
     projectsEn: [
       {
-        name: '500+ Graduation & Engineering Projects Supervision',
+        name: '1000+ Graduation & Engineering Projects Supervision',
         desc: 'Comprehensive technical mentorship and hardware/software execution for engineering students with real prototypes.'
       },
       {

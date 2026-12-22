@@ -26,7 +26,7 @@ export function abdulghaniPersonSchema(lang: Lang = 'ar') {
       url: url('en', ABDULGHANI_PATH),
       image: absoluteUrl('/images/team/abdulghani.jpg'),
       jobTitle: 'Engineering Projects Consultant & Technical Trainer',
-      description: 'Eng. Abdalgani Alhamdi is an engineering consultant for technical projects and the founder and leader of the Techno Enjaz team. He holds a bachelor’s degree in Automatic Control & Computer Engineering, is studying for a master’s in Control Engineering & Automation, and received the Al-Bassel award for first rank in his fourth year. Over the last five years he has delivered or supervised 500+ technical projects, and placed sixth nationwide in the “Tamayuz for Innovation & Invention” competition.',
+      description: 'Eng. Abdalgani Alhamdi is an engineering consultant for technical projects and the founder and leader of the Techno Enjaz team. He holds a bachelor’s degree in Automatic Control & Computer Engineering, is studying for a master’s in Control Engineering & Automation, and received the Al-Bassel award for first rank in his fourth year. Over the last five years he has delivered or supervised 1000+ technical projects, and placed sixth nationwide in the “Tamayuz for Innovation & Invention” competition.',
       knowsAbout: [
         'Engineering & technical projects',
         'Arduino programming',
@@ -40,7 +40,7 @@ export function abdulghaniPersonSchema(lang: Lang = 'ar') {
       award: [
         '6th place nationwide in the “Tamayuz for Innovation & Invention” competition',
         'Al-Bassel award for first rank academic excellence (4th year)',
-        'Delivery & supervision of 500+ technical projects'
+        'Delivery & supervision of 1000+ technical projects'
       ],
       worksFor: { '@id': ORG_ID },
       disambiguatingDescription: '“Change begins from within — start with yourself, then change the world.” Vision: an interconnected, independent and highly proficient community. Mission: scientific and practical progress to elevate every field. Goals: raising awareness among ambitious people and mentoring them through real projects and training.',
@@ -61,7 +61,7 @@ export function abdulghaniPersonSchema(lang: Lang = 'ar') {
     url: url('ar', ABDULGHANI_PATH),
     image: absoluteUrl('/images/team/abdulghani.jpg'),
     jobTitle: 'مستشار في المشاريع الهندسية ومدرب في المجالات التقنية',
-    description: 'المهندس عبد الغني الحمدي مهندس ومستشار هندسي متخصّص في المشاريع التقنية، وقائد ومؤسس فريق «تكنو إنجاز». حاصل على درجة البكالوريوس في هندسة التحكّم الآلي والحواسيب، ويدرس الماجستير في هندسة التحكّم والأتمتة، وحاصل على شهادة الباسل للمرتبة الأولى في السنة الرابعة. ساهم في إنجاز والإشراف على أكثر من 500 مشروع تقني خلال السنوات الخمس الماضية، وحصل على المركز السادس ضمن مسابقة «تميّز للإبداع والاختراع» على مستوى القطر.',
+    description: 'المهندس عبد الغني الحمدي مهندس ومستشار هندسي متخصّص في المشاريع التقنية، وقائد ومؤسس فريق «تكنو إنجاز». حاصل على درجة البكالوريوس في هندسة التحكّم الآلي والحواسيب، ويدرس الماجستير في هندسة التحكّم والأتمتة، وحاصل على شهادة الباسل للمرتبة الأولى في السنة الرابعة. ساهم في إنجاز والإشراف على أكثر من 1000 مشروع تقني خلال السنوات الخمس الماضية، وحصل على المركز السادس ضمن مسابقة «تميّز للإبداع والاختراع» على مستوى القطر.',
     knowsAbout: [
       'المشاريع الهندسية والتقنية',
       'برمجة لوحات الأردوينو',
@@ -75,7 +75,7 @@ export function abdulghaniPersonSchema(lang: Lang = 'ar') {
     award: [
       'المركز السادس ضمن مسابقة «تميّز للإبداع والاختراع» على مستوى القطر',
       'شهادة الباسل للمرتبة الأولى في السنة الرابعة للتفوق الدراسي',
-      'إنجاز والإشراف على أكثر من 500 مشروع تقني'
+      'إنجاز والإشراف على أكثر من 1000 مشروع تقني'
     ],
     worksFor: {
       '@id': ORG_ID

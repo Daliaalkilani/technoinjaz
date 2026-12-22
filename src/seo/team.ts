@@ -47,7 +47,7 @@ function fitDescription(body: string, tail: string, max = 158): string {
 export function memberSeoDescription(member: any, lang: Lang = 'ar'): string {
   if (lang === 'en') return memberSeoDescriptionEn(member);
   if (member.id === 'abdulghani') {
-    return 'المهندس عبد الغني الحمدي، مستشار في المشاريع الهندسية ومشاريع التخرج التقنية، ومدرب في الأردوينو والروبوتيك والتحكم، وقائد ومؤسس تكنو إنجاز. أشرف على 500+ مشروع تقني.';
+    return 'المهندس عبد الغني الحمدي، مؤسس تكنو إنجاز ومستشار في المشاريع الهندسية ومدرب في الأردوينو والروبوتيك والتحكم. أشرف على أكثر من 1000 مشروع تقني.';
   }
   const bio = String(member.bio || member.shortBio || '').trim();
   const ar = bio.length > 150 ? String(member.shortBio || bio).trim() : bio;
@@ -59,7 +59,7 @@ export function memberSeoDescription(member: any, lang: Lang = 'ar'): string {
 
 function memberSeoDescriptionEn(member: any): string {
   if (member.id === 'abdulghani') {
-    return 'Eng. Abdalgani Alhamdi — engineering projects and graduation-projects consultant, trainer in Arduino, robotics and control, and founder of Techno Enjaz. Supervised 500+ technical projects.';
+    return 'Eng. Abdalgani Alhamdi, founder of Techno Enjaz, engineering projects consultant and trainer in Arduino, robotics and control. Supervised 1000+ projects.';
   }
   const bio = String(member.bioEn || member.shortBioEn || '').trim();
   const body = bio.length > 150 ? String(member.shortBioEn || bio).trim() : bio;
