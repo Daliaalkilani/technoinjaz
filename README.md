@@ -36,7 +36,7 @@ The site is a bilingual (Arabic-first, English toggle) Next.js application deplo
 | Area | Routes | Notes |
 | --- | --- | --- |
 | Home | `/` | 3D hero, project spiral, video deck, team section |
-| Projects | `/projects`, `/projects/[slug]` | 77 documented engineering projects (Markdown, AR + EN), some with PDF reports |
+| Projects | `/projects`, `/projects/[slug]` | 77 documented engineering projects (Markdown, AR + EN); 75 open their graduation report as a 3D flipbook (`pdfUrl`) |
 | Articles | `/articles`, `/articles/[slug]` | 27 long-form articles (technical and business guides), likes and threaded comments |
 | Videos | `/videos` | Engineering demo videos and live-platform reels |
 | Library | `/library` | 3D bookcase and flipbook viewer for technical files |
@@ -283,8 +283,9 @@ Report vulnerabilities privately to `info@technoenjaz.com` rather than opening a
 - Every `<img>` needs a meaningful `alt` (or `alt=""` when decorative) and explicit `width`/`height`.
 - New indexable routes must be added to `sitemap.ts`, and private ones to `robots.ts`.
 - Do not add `loading.tsx` to an indexable route. It wraps the page in a Suspense boundary, so the prerendered HTML ships an empty `<main>` and the real content in a hidden `<div hidden id="S:0">` that only JavaScript moves into place. Google renders it, but AI crawlers (GPTBot, ClaudeBot, PerplexityBot) read raw HTML. `tests/no-js.spec.ts` catches this.
-- Article and project pages link to their matching service page through `src/features/services/relatedService.ts` (explicit map, then keyword fallback). Add new articles to the map when the fallback picks the wrong service.
+- The services pages were removed in December 2026 (owner decision): `/services`, `/services/*` and their English twins redirect to the home page (`redirects()` in `next.config.ts`). Do not re-add service links, callouts or sitemap entries without an explicit request.
 - After each deploy run `npm run indexnow` (Bing / ChatGPT search / Copilot are notified of every sitemap URL; the key file sits in `public/`).
+- After a deploy that touches routes or content, audit the sitemap end to end: unique URLs, counts that match `src/content`, `hreflang` on every entry, and HTTP 200 for every page, image and video URL it lists.
 
 ## Content management
 
@@ -296,6 +297,17 @@ Report vulnerabilities privately to `info@technoenjaz.com` rather than opening a
 | Team | `src/data/teamData.js` |
 | Videos / reels | `src/data/videosData.ts`, `src/data/projectReelsData.ts` |
 | FAQ | `src/data/faqData.ts` |
+| Project covers | `public/images/projects/<slug>.jpg` (1600×900 or larger) — cinematic night-navy scene with real hardware and holographic lines, **no text and no logo** |
+| Article covers | `public/images/articles/<slug>.jpg` (1280×720) — same scene style **with** the Arabic headline, a sub-line and the brand logo overlaid |
+| Project books | `public/docs/projects/<slug>.pdf` — the graduation report, compressed with Ghostscript (`-dPDFSETTINGS=/ebook`) to stay under ~3 MB because Workers assets do not serve byte ranges |
+
+**Adding a project:**
+
+1. Write `src/content/projects/<slug>.md` and `src/content/projects-en/<slug>.md` (title, facts table, problem, the office's role, images under `public/images/projects/body/`).
+2. Add the entry to `PROJECTS_DATA` in `src/data/projectsData.ts`: both language variants, SEO fields, `image`, `tags` and — when a report exists — `pdfUrl`.
+3. Generate the cover in the brand style (prompt template in `docs/image-prompts/new-project-covers.md`) and save it as `public/images/projects/<slug>.jpg`. Never add text or a logo to a project cover.
+4. `npm run build` regenerates the responsive variants under `public/_img/` and the manifest; commit them together with the source image.
+5. Verify the page in both languages, the PDF opens in the flipbook, and the sitemap gains the two URLs.
 
 **Adding a team member:**
 
