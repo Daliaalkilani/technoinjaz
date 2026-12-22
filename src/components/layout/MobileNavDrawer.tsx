@@ -7,7 +7,6 @@ import {
   X,
   Home,
   FolderGit2,
-  Briefcase,
   Video,
   BookOpen,
   HelpCircle,
@@ -69,7 +68,6 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
 
   const navItems = [
     { label: t.nav.home, href: '/', icon: Home, matchExact: true },
-    { label: t.nav.services, href: '/services', icon: Briefcase },
     { label: t.nav.projects, href: '/projects', icon: FolderGit2 },
     { label: t.nav.videos, href: '/videos', icon: Video },
     { label: t.nav.articles, href: '/articles', icon: BookOpen },

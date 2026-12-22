@@ -95,7 +95,6 @@ export function AppShell({ children }: AppShellProps) {
   // Navigation Items
   const navItems = [
     { label: t.nav.home, href: '/' },
-    { label: t.nav.services, href: '/services' },
     { label: t.nav.projects, href: '/projects' },
     { label: t.nav.videos, href: '/videos' },
     { label: t.nav.articles, href: '/articles' },
