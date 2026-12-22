@@ -1455,4 +1455,664 @@ export const PROJECT_QA: Record<string, QAItem[]> = {
       aEn: "It was tested on a laptop's built-in camera, and the report describes response as near-instant, accuracy as high, and spoofing detection as effective, but gives no numerical values or test-set size. Its limits include sensitivity to lighting, side angles, glasses, and masks, and operation with one camera and a local SQLite database.",
     },
   ],
+  "five-color-sorting-machine-arduino-nano": [
+    {
+      q: "كم لوناً تستطيع الآلة فرزه؟",
+      a: "خمسة ألوان: الأحمر والأخضر والأزرق والأصفر والبرتقالي. وتصنف القطعة التي لا تطابقها على أنها غير معروفة.",
+      qEn: "How many colors can the machine sort?",
+      aEn: "Five: red, green, blue, yellow and orange. Items that match none are marked unknown."
+    },
+    {
+      q: "ما الفرق بين هذه الآلة وذراع الفرز الروبوتية؟",
+      a: "تعتمد الآلة على سقوط القطعة في مسار مائل يوجهه سيرفو، بينما تلتقط الذراع القطعة من سير ناقل وتحملها إلى الصندوق.",
+      qEn: "How is it different from a robotic sorting arm?",
+      aEn: "This machine lets items fall through a servo-guided chute, while the arm picks items from a conveyor and carries them to a box."
+    },
+    {
+      q: "ما مكونات آلة فرز الألوان؟",
+      a: "Arduino Nano وكاميرا متصلة بحاسوب وسيرفو SG90 وMG995 وحساس IR وشاشة LCD، مع برنامج Python وOpenCV.",
+      qEn: "What does the color sorting machine use?",
+      aEn: "An Arduino Nano, a camera connected to a computer, SG90 and MG995 servos, an IR sensor and an LCD, with Python and OpenCV software."
+    }
+  ],
+  "stair-climbing-electric-wheelchair": [
+    {
+      q: "كيف يصعد الكرسي المتحرك الدرج؟",
+      a: "يتحرك على سير مطاطي مسنن يلامس درجتين أو أكثر، ويقيس حساس الميلان زاوية المقعد ليعدلها مشغل خطي.",
+      qEn: "How does the wheelchair climb stairs?",
+      aEn: "It moves on toothed rubber tracks that touch two or more steps, while a tilt sensor and linear actuator adjust the seat."
+    },
+    {
+      q: "هل يستطيع النموذج حمل شخص؟",
+      a: "لا. هو نموذج مصغر حمولته القصوى 2 كغ، وهدفه إثبات المبدأ قبل بناء كرسي كامل واختباره.",
+      qEn: "Can the prototype carry a person?",
+      aEn: "No. It is a small model with a 2 kg maximum load, meant to prove the principle before a full-size chair is built and tested."
+    },
+    {
+      q: "على أي درج اختُبر النموذج؟",
+      a: "اختُبر على درج خشبي مصغر بزاوية 30 درجة، ونجح في الصعود والنزول مع تعديل زاوية المقعد.",
+      qEn: "Which stairs was it tested on?",
+      aEn: "A scaled wooden staircase at 30 degrees. It climbed and descended while adjusting the seat angle."
+    }
+  ],
+  "smart-vital-signs-monitoring": [
+    {
+      q: "كيف يقرأ النظام جهاز ضغط لا يرسل بيانات؟",
+      a: "يشغله بمرحّل، وينتظر استقرار الشاشة، ثم تصورها الكاميرا ويستخرج Gemini Vision الأرقام ويحفظها في السجل.",
+      qEn: "How does the system read a monitor that cannot send data?",
+      aEn: "A relay starts it, the system waits for the screen to settle, then a camera photographs it and Gemini Vision extracts and saves the numbers."
+    },
+    {
+      q: "هل يمكن الاعتماد على النظام في التشخيص؟",
+      a: "لا. هو نموذج أكاديمي غير معتمد طبياً، ونتائجه للعرض والمتابعة التجريبية. يجب الرجوع إلى الطبيب وأجهزة معتمدة.",
+      qEn: "Can the system be relied on for diagnosis?",
+      aEn: "No. It is an academic prototype without medical certification. Its results are for demonstration; consult a doctor and certified devices."
+    },
+    {
+      q: "ما الحساس المستخدم لقياس الأكسجين والنبض؟",
+      a: "يستخدم المشروع حساس MAX30100 مع لوحة NodeMCU ESP8266 التي ترسل القراءات إلى الخادم عبر Wi-Fi.",
+      qEn: "Which sensor measures oxygen and pulse?",
+      aEn: "The project uses a MAX30100 with a NodeMCU ESP8266, which sends readings to the server over Wi-Fi."
+    }
+  ],
+  "jewelry-store-theft-detection-camera": [
+    {
+      q: "كيف يعرف النظام أن الحركة مشبوهة؟",
+      a: "يحدد المستخدم منطقة الدرج، ثم يتتبع YOLO Pose اليد. إذا دخلت المنطقة واستمرت الحركة والبائع غائب أو ملتفت، يصدر تنبيه سرقة محتملة.",
+      qEn: "How does the system decide movement is suspicious?",
+      aEn: "The user marks the drawer area and YOLO Pose tracks hands. If a hand enters and stays while the seller is away or turned, it raises a possible theft alert."
+    },
+    {
+      q: "أين يصل التنبيه؟",
+      a: "يظهر على شاشة النظام، وتصل رسالة عبر Telegram تتضمن وقت الحادثة ووصف الحالة.",
+      qEn: "Where does the alert go?",
+      aEn: "It appears on screen, and a Telegram message is sent with the time and a description."
+    },
+    {
+      q: "هل يثبت التنبيه وقوع سرقة؟",
+      a: "لا. هو إشارة تحتاج إلى مراجعة إنسان للفيديو، وقد تؤثر زاوية الكاميرا أو الأجسام الحاجبة في النتيجة.",
+      qEn: "Does an alert prove a theft?",
+      aEn: "No. It is a signal for a person to review the video. Camera angle or blocked views can affect the result."
+    }
+  ],
+  "fire-smoke-detection-yolo": [
+    {
+      q: "هل يغني النظام عن جهاز إنذار الحريق؟",
+      a: "لا. هو نموذج أولي مساند اكتشف نحو 67% من حالات الحريق في الاختبار، ويجب أن تبقى أجهزة الإنذار المعتمدة هي الأساس.",
+      qEn: "Does the system replace a fire alarm?",
+      aEn: "No. It is a supporting prototype that detected about 67% of fire cases in testing. Certified alarms must remain the primary protection."
+    },
+    {
+      q: "لماذا كان كشف الدخان أضعف من كشف النار؟",
+      a: "لأن بيانات التدريب ضمت 571 مثالاً للدخان مقابل 1575 للحريق، ولأن الدخان شفاف ومتغير الشكل ويشبه الغيوم أو الغبار.",
+      qEn: "Why was smoke detection weaker than fire detection?",
+      aEn: "The training data had 571 smoke examples against 1,575 for fire, and smoke is transparent, changes shape and resembles cloud or dust."
+    },
+    {
+      q: "هل يعمل النظام على كاميرا مباشرة؟",
+      a: "نعم، يقبل بث الكاميرا المباشر أو ملف فيديو، ويرسم مربعاً حول الخطر ثم يعرض تحذيراً ويطلق إنذاراً صوتياً.",
+      qEn: "Does it work with a live camera?",
+      aEn: "Yes. It accepts a live camera feed or a video file, draws a box around the danger, shows a warning and sounds an alarm."
+    }
+  ],
+  "traffic-reports-violations-system": [
+    {
+      q: "كيف يُوجه البلاغ إلى الجهة المناسبة؟",
+      a: "يحلل Gemini وصف البلاغ ويقترح نوعه وخطورته، ثم يوجهه النظام بحسب النوع والموقع، ويراجعه الشرطي المسؤول.",
+      qEn: "How does a report reach the right department?",
+      aEn: "Gemini analyzes the description and suggests type and severity. The system routes it by type and location, and the officer in charge reviews it."
+    },
+    {
+      q: "هل النظام خدمة مرورية رسمية؟",
+      a: "لا، هو مشروع أكاديمي يستخدم بيانات تجريبية ولا يرتبط بجهة مرور أو طوارئ رسمية.",
+      qEn: "Is this an official traffic service?",
+      aEn: "No. It is an academic project with sample data and no link to an official traffic or emergency authority."
+    },
+    {
+      q: "ماذا تعرض لوحة الإدارة؟",
+      a: "تعرض زمن الاستجابة ونسبة حل البلاغات وتوزع المخالفات حسب الوقت والاتجاهات، مع تقارير مخصصة.",
+      qEn: "What does the administration panel show?",
+      aEn: "Response time, resolution rate, violations by time and trends, along with custom reports."
+    }
+  ],
+  "ai-virtual-try-on-fashion-store": [
+    {
+      q: "كيف تعمل تجربة الملابس الافتراضية؟",
+      a: "ترفع المتسوقة صورتها، فيرسلها الخادم مع صورة القطعة إلى Google Gemini، ثم تظهر صورة تقريبية لها وهي ترتدي القطعة.",
+      qEn: "How does virtual try-on work?",
+      aEn: "The shopper uploads a photo, the server sends it with the item's photo to Google Gemini, and an approximate image of her wearing the item appears."
+    },
+    {
+      q: "هل تضمن الصورة أن المقاس مناسب؟",
+      a: "لا. الصورة تساعد على تخيل الشكل العام فقط، ولا تقيس الجسم أو تضمن المقاس وانسدال القماش.",
+      qEn: "Does the image guarantee the right size?",
+      aEn: "No. It helps the shopper picture the overall look. It does not measure the body or guarantee fit and drape."
+    },
+    {
+      q: "ما التقنيات المستخدمة في المتجر؟",
+      a: "الواجهة بـ React وTailwind CSS، والخادم بـ Laravel مع REST API وقاعدة SQLite، ويولد Google Gemini صور التجربة.",
+      qEn: "Which technologies does the store use?",
+      aEn: "The front end uses React and Tailwind CSS, the server uses Laravel with a REST API and SQLite, and Google Gemini generates the try-on images."
+    }
+  ],
+  "ai-jewelry-design-store": [
+    {
+      q: "كيف يصمم العميل خاتماً بالذكاء الاصطناعي؟",
+      a: "يختار نوع القطعة والمعدن والعيار واللون والحجر والنمط، ثم يراجع الملخص ويولد Google Gemini صورة للتصميم.",
+      qEn: "How does a customer design a ring with AI?",
+      aEn: "They choose the piece, metal, karat, color, gemstone and style, review a summary, then Google Gemini generates the design image."
+    },
+    {
+      q: "هل يستطيع الصائغ تنفيذ الصورة مباشرة؟",
+      a: "تصلح الصورة لشرح الفكرة، لكن الصائغ يحتاج إلى قياسات دقيقة ونوع الحجر والوزن والعيار قبل التنفيذ.",
+      qEn: "Can a jeweler make the image directly?",
+      aEn: "The image explains the idea, but the jeweler needs exact measurements, stone type, weight and karat before making it."
+    },
+    {
+      q: "ما التقنيات المستخدمة في منصة المجوهرات؟",
+      a: "Next.js وTypeScript للواجهة، وFastAPI وMySQL للخادم والبيانات، وGoogle Gemini لتوليد الصور.",
+      qEn: "Which technologies does the platform use?",
+      aEn: "Next.js and TypeScript for the interface, FastAPI and MySQL for the server and data, and Google Gemini for images."
+    }
+  ],
+  "dealak-real-estate-app": [
+    {
+      q: "ما أنواع العقود التي يدعمها DEALAK؟",
+      a: "يدعم البيع والإيجار اليومي والشهري والسنوي للمنازل والمكاتب والشقق والأراضي.",
+      qEn: "Which contract types does DEALAK support?",
+      aEn: "Sale and daily, monthly or yearly rent for homes, offices, apartments and land."
+    },
+    {
+      q: "هل العقارات المعروضة حقيقية؟",
+      a: "لا، العقارات والأسعار في صور المشروع بيانات تجريبية لعرض وظائف التطبيق.",
+      qEn: "Are the properties real?",
+      aEn: "No. Properties and prices in the project images are sample data to show how the app works."
+    },
+    {
+      q: "بأي تقنيات بُني التطبيق العقاري؟",
+      a: "بُني تطبيق الهاتف بـ Flutter، والخادم بـ Laravel مع REST API، وتعمل المحادثة الفورية عبر Laravel Reverb.",
+      qEn: "What was the real estate app built with?",
+      aEn: "The phone app uses Flutter, the server uses Laravel with a REST API, and live chat runs on Laravel Reverb."
+    }
+  ],
+  "smart-learn-lecture-summary-quiz-platform": [
+    {
+      q: "كيف تولد المنصة الاختبار من المحاضرة؟",
+      a: "يرسل النظام محتوى المحاضرة إلى Gemini فيقترح أسئلة اختيار من متعدد، ثم يراجعها الأستاذ ويعدلها قبل النشر.",
+      qEn: "How does the platform create a quiz from a lecture?",
+      aEn: "It sends the lecture content to Gemini, which suggests multiple-choice questions. The teacher reviews and edits them before publishing."
+    },
+    {
+      q: "ما مستويات التلخيص المتاحة؟",
+      a: "ثلاثة مستويات: موجز للمراجعة السريعة، ومتوازن للأفكار الأساسية، ومفصل لمن يريد شرحاً أوسع.",
+      qEn: "Which summary levels are available?",
+      aEn: "Three: brief for quick review, balanced for the main ideas, and detailed for a fuller explanation."
+    },
+    {
+      q: "هل تغني الملخصات عن قراءة المحاضرة؟",
+      a: "لا. تساعد على المراجعة والتنظيم، لكنها قد تسقط تفصيلاً مهماً، ويجب الرجوع إلى المحاضرة الأصلية.",
+      qEn: "Do summaries replace the lecture?",
+      aEn: "No. They help with review and organization but may leave out an important detail, so students should return to the original."
+    }
+  ],
+  "smart-quran-memorization-platform": [
+    {
+      q: "كيف تساعد المنصة على تثبيت الحفظ؟",
+      a: "تحدد مواعيد المراجعة بخوارزمية SM-2، فتعود الآيات التي تعثر فيها المتعلم سريعاً وتتباعد مراجعة المتقن منها.",
+      qEn: "How does the platform help retain memorization?",
+      aEn: "It schedules review with SM-2, so difficult verses return soon and mastered ones are reviewed at longer intervals."
+    },
+    {
+      q: "هل تصحح المنصة التجويد؟",
+      a: "لا. تقارن الكلمات المسموعة بنص الآيات ولا تقيّم التجويد أو المخارج، ويبقى التلقي على معلم متقن ضرورياً.",
+      qEn: "Does the platform correct tajweed?",
+      aEn: "No. It compares spoken words with the text and does not assess tajweed or articulation. A skilled teacher remains necessary."
+    },
+    {
+      q: "هل يمكن التسميع من الهاتف؟",
+      a: "المنصة موقع ويب يفتح من المتصفح ويحتاج إلى الميكروفون واتصال الإنترنت، ولا يتوفر تطبيق مستقل للجوال حالياً.",
+      qEn: "Can learners recite from a phone?",
+      aEn: "The platform is a website opened in a browser and needs a microphone and internet access. There is no separate mobile app yet."
+    }
+  ],
+  "small-business-erp-ai-platform": [
+    {
+      q: "ما الأقسام التي تغطيها منصة إدارة الشركات؟",
+      a: "تغطي المحاسبة والفواتير والمشاريع والمهام والدوام والرواتب والتوظيف وبوابة العميل، من خلال ست لوحات بحسب دور المستخدم.",
+      qEn: "Which departments does the business platform cover?",
+      aEn: "It covers accounting, invoices, projects, tasks, attendance, payroll, hiring and a client portal through six role-based panels."
+    },
+    {
+      q: "هل يقرر الذكاء الاصطناعي من يُوظف؟",
+      a: "لا. يقدم درجة وملخصاً يقارن السيرة الذاتية بوصف الوظيفة، ويبقى القرار لمسؤول التوظيف.",
+      qEn: "Does AI decide who gets hired?",
+      aEn: "No. It gives a score and summary comparing the CV with the job description, and the hiring manager decides."
+    },
+    {
+      q: "هل يناسب النظام شركة صغيرة في السعودية أو الخليج؟",
+      a: "تصلح بنيته أساساً لنظام مخصص، لكنه مشروع أكاديمي. يحتاج استخدامه التجاري إلى ضبط الضريبة والفوترة الإلكترونية والرواتب بحسب أنظمة البلد.",
+      qEn: "Could this system suit a small company in Saudi Arabia or the Gulf?",
+      aEn: "Its structure is a sound base for a custom system, but it is an academic project. Commercial use requires adapting tax, e-invoicing and payroll to local rules."
+    }
+  ],
+  "securecity-cybersecurity-simulation": [
+    {
+      q: "ما هي منصة SecureCity؟",
+      a: "منصة عربية تعلم الأمن السيبراني بالدورات والألعاب، وتنتهي بمحاكاة يدافع فيها المتدرب عن 28 موقعاً حيوياً في مدينة ذكية.",
+      qEn: "What is SecureCity?",
+      aEn: "An Arabic platform that teaches cybersecurity through courses and games, ending in a simulation where the trainee defends 28 vital sites in a smart city."
+    },
+    {
+      q: "هل تنفذ المنصة هجمات حقيقية؟",
+      a: "لا. الهجمات والدفاعات محاكاة داخل بيئة افتراضية، ولا تتصل بأي بنية تحتية حقيقية.",
+      qEn: "Does the platform run real attacks?",
+      aEn: "No. Attacks and defenses are simulated in a virtual environment and never touch real infrastructure."
+    },
+    {
+      q: "هل يمكن اللعب ضد شخص آخر؟",
+      a: "نعم، يوجد نمط جماعي مباشر يتنافس فيه مهاجم ومدافع على الخريطة نفسها، إضافة إلى نمط منفرد بمستويات صعوبة متدرجة.",
+      qEn: "Can you play against another person?",
+      aEn: "Yes. A live multiplayer mode pits an attacker against a defender on the same map, alongside a solo mode with graded difficulty."
+    }
+  ],
+  "real-time-arabic-english-ocr-reader": [
+    {
+      q: "هل يقرأ النظام النص العربي؟",
+      a: "نعم، يقرأ العربية والإنجليزية ويحدد اللغة تلقائياً. بلغت الدقة نحو 90% للعربية و93% للإنجليزية في الإضاءة الجيدة.",
+      qEn: "Does the system read Arabic?",
+      aEn: "Yes. It reads Arabic and English and detects the language automatically, with about 90% accuracy in Arabic and 93% in English in good light."
+    },
+    {
+      q: "كم يستغرق تحويل النص إلى صوت؟",
+      a: "بين 0.8 و1.2 ثانية تقريباً في الظروف الجيدة، من التقاط الصورة حتى بدء النطق.",
+      qEn: "How long does it take to speak the text?",
+      aEn: "About 0.8 to 1.2 seconds in good conditions, from capturing the image to the start of speech."
+    },
+    {
+      q: "هل يعمل دون إنترنت؟",
+      a: "يعمل التعرف على النص محلياً بـ EasyOCR، لكن توليد الصوت بـ Edge-TTS يحتاج إلى اتصال إنترنت في هذه النسخة.",
+      qEn: "Does it work offline?",
+      aEn: "Text recognition runs locally with EasyOCR, but speech from Edge-TTS needs the internet in this version."
+    }
+  ],
+  "voice-controlled-assistive-robotic-arm": [
+    {
+      q: "كيف تتحرك اليد الروبوتية بالصوت؟",
+      a: "يحول تطبيق الهاتف الأمر الصوتي إلى رمز يرسله عبر Bluetooth، ثم يحرك Arduino Nano محركات السيرفو في الأصابع.",
+      qEn: "How does voice move the robotic hand?",
+      aEn: "The phone app turns a voice command into a code sent over Bluetooth, then an Arduino Nano moves the finger servos."
+    },
+    {
+      q: "هل يمكن التحكم بكل إصبع وحده؟",
+      a: "نعم، يحتوي التطبيق على شريط لكل إصبع، إضافة إلى أزرار لفتح اليد أو إغلاقها كاملة.",
+      qEn: "Can each finger be controlled separately?",
+      aEn: "Yes. The app has a slider for each finger, plus buttons to open or close the whole hand."
+    },
+    {
+      q: "هل اليد جاهزة للاستخدام كطرف صناعي؟",
+      a: "لا، هي نموذج أولي. تحتاج إلى حساسات ضغط وحامل مناسب واختبارات سلامة وتجربة مع المستخدمين.",
+      qEn: "Is the hand ready for use as a prosthesis?",
+      aEn: "No, it is a prototype. It needs pressure sensors, a suitable mount, safety tests and user trials."
+    }
+  ],
+  "elderly-care-robot-smart-bracelet": [
+    {
+      q: "كيف يطلب المسن المساعدة؟",
+      a: "يضغط زر SOS في السوار، فترسل وحدة ESP8266 رسالة Telegram إلى الأشخاص المسجلين. ويرسل السوار تنبيهاً أيضاً عند تجاوز النبض الحدود المحددة.",
+      qEn: "How does the user call for help?",
+      aEn: "They press the bracelet's SOS button and the ESP8266 sends a Telegram message to registered contacts. It also alerts them if the pulse passes set limits."
+    },
+    {
+      q: "كيف يتبع الروبوت المستخدم؟",
+      a: "تكشف الكاميرا الوجه، ويحسب Raspberry Pi موقعه في الصورة، ثم يرسل أوامر الحركة إلى Arduino.",
+      qEn: "How does the robot follow the user?",
+      aEn: "The camera detects the face, a Raspberry Pi calculates its position and sends movement commands to an Arduino."
+    },
+    {
+      q: "هل السوار جهاز طبي؟",
+      a: "لا. هو نموذج أكاديمي للتنبيه والمتابعة، ولا يصلح للتشخيص أو بديلاً عن خدمات الطوارئ.",
+      qEn: "Is the bracelet a medical device?",
+      aEn: "No. It is an academic prototype for alerts and monitoring, not for diagnosis or as a replacement for emergency services."
+    }
+  ],
+  "ai-medicine-donation-box": [
+    {
+      q: "من يستطيع التبرع عبر النظام؟",
+      a: "الصيدليات المسجلة التي أضافتها الإدارة. ويستطيع الجمهور البحث عن الأدوية المتاحة دون حساب.",
+      qEn: "Who can donate through the system?",
+      aEn: "Pharmacies registered by the administration. The public can search available medicines without an account."
+    },
+    {
+      q: "كيف تُسجل بيانات الدواء؟",
+      a: "يصور الصيدلي العلبة، فيستخرج الذكاء الاصطناعي الاسم والمادة الفعالة والشركة، ثم يراجع الصيدلي البيانات ويؤكدها.",
+      qEn: "How are medicine details recorded?",
+      aEn: "The pharmacist photographs the box, AI extracts its name, active ingredient and maker, and the pharmacist checks and confirms them."
+    },
+    {
+      q: "هل يتحقق النظام من صلاحية الدواء؟",
+      a: "لا يعتمد عليه في ذلك. يجب أن يراجع الصيدلي تاريخ الصلاحية وسلامة العبوة قبل القبول والصرف.",
+      qEn: "Does the system verify that medicine is safe to use?",
+      aEn: "It should not be relied on for that. A pharmacist must check expiry and pack condition before accepting or dispensing."
+    }
+  ],
+  "rfid-wallet-arduino-flutter": [
+    {
+      q: "أين يمكن استخدام محفظة RFID الداخلية؟",
+      a: "صُممت للبيئات المغلقة مثل الجامعات والشركات والمقاصف، حيث يُدار الرصيد داخل المؤسسة. وهي ليست وسيلة دفع عامة أو حساباً مصرفياً.",
+      qEn: "Where can the internal RFID wallet be used?",
+      aEn: "It is designed for closed environments such as universities, companies and canteens where the institution manages the balance. It is not a public payment method or bank account."
+    },
+    {
+      q: "ماذا يحدث إذا ضاعت البطاقة؟",
+      a: "لا يستطيع من يجدها إجراء عملية دون رمز PIN. لكن النسخة الحالية لا توفر تجميداً فورياً للبطاقة، وهو من التطويرات المقترحة.",
+      qEn: "What happens if a card is lost?",
+      aEn: "Whoever finds it cannot make a transaction without the PIN. The current version has no instant card freeze, which is a proposed improvement."
+    },
+    {
+      q: "ما مكونات جهاز الدفع الطرفي؟",
+      a: "Arduino Mega 2560 وقارئ RC522 ولوحة مفاتيح 4×4 وشاشة LCD، ويتصل ببرنامج Python يدير الحسابات في SQLite.",
+      qEn: "What is inside the terminal?",
+      aEn: "An Arduino Mega 2560, RC522 reader, 4×4 keypad and LCD, connected to a Python program that manages accounts in SQLite."
+    }
+  ],
+  "deepfake-image-video-detector": [
+    {
+      q: "ما دقة نظام كشف التزييف العميق؟",
+      a: "بلغت دقة التحقق 85.3% لكل من EfficientNet-B7 وXception، و84.4% لـ ResNet50. وتناسب النتيجة الفحص الأولي ولا تعد دليلاً قاطعاً.",
+      qEn: "How accurate is the deepfake detector?",
+      aEn: "Validation accuracy was 85.3% for both EfficientNet-B7 and Xception and 84.4% for ResNet50. That suits initial screening, not conclusive proof."
+    },
+    {
+      q: "ما فائدة خريطة Grad-CAM؟",
+      a: "تلون المناطق التي أثرت في قرار النموذج، فتساعد المراجع على معرفة أين ينظر، لكنها لا تثبت التلاعب وحدها.",
+      qEn: "What is Grad-CAM for?",
+      aEn: "It colors the areas that influenced the model's decision, helping a reviewer know where to look. It does not prove manipulation alone."
+    },
+    {
+      q: "هل يفحص النظام الفيديو أم الصور فقط؟",
+      a: "يفحص الاثنين. يستخرج إطارات من الفيديو ويحلل كل إطار، ثم يعرض الإطارات الأكثر اشتباهاً.",
+      qEn: "Does it check video or only images?",
+      aEn: "Both. It extracts frames from video, analyzes each one and shows the most suspicious."
+    }
+  ],
+  "dermalyze-skin-analysis-weather-app": [
+    {
+      q: "هل يشخص تطبيق Dermalyze الأمراض الجلدية؟",
+      a: "لا. يقدم وصفاً محتملاً ونصيحة أولية بالاعتماد على الصورة والطقس، ولا يغني عن فحص طبيب الجلدية.",
+      qEn: "Does Dermalyze diagnose skin disease?",
+      aEn: "No. It offers a possible description and initial advice based on the photo and weather. It does not replace a dermatologist."
+    },
+    {
+      q: "لماذا يستخدم التطبيق بيانات الطقس؟",
+      a: "لأن الحرارة والرطوبة والشمس تؤثر في احتياجات البشرة، فيضيف التطبيق حالة الطقس في موقع المستخدم إلى التحليل.",
+      qEn: "Why does the app use weather data?",
+      aEn: "Heat, humidity and sun affect what skin needs, so the app adds the user's local weather to the analysis."
+    },
+    {
+      q: "بأي تقنيات بُني التطبيق؟",
+      a: "بُني بـ Flutter للجوال وPHP وMySQL للخادم، ويستخدم Google Gemini لتحليل الصورة وصياغة النصيحة.",
+      qEn: "What was the app built with?",
+      aEn: "Flutter for mobile, PHP and MySQL for the server, and Google Gemini to analyze the photo and write the advice."
+    }
+  ],
+  "modeya-fashion-design-platform": [
+    {
+      q: "ما هي منصة موديا؟",
+      a: "منصة ويب تصمم فيها الزبونة فستانها باختيار أجزائه وتوليد صورته بالذكاء الاصطناعي، ثم ترسله إلى الخياط لطلب السعر والتنفيذ. وتضم متجراً للفساتين الجاهزة.",
+      qEn: "What is Modeya?",
+      aEn: "A web platform where a customer designs a dress by choosing its parts and generating an image with AI, then sends it to a tailor for a quote and production. It also has a ready-made dress store."
+    },
+    {
+      q: "كيف تحفظ المنصة حقوق الزبونة والخياط؟",
+      a: "صُممت بمحفظة داخلية تعمل بآلية الضمان: يُحجز المبلغ حتى تأكيد التسليم، ثم يُحرر للخياط بعد فترة سماح مدتها 15 يوماً.",
+      qEn: "How does the platform protect customer and tailor?",
+      aEn: "It is designed with an internal escrow wallet: the amount is held until delivery is confirmed, then released to the tailor after a 15-day grace period."
+    },
+    {
+      q: "بأي تقنيات بُنيت موديا؟",
+      a: "بُنيت الواجهة بـ React وTypeScript، والخادم بـ FastAPI مع SQLite، وتعتمد على OpenAI لتوليد التصاميم وWebSocket للمحادثة الفورية.",
+      qEn: "What was Modeya built with?",
+      aEn: "The front end uses React and TypeScript, the back end uses FastAPI with SQLite, OpenAI generates the designs, and WebSocket powers live chat."
+    }
+  ],
+  "hersafe-women-safety-sos-app": [
+    {
+      q: "كيف تبدأ الاستغاثة دون فتح HerSafe؟",
+      a: "تضغط المستخدمة زر الصوت ثلاث مرات، فيبدأ العد التنازلي ثم يرسل التطبيق الموقع ويسجل الفيديو.",
+      qEn: "How do you start an SOS without opening HerSafe?",
+      aEn: "Press the volume key three times. A countdown begins, then the app sends location and records video."
+    },
+    {
+      q: "إلى أين يصل الموقع والفيديو؟",
+      a: "يرسلهما Telegram Bot إلى الجهة المحددة، وتظهر الحالة في لوحة ويب مخصصة للمتابعة.",
+      qEn: "Where do location and video go?",
+      aEn: "A Telegram bot sends them to the chosen contact, and the case appears in a web dashboard."
+    },
+    {
+      q: "هل يعمل التطبيق دون إنترنت؟",
+      a: "لا ترسل النسخة الحالية الموقع والفيديو دون إنترنت. ويجب الاتصال مباشرة برقم الطوارئ عند الخطر إن أمكن.",
+      qEn: "Does the app work without the internet?",
+      aEn: "This version cannot send location and video offline. In danger, call the emergency number directly if possible."
+    }
+  ],
+  "smartwire-ai-news-platform": [
+    {
+      q: "ما وظيفة منصة SmartWire؟",
+      a: "تجمع الأخبار من NewsAPI وخلاصات RSS، وتلخصها وتترجمها، ثم تعيد صياغتها في مقال قصير بعد أن يوافق المستخدم على الخبر.",
+      qEn: "What does SmartWire do?",
+      aEn: "It collects news from NewsAPI and RSS feeds, summarizes and translates it, then rewrites a story as a short article once the user approves it."
+    },
+    {
+      q: "كيف خفض المشروع تكلفة الذكاء الاصطناعي بنسبة 94%؟",
+      a: "استخدم نموذجاً أوفر، وجعل المعالجة كل 5 ساعات بدلاً من كل 15 دقيقة. فانخفضت التكلفة الشهرية المقدرة من 123.57 إلى 6.96 دولارات.",
+      qEn: "How did the project cut AI cost by 94%?",
+      aEn: "It switched to a cheaper model and processed news every 5 hours instead of every 15 minutes, taking the estimated monthly cost from $123.57 to $6.96."
+    },
+    {
+      q: "هل تنشر المنصة الأخبار دون مراجعة؟",
+      a: "صُممت الدورة بحيث يقبل المستخدم الخبر أو يرفضه قبل صياغته. ومؤشر المصداقية مساعد فقط ولا يغني عن التحقق.",
+      qEn: "Does the platform publish news without review?",
+      aEn: "The workflow asks the user to accept or reject a story before rewriting. The credibility indicator only assists and does not replace verification."
+    }
+  ],
+  "ddos-server-monitoring-dashboard": [
+    {
+      q: "ما الفرق بين زيادة الزوار وهجوم DDoS؟",
+      a: "قد ترفع الحالتان عدد الطلبات، لكن الهجوم يظهر غالباً بأنماط متكررة وغير طبيعية. تساعد اللوحة على مقارنة المصادر والموارد والمحاولات قبل اتخاذ القرار.",
+      qEn: "How is a traffic spike different from DDoS?",
+      aEn: "Both raise requests, but attacks often show repeated, abnormal patterns. The dashboard helps compare sources, resources and attempts before deciding."
+    },
+    {
+      q: "هل يستطيع النظام إيقاف كل هجمات DDoS؟",
+      a: "لا. يساعد في الهجمات المحدودة ومحاولات الدخول، أما الهجوم الذي يملأ خط الاتصال فيحتاج إلى حماية من مزود الشبكة أو خدمة سحابية.",
+      qEn: "Can it stop every DDoS attack?",
+      aEn: "No. It helps with limited attacks and login attempts. An attack that fills the connection needs protection from a network or cloud provider."
+    },
+    {
+      q: "هل يحظر الذكاء الاصطناعي العناوين تلقائياً؟",
+      a: "لا، يحلل الحالة ويقترح خطوات فقط. ينفذ Fail2Ban والجدار الناري الحظر بحسب القواعد التي يضبطها المسؤول.",
+      qEn: "Does AI block addresses automatically?",
+      aEn: "No, it only analyzes and suggests. Fail2Ban and the firewall block according to rules set by the administrator."
+    }
+  ],
+  "secure-ubuntu-server-bank-simulation": [
+    {
+      q: "ما دور Fail2Ban في حماية الخادم؟",
+      a: "يقرأ سجلات الخادم ويحظر مؤقتاً العنوان الذي يكرر محاولات الدخول الفاشلة، فيخفف هجمات التخمين. ولا يغني عن التحديثات والمفاتيح القوية.",
+      qEn: "What does Fail2Ban do for the server?",
+      aEn: "It reads server logs and temporarily blocks addresses with repeated failed logins, which reduces guessing attacks. It does not replace updates and strong keys."
+    },
+    {
+      q: "هل هذا نظام لبنك حقيقي؟",
+      a: "لا. البنك تجريبي والبيئة مخصصة للتدريب على تأمين خوادم Ubuntu، ولا ترتبط بحسابات أو أموال فعلية.",
+      qEn: "Is this a real bank's system?",
+      aEn: "No. The bank is a demo and the environment is for training in Ubuntu server security. It is not linked to real accounts or money."
+    },
+    {
+      q: "لماذا يُستخدم SSH بدلاً من Telnet؟",
+      a: "لأن SSH يشفر الجلسة وكلمة المرور ويتيح التحقق من الخادم، بينما ينقل Telnet البيانات نصاً مكشوفاً.",
+      qEn: "Why use SSH instead of Telnet?",
+      aEn: "SSH encrypts the session and password and lets you verify the server, while Telnet sends data in plain text."
+    }
+  ],
+  "multi-vendor-shopping-app-flutter": [
+    {
+      q: "ما معنى متجر متعدد البائعين؟",
+      a: "منصة واحدة يعرض فيها أكثر من بائع منتجاته. لكل بائع لوحة خاصة بمنتجاته وطلباته، وتشرف الإدارة على النظام.",
+      qEn: "What is a multi-vendor store?",
+      aEn: "One platform where several sellers list products. Each vendor has a panel for its products and orders, while administration oversees the system."
+    },
+    {
+      q: "هل يعمل التطبيق بالعربية والإنجليزية؟",
+      a: "نعم، يدعم اللغتين، وتتوفر العربية في لوحة التحكم أيضاً مع وضع داكن.",
+      qEn: "Does the app work in Arabic and English?",
+      aEn: "Yes. It supports both languages, and the admin panel also offers Arabic and a dark mode."
+    },
+    {
+      q: "كيف يُؤكد الدفع في هذه النسخة؟",
+      a: "يرفع العميل إشعار الدفع ويراجعه البائع يدوياً ثم يحدّث حالة الطلب. ولا يتضمن المشروع بوابة دفع آلية.",
+      qEn: "How is payment confirmed in this version?",
+      aEn: "The customer uploads a payment notice and the vendor checks it manually, then updates the order. The project has no automatic payment gateway."
+    }
+  ],
+  "electrical-appliance-store-chatbot": [
+    {
+      q: "كيف يساعد بوت المتجر العملاء؟",
+      a: "يجيب عن أسئلة المنتجات والأسئلة التقنية الشائعة ويتابع حالة الطلب. وإذا كان السؤال خارج نطاقه يحوله إلى فريق الدعم.",
+      qEn: "How does the store's bot help customers?",
+      aEn: "It answers product and common technical questions and tracks orders. Anything outside its scope goes to the support team."
+    },
+    {
+      q: "كيف تُحسب رسوم الشحن؟",
+      a: "تُحدد رسوم الشحن بحسب المحافظة، ويتابع موظف الشحن الطلب ويحدّث حالته حتى التسليم.",
+      qEn: "How are shipping fees calculated?",
+      aEn: "Fees are set by governorate. A shipping employee follows the order and updates its status until delivery."
+    },
+    {
+      q: "هل يعتمد البوت على الذكاء الاصطناعي؟",
+      a: "لا، يعتمد على قواعد وأسئلة معدة مسبقاً. ويمكن تطويره لاحقاً ليستخدم نموذجاً لغوياً مرتبطاً بكتالوج المنتجات.",
+      qEn: "Does the bot use AI?",
+      aEn: "No, it relies on prepared rules and questions. It could later be upgraded to a language model linked to the product catalog."
+    }
+  ],
+  "educational-games-app-kids-6-9": [
+    {
+      q: "لأي عمر يناسب التطبيق؟",
+      a: "صُمم للأطفال من 6 إلى 9 سنوات، ولكل عمر ثلاث ألعاب في اللغة والحساب والمنطق.",
+      qEn: "What age is the app for?",
+      aEn: "It is designed for children aged 6 to 9, with three games in language, maths and logic for each age."
+    },
+    {
+      q: "كيف يتابع الأهل تقدم الطفل؟",
+      a: "يدخلون إلى بوابة الآباء برمز PIN ويشاهدون مستوى الطفل في كل مجال مع توصية قصيرة.",
+      qEn: "How do parents follow progress?",
+      aEn: "They enter the parent area with a PIN and see the child's level in each area with a short recommendation."
+    },
+    {
+      q: "ما نتائج تجربة التطبيق؟",
+      a: "شملت التجربة 26 مشاركاً. وصف 76.9% سهولة الاستخدام بالممتازة، وقال جميعهم إنهم يوصون به. والنتائج تعكس الرأي لا التحصيل الدراسي.",
+      qEn: "What did the app trial show?",
+      aEn: "It involved 26 participants. 76.9% rated ease of use as excellent and all would recommend it. The results reflect opinion, not school performance."
+    }
+  ],
+  "smart-sorting-robotic-arm": [
+    {
+      q: "كيف تتعرف الذراع على لون المنتج؟",
+      a: "تصور كاميرا الهاتف القطعة فوق السير الناقل، ويحول البرنامج الصورة إلى نموذج HSV باستخدام OpenCV، ثم يقارن اللون عند نقطة الهدف بالألوان المطلوبة ويرسل النتيجة إلى Arduino Mega.",
+      qEn: "How does the arm recognize the product's color?",
+      aEn: "A phone camera films the item on the conveyor. The program converts the image to HSV with OpenCV, compares the color at the target point with the required colors, and sends the result to the Arduino Mega."
+    },
+    {
+      q: "ما الألوان التي جُرّب عليها النظام؟",
+      a: "وثق المشروع تجارب ناجحة ومتكررة على مكعبات حمراء وزرقاء. ولم ينشر نسبة دقة رقمية، لكنه أشار إلى أخطاء محدودة سببها تغير الإضاءة والانعكاسات.",
+      qEn: "Which colors was the system tested with?",
+      aEn: "The project documents repeated successful trials with red and blue cubes. It gives no numerical accuracy, but notes limited errors caused by changing light and reflections."
+    },
+    {
+      q: "هل يصلح النموذج لخط إنتاج حقيقي؟",
+      a: "هو نموذج أولي مصغر. يحتاج الاستخدام الصناعي إلى محركات أقوى وهيكل أكثر صلابة وإضاءة مضبوطة واختبارات في موقع العمل.",
+      qEn: "Is the prototype ready for a real production line?",
+      aEn: "It is a small-scale prototype. Industrial use would need stronger motors, a stiffer structure, controlled lighting and on-site testing."
+    }
+  ],
+  "secure-messaging-arduino-bluetooth": [
+    {
+      q: "كيف تنتقل الرسالة المشفرة بين الهاتف والحاسوب؟",
+      a: "يرسلها تطبيق Android عبر Bluetooth إلى وحدة HC-05 الموصولة بلوحة Arduino Uno، ثم تنتقل عبر المنفذ التسلسلي إلى برنامج Python على الحاسوب.",
+      qEn: "How does the encrypted message travel from phone to computer?",
+      aEn: "The Android app sends it over Bluetooth to an HC-05 module on an Arduino Uno, then it passes through the serial port to a Python program on the computer."
+    },
+    {
+      q: "أي خوارزمية كانت الأسرع على Arduino؟",
+      a: "كانت Atbash الأسرع بمتوسط 1.9 ميلي ثانية لتشفير 100 حرف، لكنها ضعيفة جداً من ناحية الأمان. أما Vigenère فاستغرقت 6.8 ميلي ثانية.",
+      qEn: "Which cipher was fastest on the Arduino?",
+      aEn: "Atbash was fastest, averaging 1.9 ms to encrypt 100 characters, but it offers very weak security. Vigenère took 6.8 ms."
+    },
+    {
+      q: "هل تصلح هذه الخوارزميات لحماية بيانات حقيقية؟",
+      a: "لا، فهي خوارزميات كلاسيكية هدفها التعليم والمقارنة. تحتاج البيانات الحساسة إلى معايير حديثة مثل AES مع إدارة آمنة للمفاتيح.",
+      qEn: "Can these ciphers protect real data?",
+      aEn: "No. They are classical ciphers used for teaching and comparison. Sensitive data needs modern standards such as AES with secure key management."
+    }
+  ],
+  "bilingual-kids-colors-numbers-animals": [
+    {
+      q: "ماذا يتعلم الطفل من البرنامج؟",
+      a: "يتعلم الألوان والأرقام وأسماء الحيوانات من خلال صورة أو شيء أمام الكاميرا، ويسمع الاسم بالعربية والإنجليزية.",
+      qEn: "What does a child learn?",
+      aEn: "Colors, numbers and animal names from a picture or object shown to the camera, with speech in Arabic and English."
+    },
+    {
+      q: "هل يحتاج البرنامج إلى مجسمات خاصة؟",
+      a: "لا، يمكن عرض ألعاب أو بطاقات متوفرة في المنزل أو اختيار صورة محفوظة على الحاسوب.",
+      qEn: "Does it need special objects?",
+      aEn: "No. Children can show toys or cards from home or use a picture saved on the computer."
+    },
+    {
+      q: "هل يستطيع الطفل استخدامه وحده؟",
+      a: "الواجهة بسيطة، لكن وجود شخص بالغ أفضل لأن الإضاءة أو الصورة غير الواضحة قد تسبب نتيجة خاطئة.",
+      qEn: "Can a child use it alone?",
+      aEn: "The interface is simple, but an adult is recommended because lighting or an unclear picture can cause a wrong result."
+    }
+  ],
+  "multi-camera-face-attendance-sessions": [
+    {
+      q: "كم كاميرا يدعم نظام الحضور؟",
+      a: "صُمم لمعالجة حتى أربع كاميرات متزامنة، مع تحليل إطارات مختارة لتخفيف الحمل على الحاسوب.",
+      qEn: "How many cameras does it support?",
+      aEn: "It is designed for up to four cameras at once and analyzes selected frames to reduce the computer's load."
+    },
+    {
+      q: "كيف يعرف النظام أن الطالب في القاعة الصحيحة؟",
+      a: "تربط الإدارة كل جلسة بمادة وقاعة وقائمة طلاب، فيقارن النظام الوجه بالمسجلين في الجلسة.",
+      qEn: "How does it know a student is in the right hall?",
+      aEn: "Administration links each session to a subject, hall and student list, and the system compares faces with those enrolled."
+    },
+    {
+      q: "هل يمكن خداع النظام بصورة؟",
+      a: "يستخدم MediaPipe للتحقق من الحيوية وتقليل هذا الخطر، لكن لا يوجد فحص يمنع التلاعب بصورة مطلقة.",
+      qEn: "Can a photo fool the system?",
+      aEn: "It uses MediaPipe liveness checks to lower that risk, but no check prevents spoofing completely."
+    }
+  ],
+  "university-book-exchange-platform": [
+    {
+      q: "كيف تتعرف المنصة على بيانات الكتاب؟",
+      a: "يصور الطالب الغلاف، فيقرأ Google Gemini النص ويقترح العنوان والبيانات، ثم يراجعها الطالب قبل النشر.",
+      qEn: "How does the platform identify a book?",
+      aEn: "The student photographs the cover, Google Gemini reads the text and suggests its details, and the student reviews them before publishing."
+    },
+    {
+      q: "هل السعر المقترح ملزم؟",
+      a: "لا، هو تقدير يساعد البائع. يستطيع الطالب تعديل السعر بحسب الطبعة وحالة الكتاب.",
+      qEn: "Is the suggested price fixed?",
+      aEn: "No. It is an estimate to help the seller, who can change it by edition and condition."
+    },
+    {
+      q: "هل تدعم المنصة أكثر من جامعة؟",
+      a: "صُممت النسخة الحالية لجامعة واحدة، ودعم عدة جامعات من التطويرات المقترحة.",
+      qEn: "Does it support more than one university?",
+      aEn: "The current version was designed for one university. Support for several is a proposed improvement."
+    }
+  ]
 };

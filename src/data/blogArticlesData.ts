@@ -58,6 +58,102 @@ export const ARTICLE_AUTHOR: BlogArticle['author'] = {
 
 export const blogArticlesData: BlogArticle[] = [
   {
+    id: 'text-to-image-and-video-ai',
+    slug: 'text-to-image-and-video-ai',
+    title: 'تحويل النص إلى صورة وفيديو بالذكاء الاصطناعي: كيف يعمل وكيف تختار الأداة؟',
+    titleEn: 'Text-to-Image and Text-to-Video AI: How It Works and How to Choose a Tool',
+    seoTitle: 'تحويل النص إلى صورة وفيديو بالذكاء الاصطناعي: كيف يعمل؟',
+    metaDescription: 'كيف يحوّل الذكاء الاصطناعي النص إلى صورة أو فيديو؟ شرح مبسط لنماذج الانتشار، وسبب صعوبة الفيديو، ومعايير التقييم، وجدول لاختيار الأداة المناسبة.',
+    seoTitleEn: 'Text-to-Image and Text-to-Video AI: How It Works',
+    metaDescriptionEn: 'How AI turns text into images and video: diffusion models in plain words, why video is harder, how quality is measured, and a table for choosing a tool.',
+    category: 'الذكاء الاصطناعي التوليدي',
+    categoryEn: 'Generative AI',
+    categoryColor: '#8b5cf6',
+    image: '/images/articles/text-to-image-and-video-ai.jpg',
+    publishDate: '22 ديسمبر 2026',
+    publishDateEn: 'Dec 22, 2026',
+    publishedAt: '2026-12-22',
+    readTime: '9 دقائق قراءة',
+    readTimeEn: '9 min read',
+    author: ARTICLE_AUTHOR,
+    excerpt: 'تحويل النص إلى صورة أو فيديو هو توليد محتوى مرئي جديد من وصف مكتوب، ويعتمد غالباً على نماذج الانتشار التي تبدأ من ضجيج عشوائي وتزيله تدريجياً بتوجيه من النص.',
+    excerptEn: 'Text-to-image and text-to-video AI creates new visuals from a written description, usually with diffusion models that start from random noise and remove it step by step under the guidance of the text.',
+    content: [
+      'تحويل النص إلى صورة أو فيديو هو توليد محتوى مرئي جديد من وصف مكتوب، ويعتمد غالباً على نماذج الانتشار التي تبدأ من ضجيج عشوائي وتزيله تدريجياً بتوجيه من النص.'
+    ],
+    contentEn: [
+      'Text-to-image and text-to-video AI creates new visuals from a written description, usually with diffusion models that start from random noise and remove it step by step under the guidance of the text.'
+    ],
+    tags: ['ذكاء_اصطناعي_توليدي', 'توليد_الصور', 'توليد_الفيديو', 'نماذج_الانتشار', 'Stable_Diffusion'],
+    tagsEn: ['Generative AI', 'Text to Image', 'Text to Video', 'Diffusion Models', 'Stable Diffusion'],
+    initialLikes: 0,
+    initialComments: []
+  },
+  {
+    id: 'breast-cancer-prediction-machine-learning',
+    slug: 'breast-cancer-prediction-machine-learning',
+    title: 'التنبؤ بأورام الثدي بتعلم الآلة: كيف تميّز الخوارزميات الحميد من الخبيث؟',
+    titleEn: 'Breast Tumour Prediction with Machine Learning: How Algorithms Tell Benign from Malignant',
+    seoTitle: 'التنبؤ بأورام الثدي بتعلم الآلة: حميد أم خبيث؟',
+    metaDescription: 'كيف تصنّف خوارزميات تعلم الآلة أورام الثدي إلى حميدة وخبيثة؟ شرح لقاعدة بيانات ويسكونسن، وتجربة تقارن خمس خوارزميات، وما الذي تعنيه الدقة طبياً.',
+    seoTitleEn: 'Breast Tumour Prediction with Machine Learning',
+    metaDescriptionEn: 'How machine learning classifies breast tumours as benign or malignant: the Wisconsin dataset, a test of five algorithms, and what accuracy means in practice.',
+    category: 'الذكاء الاصطناعي الطبي',
+    categoryEn: 'Medical AI',
+    categoryColor: '#ec4899',
+    image: '/images/articles/breast-cancer-prediction-machine-learning.jpg',
+    publishDate: '22 ديسمبر 2026',
+    publishDateEn: 'Dec 22, 2026',
+    publishedAt: '2026-12-22',
+    readTime: '8 دقائق قراءة',
+    readTimeEn: '8 min read',
+    author: ARTICLE_AUTHOR,
+    excerpt: 'التنبؤ بأورام الثدي بتعلم الآلة هو تدريب خوارزمية على قياسات لأنوية الخلايا لتقدير ما إذا كانت الكتلة حميدة أو خبيثة، دعماً لقرار الطبيب لا بديلاً عنه.',
+    excerptEn: 'Breast tumour prediction with machine learning trains an algorithm on cell-nucleus measurements to estimate whether a mass is benign or malignant, supporting the doctor rather than replacing them.',
+    content: [
+      'التنبؤ بأورام الثدي بتعلم الآلة هو تدريب خوارزمية على قياسات لأنوية الخلايا لتقدير ما إذا كانت الكتلة حميدة أو خبيثة، دعماً لقرار الطبيب لا بديلاً عنه.'
+    ],
+    contentEn: [
+      'Breast tumour prediction with machine learning trains an algorithm on cell-nucleus measurements to estimate whether a mass is benign or malignant, supporting the doctor rather than replacing them.'
+    ],
+    tags: ['سرطان_الثدي', 'تعلم_الآلة', 'الذكاء_الاصطناعي_الطبي', 'تصنيف_الأورام', 'دعم_القرار_الطبي'],
+    tagsEn: ['Breast Cancer', 'Machine Learning', 'Medical AI', 'Tumour Classification', 'Decision Support'],
+    initialLikes: 0,
+    initialComments: []
+  },
+  {
+    id: 'windows-ai-npu-copilot-guide',
+    slug: 'windows-ai-npu-copilot-guide',
+    title: 'ويندوز في عصر الذكاء الاصطناعي: ما الذي تغيّر وما الذي تحتاجه فعلاً؟',
+    titleEn: 'Windows in the AI Era: What Changed and What You Actually Need',
+    seoTitle: 'ويندوز والذكاء الاصطناعي: دليل NPU وCopilot+ PC',
+    metaDescription: 'ما هو حاسوب Copilot+ PC وما دور معالج NPU في ويندوز 11؟ شرح للفرق بين المعالجة المحلية والسحابية، وخصوصية Recall، ونصائح قبل شراء أجهزة لشركتك.',
+    seoTitleEn: 'Windows and AI: A Guide to NPUs and Copilot+ PCs',
+    metaDescriptionEn: 'What a Copilot+ PC is, what the NPU does in Windows 11, local versus cloud AI, how Recall handles privacy, and what to check before buying PCs for work.',
+    category: 'أنظمة التشغيل والذكاء الاصطناعي',
+    categoryEn: 'Operating Systems & AI',
+    categoryColor: '#0ea5e9',
+    image: '/images/articles/windows-ai-npu-copilot-guide.jpg',
+    publishDate: '22 ديسمبر 2026',
+    publishDateEn: 'Dec 22, 2026',
+    publishedAt: '2026-12-22',
+    readTime: '8 دقائق قراءة',
+    readTimeEn: '8 min read',
+    author: ARTICLE_AUTHOR,
+    excerpt: 'ويندوز في عصر الذكاء الاصطناعي نظام يشغّل بعض النماذج الذكية على الجهاز نفسه عبر معالج عصبي NPU، ويستعين بالسحابة في المهام الأكبر.',
+    excerptEn: 'Windows in the AI era runs some AI models on the device itself through a neural processing unit (NPU) and turns to the cloud for heavier tasks.',
+    content: [
+      'ويندوز في عصر الذكاء الاصطناعي نظام يشغّل بعض النماذج الذكية على الجهاز نفسه عبر معالج عصبي NPU، ويستعين بالسحابة في المهام الأكبر.'
+    ],
+    contentEn: [
+      'Windows in the AI era runs some AI models on the device itself through a neural processing unit (NPU) and turns to the cloud for heavier tasks.'
+    ],
+    tags: ['ويندوز_11', 'معالج_NPU', 'الذكاء_الاصطناعي', 'الخصوصية', 'Copilot_PC'],
+    tagsEn: ['Windows 11', 'NPU', 'Artificial Intelligence', 'Privacy', 'Copilot+ PC'],
+    initialLikes: 0,
+    initialComments: []
+  },
+  {
     id: 'website-cost-saudi',
     slug: 'website-cost-saudi',
     title: 'كم تكلفة تصميم موقع إلكتروني في السعودية 2027؟ الأسعار والعوامل',

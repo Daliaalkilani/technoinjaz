@@ -6,6 +6,9 @@ import { SERVICES, type ServiceItem } from '@/data/servicesData';
 import type { BlogArticle } from '@/data/blogArticlesData';
 
 const ARTICLE_SERVICE: Record<string, string> = {
+  'text-to-image-and-video-ai': 'ai-solutions',
+  'breast-cancer-prediction-machine-learning': 'ai-solutions',
+  'windows-ai-npu-copilot-guide': 'custom-software',
   'website-cost-saudi': 'website-design',
   'choose-web-design-company': 'website-design',
   'zatca-wave-25-guide': 'accounting-software',
