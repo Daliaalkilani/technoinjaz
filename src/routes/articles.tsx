@@ -19,11 +19,11 @@ export const articleParams = () => getAllArticles().map((a) => ({ slug: a.slug }
 export const articlesMetadata = (lang: Lang): Metadata =>
   pageMetadata({
     lang,
-    title: lang === 'en' ? 'Engineering Blog' : 'المدونة الهندسية',
+    title: lang === 'en' ? 'Business Software & Engineering Articles' : 'مقالات البرمجة والمواقع والمحاسبة للشركات',
     description:
       lang === 'en'
-        ? 'Read in-depth engineering articles on artificial intelligence, the Internet of Things and modern software systems, written by the Techno Enjaz team.'
-        : 'استكشف أحدث المقالات الهندسية المتخصصة في الذكاء الاصطناعي، إنترنت الأشياء، وبناء الأنظمة البرمجية الحديثة الصادرة عن فريق تكنو إنجاز.',
+        ? 'Practical guides on website and app costs, accounting software and Saudi e-invoicing, plus in-depth engineering articles on AI and the Internet of Things.'
+        : 'أدلة عملية لأصحاب الشركات عن تكلفة المواقع والتطبيقات وبرامج المحاسبة والفوترة الإلكترونية في السعودية، ومقالات هندسية في الذكاء الاصطناعي وإنترنت الأشياء.',
     path: '/articles'
   });
 

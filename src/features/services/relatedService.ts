@@ -3,8 +3,15 @@
 // New articles fall back to keyword matching on their category, tags and title.
 
 import { SERVICES, type ServiceItem } from '@/data/servicesData';
+import type { BlogArticle } from '@/data/blogArticlesData';
 
 const ARTICLE_SERVICE: Record<string, string> = {
+  'website-cost-saudi': 'website-design',
+  'choose-web-design-company': 'website-design',
+  'zatca-wave-25-guide': 'accounting-software',
+  'custom-vs-ready-accounting': 'accounting-software',
+  'train-employees-new-system': 'custom-software',
+  'mobile-app-cost-saudi': 'mobile-app-development',
   'digital-twin': 'iot-embedded-systems',
   'affective-computing': 'ai-solutions',
   'emotion-aware-recommendation': 'ai-solutions',
@@ -56,6 +63,14 @@ export function serviceForArticle(a: { slug: string; title?: string; category?: 
     byKeywords([a.category, a.title, ...(a.tags ?? [])].filter(Boolean).join(' ')) ??
     bySlug('custom-software')!
   );
+}
+
+/** Reverse of serviceForArticle: the newest articles that support a service page. */
+export function articlesForService(slug: string, articles: BlogArticle[], limit = 3): BlogArticle[] {
+  return articles
+    .filter((a) => serviceForArticle(a).slug === slug)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, limit);
 }
 
 export function serviceForProject(p: { slug: string; category?: string }): ServiceItem {

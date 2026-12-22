@@ -58,8 +58,8 @@ export const projectReelsData: ProjectReel[] = [
       roleEn: 'Lead Tech Director',
       avatar: '/images/team/abdulghani.jpg'
     },
-    description: 'استعراض معماري متقدم لنظام حساب ERP السحابي لإدارة سلاسل الإمداد، الفوترة الإلكترونية المعتمدة، وإصدار التقارير المالية بدقة متناهية ولحظياً.',
-    descriptionEn: 'Advanced architectural walkthrough of Hisab ERP: handling high-concurrency inventory, compliant electronic invoicing, and real-time financial reporting.',
+    description: 'استعراض معماري متقدم لنظام حساب ERP السحابي لإدارة سلاسل الإمداد، الفوترة الإلكترونية، وإصدار التقارير المالية بدقة متناهية ولحظياً.',
+    descriptionEn: 'Advanced architectural walkthrough of Hisab ERP: handling high-concurrency inventory, electronic invoicing, and real-time financial reporting.',
     tags: ['#ERP_سحابي', '#فوترة_إلكترونية', '#إدارة_مخزون', '#React', '#FastAPI'],
     duration: '00:48',
     initialLikes: 142,

@@ -6,6 +6,8 @@ const CORE_PATHS = [
   '/projects/virtual-board-hand-tracking',
   '/articles',
   '/articles/digital-twin',
+  '/articles/zatca-wave-25-guide',
+  '/en/articles/website-cost-saudi',
   '/videos',
   '/about',
   '/contact',

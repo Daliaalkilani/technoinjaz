@@ -34,6 +34,15 @@ function memberSeoTitleEn(member: any): string {
   return `${name}${role ? ` — ${role}` : ''}`;
 }
 
+/** Search results cut descriptions at about 158 characters: drop the name/role tail when
+ *  it does not fit, then shorten the bio at a word boundary. */
+function fitDescription(body: string, tail: string, max = 158): string {
+  const full = `${body}${tail}`.trim();
+  if (full.length <= max) return full;
+  if (body && body.length <= max) return body;
+  return `${full.slice(0, max - 1).replace(/\s+\S*$/, '')}…`;
+}
+
 /** Arabic bio + an English line with name, role and location (~150–165 chars). */
 export function memberSeoDescription(member: any, lang: Lang = 'ar'): string {
   if (lang === 'en') return memberSeoDescriptionEn(member);
@@ -45,8 +54,7 @@ export function memberSeoDescription(member: any, lang: Lang = 'ar'): string {
   const en = plainNameEn(member);
   const roleEn = shortRoleEn(member);
   const tail = en ? ` ${en}${roleEn ? ` — ${roleEn}` : ''} at Techno Enjaz, ${member.locationEn || 'Hama, Syria'}.` : '';
-  const out = `${ar}${tail}`;
-  return out.length > 300 ? `${out.slice(0, 297)}…` : out;
+  return fitDescription(ar, tail);
 }
 
 function memberSeoDescriptionEn(member: any): string {
@@ -58,8 +66,7 @@ function memberSeoDescriptionEn(member: any): string {
   const name = plainNameEn(member);
   const roleEn = shortRoleEn(member);
   const tail = name ? ` ${name}${roleEn ? ` — ${roleEn}` : ''} at Techno Enjaz, ${member.locationEn || 'Hama, Syria'}.` : '';
-  const out = `${body}${tail}`.trim() || memberSeoDescription(member, 'ar');
-  return out.length > 300 ? `${out.slice(0, 297)}…` : out;
+  return fitDescription(body, tail) || memberSeoDescription(member, 'ar');
 }
 
 /**
