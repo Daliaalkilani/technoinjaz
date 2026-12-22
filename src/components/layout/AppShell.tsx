@@ -40,26 +40,6 @@ export function AppShell({ children }: AppShellProps) {
   const [navHeight, setNavHeight] = useState(78);
   const navbarRef = useRef<HTMLElement | null>(null);
 
-  // Derive active nav index from pathname
-  let activeIndex = -1;
-  if (pathname === '/') {
-    activeIndex = 0;
-  } else if (pathname.startsWith('/services')) {
-    activeIndex = 1;
-  } else if (pathname.startsWith('/projects')) {
-    activeIndex = 2;
-  } else if (pathname.startsWith('/videos')) {
-    activeIndex = 3;
-  } else if (pathname.startsWith('/articles')) {
-    activeIndex = 4;
-  } else if (pathname.startsWith('/faq')) {
-    activeIndex = 5;
-  } else if (pathname.startsWith('/about') || pathname.startsWith('/team')) {
-    activeIndex = 6;
-  } else if (pathname.startsWith('/contact')) {
-    activeIndex = 7;
-  }
-
   const isDedicatedTabOrView = pathname !== '/';
   const isArticleDetailPage = /^\/articles\/[^\/]+/.test(pathname);
   const isProjectDetailPage = /^\/projects\/[^\/]+/.test(pathname);
@@ -102,6 +82,13 @@ export function AppShell({ children }: AppShellProps) {
     { label: t.nav.about, href: '/about' },
     { label: t.nav.contact, href: '/contact' },
   ];
+
+  // Derive active nav index from pathname by href (never by hard-coded position —
+  // removing a nav item must not shift the active highlight to the neighbouring tab)
+  const activePath = pathname.startsWith('/team') ? '/about' : pathname;
+  const activeIndex = navItems.findIndex((item) =>
+    item.href === '/' ? activePath === '/' : activePath.startsWith(item.href)
+  );
 
   // Prefetch primary navigation routes so transitions are instant
   useEffect(() => {
