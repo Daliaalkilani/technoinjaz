@@ -154,8 +154,8 @@ export const SERVICES: ServiceItem[] = [
       {
         title: { ar: 'تصميم متجر إلكتروني', en: 'Online store development' },
         text: {
-          ar: 'متجر بسلة شراء وإدارة مخزون وربط مع بوابات الدفع المحلية مثل مدى وApple Pay وشركات الشحن.',
-          en: 'A store with cart, inventory management and integration with local payment gateways such as mada and Apple Pay, plus shipping providers.'
+          ar: 'متجر بسلة شراء وإدارة للطلبات والمخزون وربط مع شركات الشحن.',
+          en: 'A store with a cart, order and inventory management, and integration with shipping providers.'
         }
       },
       {
