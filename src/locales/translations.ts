@@ -9,6 +9,7 @@ export interface ProjectTranslation {
 export interface Translations {
   nav: {
     home: string;
+    services: string;
     projects: string;
     videos: string;
     articles: string;
@@ -20,6 +21,8 @@ export interface Translations {
   };
   hero: {
     title: string;
+    /** Keyword line inside the home <h1>, above the slogan (what we do and for whom). */
+    kicker: string;
     subtitle: string;
     tagline: string;
     exploreProjects: string;
@@ -134,6 +137,7 @@ export const translations: Record<'ar' | 'en', Translations> = {
   ar: {
     nav: {
       home: 'الرئيسية',
+      services: 'الخدمات',
       projects: 'المشاريع',
       videos: 'الفيديوهات',
       articles: 'المقالات',
@@ -145,6 +149,7 @@ export const translations: Record<'ar' | 'en', Translations> = {
     },
     hero: {
       title: 'نحول الأفكار إلى واقع',
+      kicker: 'شركة برمجة وتصميم مواقع وتطبيقات في السعودية والخليج',
       subtitle: 'منظومة رائدة في الحلول الهندسية والبرمجية',
       tagline: 'أفكار هندسية تتحول إلى حلول واقعية',
       exploreProjects: 'استكشف كافة المشاريع',
@@ -350,6 +355,7 @@ export const translations: Record<'ar' | 'en', Translations> = {
   en: {
     nav: {
       home: 'Home',
+      services: 'Services',
       projects: 'Projects',
       videos: 'Videos',
       articles: 'Articles',
@@ -361,6 +367,7 @@ export const translations: Record<'ar' | 'en', Translations> = {
     },
     hero: {
       title: 'Transforming Ideas into Reality',
+      kicker: 'Software, website & app development company for Saudi Arabia and the Gulf',
       subtitle: 'A Leading Ecosystem for Engineering & Software Solutions',
       tagline: 'Engineering Concepts Transformed Into Real Solutions',
       exploreProjects: 'Explore All Projects',

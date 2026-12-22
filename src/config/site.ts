@@ -11,21 +11,29 @@ export const ORG = {
   email: 'info@technoenjaz.com',
   instagram: 'https://instagram.com/TECHNO_ENJAZ',
   whatsapp: 'https://wa.me/963958794195',
+  /** Official profiles of the company (Organization.sameAs). Add the Google Business
+   *  Profile, LinkedIn company page and Gulf directory listings here once they exist:
+   *  matching profiles are how Google and AI answer engines confirm the entity. */
+  sameAs: [
+    'https://instagram.com/TECHNO_ENJAZ',
+    'https://www.facebook.com/profile.php?id=100094977108171'
+  ],
   address: {
-    streetAddress: 'طريق دمشق - حماة',
+    // Same address as the contact page, FAQ and Google Business Profile (owner, 2026-12-03).
+    streetAddress: 'ساحة العاصي، بناء الخاني، بجوار أفران السلام، الطابق الرابع',
     addressLocality: 'حماة',
     addressRegion: 'حماة',
     addressCountry: 'SY',
   },
   addressEn: {
-    streetAddress: 'Damascus–Hama Road',
+    streetAddress: 'Al-Assi Square, Al-Khani Building, next to Al-Salam Bakeries, 4th Floor',
     addressLocality: 'Hama',
     addressRegion: 'Hama Governorate'
   },
   geo: { latitude: 35.128992, longitude: 36.754001 },
   hasMap: "https://www.google.com/maps/place/35%C2%B007'44.4%22N+36%C2%B045'14.4%22E/@35.1289918,36.7561901,17z",
-  descriptionAr: 'مكتب هندسي متخصص في تطوير البرمجيات المعقدة، النظم السحابية، إنترنت الأشياء، وحلول الذكاء الاصطناعي في سوريا والوطن العربي.',
-  descriptionEn: 'Engineering office specializing in complex software development, cloud systems, the Internet of Things and AI solutions in Syria and the Arab world.',
+  descriptionAr: 'مكتب هندسي وشركة برمجة متخصصة في تصميم المواقع، برامج المحاسبة وأنظمة ERP، تطبيقات الجوال، البرمجيات المخصصة، إنترنت الأشياء، وحلول الذكاء الاصطناعي، يخدم الشركات في السعودية والخليج والوطن العربي عن بُعد من مقره في حماة، سوريا.',
+  descriptionEn: 'Engineering office and software company specializing in website design, accounting software and ERP, mobile apps, custom software, IoT and AI solutions, serving companies in Saudi Arabia, the Gulf and the Arab world remotely from its base in Hama, Syria.',
 } as const;
 
 /** Founder's public profiles — Person.sameAs in JSON-LD and the article author card. */

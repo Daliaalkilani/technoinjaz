@@ -17,13 +17,15 @@ import { JsonLd } from '@/seo/JsonLd';
 import { webPage, itemList, projectWork, breadcrumb, qaSchema } from '@/seo/schemas';
 import { projectLastModified } from '@/lib/content/lastModified';
 import { localizeHtmlLinks, type Lang } from '@/i18n/locale';
+import { RelatedServiceCallout } from '@/features/services/RelatedServiceCallout';
+import { serviceForProject } from '@/features/services/relatedService';
 
 export const projectParams = () => getAllProjects().map((p) => ({ slug: p.slug }));
 
 export const projectsMetadata = (lang: Lang): Metadata =>
   pageMetadata({
     lang,
-    title: lang === 'en' ? 'Engineering Projects' : 'المشاريع الهندسية',
+    title: lang === 'en' ? 'Our Work: Software, Web, App & AI Projects' : 'أعمالنا: مشاريع برمجة ومواقع وتطبيقات وذكاء اصطناعي',
     description:
       lang === 'en'
         ? 'Explore Techno Enjaz projects: AI systems, computer vision, robotics and cloud platforms — real applied prototypes with full technical details.'
@@ -128,7 +130,12 @@ export async function ProjectRoute({ lang, slug }: { lang: Lang; slug: string })
           toc={toc}
           tocEn={mdEn ? toc : null}
           related={related}
-          qa={<ContentQA items={qaItems} title="الأسئلة الشائعة حول المشروع"  titleEn="Frequently Asked Questions" />}
+          qa={
+            <>
+              <RelatedServiceCallout lang={lang} service={serviceForProject(project)} />
+              <ContentQA items={qaItems} title="الأسئلة الشائعة حول المشروع"  titleEn="Frequently Asked Questions" />
+            </>
+          }
         >
           <ProjectBody html={bodyHtml} htmlEn={mdEn ? bodyHtml : null} />
         </ProjectDetailView>

@@ -282,6 +282,9 @@ Report vulnerabilities privately to `info@technoenjaz.com` rather than opening a
 - Use JPEG or PNG for `og:image`. Facebook, WhatsApp and LinkedIn do not render AVIF.
 - Every `<img>` needs a meaningful `alt` (or `alt=""` when decorative) and explicit `width`/`height`.
 - New indexable routes must be added to `sitemap.ts`, and private ones to `robots.ts`.
+- Do not add `loading.tsx` to an indexable route. It wraps the page in a Suspense boundary, so the prerendered HTML ships an empty `<main>` and the real content in a hidden `<div hidden id="S:0">` that only JavaScript moves into place. Google renders it, but AI crawlers (GPTBot, ClaudeBot, PerplexityBot) read raw HTML. `tests/no-js.spec.ts` catches this.
+- Article and project pages link to their matching service page through `src/features/services/relatedService.ts` (explicit map, then keyword fallback). Add new articles to the map when the fallback picks the wrong service.
+- After each deploy run `npm run indexnow` (Bing / ChatGPT search / Copilot are notified of every sitemap URL; the key file sits in `public/`).
 
 ## Content management
 

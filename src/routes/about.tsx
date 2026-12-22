@@ -9,7 +9,7 @@ import type { Lang } from '@/i18n/locale';
 export const aboutMetadata = (lang: Lang): Metadata =>
   pageMetadata({
     lang,
-    title: lang === 'en' ? 'About Us & Our Engineering Team | Techno Enjaz' : 'من نحن وفريق العمل الهندسي | تكنو إنجاز | Techno Enjaz',
+    title: lang === 'en' ? 'About Us & Our Engineering Team | Techno Enjaz' : 'من نحن | فريق تكنو إنجاز للبرمجة والحلول الهندسية',
     description:
       lang === 'en'
         ? 'Meet Techno Enjaz: our vision, led by Eng. Abdalgani Alhamdi, and our integrated engineering team in AI, embedded systems and technical graduation projects.'

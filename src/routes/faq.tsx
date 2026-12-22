@@ -9,11 +9,11 @@ import type { Lang } from '@/i18n/locale';
 export const faqMetadata = (lang: Lang): Metadata =>
   pageMetadata({
     lang,
-    title: lang === 'en' ? 'Frequently Asked Questions' : 'الأسئلة الشائعة',
+    title: lang === 'en' ? 'FAQ: Pricing, Timelines & How We Work' : 'الأسئلة الشائعة: التكلفة والمدة وطريقة العمل',
     description:
       lang === 'en'
-        ? 'Detailed answers on Techno Enjaz engineering services: how we work, delivery time, pricing, applied prototypes and post-delivery support.'
-        : 'إجابات مفصلة عن الخدمات الهندسية في تكنو إنجاز: آلية العمل، مدة التنفيذ، الأسعار، النماذج التطبيقية، والدعم التقني بعد التسليم — ما تحتاجه قبل بدء مشروعك.',
+        ? 'Answers for companies in Saudi Arabia and the Gulf: website, app and accounting software pricing, timelines, staff training and support after delivery.'
+        : 'إجابات عن خدمات تكنو إنجاز للشركات في السعودية والخليج: تكلفة ومدة تصميم المواقع والتطبيقات وبرامج المحاسبة، تدريب الموظفين، والدعم بعد التسليم.',
     path: '/faq'
   });
 

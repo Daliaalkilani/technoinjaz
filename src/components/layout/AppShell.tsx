@@ -44,18 +44,20 @@ export function AppShell({ children }: AppShellProps) {
   let activeIndex = -1;
   if (pathname === '/') {
     activeIndex = 0;
-  } else if (pathname.startsWith('/projects')) {
+  } else if (pathname.startsWith('/services')) {
     activeIndex = 1;
-  } else if (pathname.startsWith('/videos')) {
+  } else if (pathname.startsWith('/projects')) {
     activeIndex = 2;
-  } else if (pathname.startsWith('/articles')) {
+  } else if (pathname.startsWith('/videos')) {
     activeIndex = 3;
-  } else if (pathname.startsWith('/faq')) {
+  } else if (pathname.startsWith('/articles')) {
     activeIndex = 4;
-  } else if (pathname.startsWith('/about') || pathname.startsWith('/team')) {
+  } else if (pathname.startsWith('/faq')) {
     activeIndex = 5;
-  } else if (pathname.startsWith('/contact')) {
+  } else if (pathname.startsWith('/about') || pathname.startsWith('/team')) {
     activeIndex = 6;
+  } else if (pathname.startsWith('/contact')) {
+    activeIndex = 7;
   }
 
   const isDedicatedTabOrView = pathname !== '/';
@@ -93,6 +95,7 @@ export function AppShell({ children }: AppShellProps) {
   // Navigation Items
   const navItems = [
     { label: t.nav.home, href: '/' },
+    { label: t.nav.services, href: '/services' },
     { label: t.nav.projects, href: '/projects' },
     { label: t.nav.videos, href: '/videos' },
     { label: t.nav.articles, href: '/articles' },

@@ -11,7 +11,7 @@ import React from 'react';
 const LOADER_HTML = `
   <canvas id="space" aria-hidden="true"></canvas>
   <div class="ambient" aria-hidden="true"></div>
-  <main class="loader-container">
+  <div class="loader-container">
     <div class="stage" id="stage">
       <div class="orbit-system" aria-hidden="true">
         <svg class="orbit-static" viewBox="0 0 400 400">
@@ -72,7 +72,7 @@ const LOADER_HTML = `
       </div>
     </div>
     <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
-  </main>
+  </div>
 `;
 
 export const TeLoader: React.FC = () => {

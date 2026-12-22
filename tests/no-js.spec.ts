@@ -9,7 +9,10 @@ const CORE_PATHS = [
   '/videos',
   '/about',
   '/contact',
-  '/faq'
+  '/faq',
+  '/services',
+  '/services/accounting-software',
+  '/en/services/website-design'
 ];
 
 test.describe('No-JavaScript Static HTML Rendering', () => {
