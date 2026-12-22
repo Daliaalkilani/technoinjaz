@@ -101,6 +101,8 @@ export interface Translations {
     followNow: string;
     facebookTitle: string;
     followFacebook: string;
+    linkedinTitle: string;
+    followLinkedin: string;
     mapTitle: string;
     openGoogleMaps: string;
     mapIframeTitle: string;
@@ -313,6 +315,8 @@ export const translations: Record<'ar' | 'en', Translations> = {
       followNow: 'متابعة',
       facebookTitle: 'صفحة فيسبوك الرسمية',
       followFacebook: 'متابعة',
+      linkedinTitle: 'صفحة لينكدإن الرسمية',
+      followLinkedin: 'متابعة',
       mapTitle: 'موقعنا الجغرافي على الخريطة',
       openGoogleMaps: 'فتح في خرائط جوجل',
       mapIframeTitle: 'موقع تكنو إنجاز - حماة',
@@ -531,6 +535,8 @@ export const translations: Record<'ar' | 'en', Translations> = {
       followNow: 'Follow',
       facebookTitle: 'Official Facebook Page',
       followFacebook: 'Follow',
+      linkedinTitle: 'Official LinkedIn Page',
+      followLinkedin: 'Follow',
       mapTitle: 'Our Office Location on the Map',
       openGoogleMaps: 'Open in Google Maps',
       mapIframeTitle: 'Techno Enjaz Headquarters - Hama',

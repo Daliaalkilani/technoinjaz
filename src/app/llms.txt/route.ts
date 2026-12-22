@@ -24,6 +24,7 @@ export async function GET() {
 - Phone: ${ORG.telephone}
 - Email: ${ORG.email}
 - Instagram: ${ORG.instagram}
+- LinkedIn: ${ORG.linkedin}
 
 ## Services (الخدمات)
 - [كل الخدمات](${absoluteUrl('/services')})

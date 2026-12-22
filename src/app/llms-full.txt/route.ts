@@ -30,6 +30,7 @@ export async function GET() {
 - Phone: ${ORG.telephone}
 - Email: ${ORG.email}
 - Instagram: ${ORG.instagram}
+- LinkedIn: ${ORG.linkedin}
 - Serves (remotely): ${SERVED_COUNTRIES.map((c) => `${c.en} (${c.ar})`).join(', ')}
 
 ## Main Sections

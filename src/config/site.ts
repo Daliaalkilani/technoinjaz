@@ -10,13 +10,15 @@ export const ORG = {
   telephone: '+963958794195',
   email: 'info@technoenjaz.com',
   instagram: 'https://instagram.com/TECHNO_ENJAZ',
+  linkedin: 'https://www.linkedin.com/company/145607548/',
   whatsapp: 'https://wa.me/963958794195',
   /** Official profiles of the company (Organization.sameAs). Add the Google Business
-   *  Profile, LinkedIn company page and Gulf directory listings here once they exist:
+   *  Profile and Gulf directory listings here once they exist:
    *  matching profiles are how Google and AI answer engines confirm the entity. */
   sameAs: [
     'https://instagram.com/TECHNO_ENJAZ',
-    'https://www.facebook.com/profile.php?id=100094977108171'
+    'https://www.facebook.com/profile.php?id=100094977108171',
+    'https://www.linkedin.com/company/145607548/'
   ],
   address: {
     // Same address as the contact page, FAQ and Google Business Profile (owner, 2026-12-03).
