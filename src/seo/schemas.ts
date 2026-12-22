@@ -3,7 +3,7 @@ import type { BlogArticle } from '@/data/blogArticlesData';
 import type { ProjectItem } from '@/data/projectsData';
 import type { FaqItem } from '@/data/faqData';
 import type { QAItem } from '@/data/qa/types';
-import { SERVICES, SERVED_COUNTRIES, type ServiceItem } from '@/data/servicesData';
+import { SERVED_COUNTRIES } from '@/data/servicesData';
 import { projectTags, plainExcerpt } from '@/lib/text';
 import { localePath, type Lang } from '@/i18n/locale';
 
@@ -167,47 +167,13 @@ export function organization(lang: Lang = 'ar') {
     description: en ? ORG.descriptionEn : ORG.descriptionAr,
     // Served remotely: Gulf first. The physical address above stays Hama, Syria.
     areaServed: areaServed(lang),
-    knowsLanguage: ['ar', 'en'],
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: en ? 'Techno Enjaz services' : 'خدمات تكنو إنجاز',
-      url: url(lang, '/services'),
-      itemListElement: SERVICES.map((svc) => ({
-        '@type': 'Offer',
-        itemOffered: { '@id': serviceId(svc) }
-      }))
-    }
+    knowsLanguage: ['ar', 'en']
   };
 }
 
 export const areaServed = (lang: Lang = 'ar') =>
   SERVED_COUNTRIES.map((c) => ({ '@type': 'Country', name: lang === 'en' ? c.en : c.ar, identifier: c.code }));
 
-/** Language-neutral @id of a service entity (same entity on the ar and en pages). */
-export const serviceId = (svc: ServiceItem) => `${SITE_URL}/services/${svc.slug}#service`;
-
-export function serviceSchema(svc: ServiceItem, lang: Lang = 'ar') {
-  return {
-    '@type': 'Service',
-    '@id': serviceId(svc),
-    name: svc.name[lang],
-    alternateName: svc.name[lang === 'en' ? 'ar' : 'en'],
-    serviceType: svc.serviceType[lang],
-    description: svc.metaDescription[lang],
-    url: url(lang, `/services/${svc.slug}`),
-    provider: { '@id': ORG_ID },
-    areaServed: areaServed(lang),
-    availableLanguage: ['ar', 'en'],
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: svc.name[lang],
-      itemListElement: svc.offers.map((o) => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: o.title[lang], description: o.text[lang] }
-      }))
-    }
-  };
-}
 
 export const WEBSITE_DESIGNERS = [
   {

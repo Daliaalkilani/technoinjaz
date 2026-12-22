@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import HomeHero from '@/features/home/HomeHero';
 import AboutTeamSection from '@/features/about/AboutTeamSection';
-import { HomeServicesSection } from '@/features/home/HomeServicesSection';
 import { pageMetadata } from '@/seo/metadata';
 import { JsonLd } from '@/seo/JsonLd';
 import { webPage } from '@/seo/schemas';
@@ -37,7 +36,6 @@ export function HomeRoute({ lang }: { lang: Lang }) {
       <link rel="preload" as="image" href="/loader/assets/launch-button.webp" />
       <JsonLd data={[webPage({ lang, path: '/', name: lang === 'en' ? 'Techno Enjaz | Home' : 'تكنو إنجاز | الرئيسية' })]} />
       <HomeHero />
-      <HomeServicesSection lang={lang} />
       <AboutTeamSection headingLevel="h2" />
     </>
   );

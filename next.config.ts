@@ -51,6 +51,11 @@ const nextConfig: NextConfig = {
       { source: '/en/403', destination: '/en/access-denied', permanent: false },
       { source: '/en/access-error', destination: '/en/access-denied', permanent: false },
       { source: '/en/projects/military-war-robot-ai', destination: '/en/projects/remote-controlled-ground-robot', permanent: true },
+      // Services pages removed (owner request) — old URLs fall back to the home page.
+      { source: '/services', destination: '/', permanent: true },
+      { source: '/services/:path*', destination: '/', permanent: true },
+      { source: '/en/services', destination: '/en', permanent: true },
+      { source: '/en/services/:path*', destination: '/en', permanent: true },
       // The team lives on the About page (profiles are /team/<id>) — permanent move.
       // statusCode: 301 (not permanent: true) so crawlers see a 301, which is what the
       // indexing diagnosis asked for; Next otherwise answers 308.

@@ -11,7 +11,7 @@ import { PROJECT_QA } from '@/data/qa/projects';
 import { ORG, absoluteUrl } from '@/config/site';
 import { memberProfileUrls } from '@/seo/schemas';
 import { plainNameEn } from '@/seo/team';
-import { SERVICES, SERVED_COUNTRIES } from '@/data/servicesData';
+import { SERVED_COUNTRIES } from '@/data/servicesData';
 
 export const dynamic = 'force-static';
 
@@ -35,7 +35,6 @@ export async function GET() {
 
 ## Main Sections
 - [الرئيسية](${absoluteUrl('/')})
-- [الخدمات](${absoluteUrl('/services')})
 - [المشاريع الهندسية](${absoluteUrl('/projects')})
 - [المدونة الهندسية](${absoluteUrl('/articles')})
 - [المشاريع الحية ومقاطع الفيديو](${absoluteUrl('/videos')})
@@ -43,20 +42,9 @@ export async function GET() {
 - [الأسئلة الشائعة](${absoluteUrl('/faq')})
 - [من نحن](${absoluteUrl('/about')})
 - [اتصل بنا](${absoluteUrl('/contact')})
+`;
 
-## Services (الخدمات)
-` ;
-
-  for (const svc of SERVICES) {
-    text += `\n### ${svc.name.ar} — ${svc.name.en}\n`;
-    text += `- AR: ${absoluteUrl('/services/' + svc.slug)}\n- EN: ${absoluteUrl('/en/services/' + svc.slug)}\n\n`;
-    text += `${svc.lead.ar}\n\n${svc.lead.en}\n\n`;
-    for (const o of svc.offers) text += `- ${o.title.ar} / ${o.title.en}: ${o.text.ar}\n`;
-    text += `\n`;
-    for (const f of svc.faqs) text += `**س: ${f.q.ar}**\nج: ${f.a.ar}\n\n`;
-  }
-
-  text += `
+text += `
 ## Team Profiles
 `;
 

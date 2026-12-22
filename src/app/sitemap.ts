@@ -7,7 +7,6 @@ import { localePath, type Lang } from '@/i18n/locale';
 import { languageAlternates } from '@/seo/metadata';
 import { memberShareImage } from '@/seo/team';
 import { gitLastModified, projectLastModified, latest } from '@/lib/content/lastModified';
-import { SERVICES } from '@/data/servicesData';
 import { videosList, durationSeconds, searchThumbnail, localVideoPath } from '@/data/videosData';
 
 export const dynamic = 'force-static';
@@ -37,12 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const projectsUpdated = latest(projects.map((x) => x.lastModified));
   const articlesUpdated = latest(articles.map((x) => x.lastModified));
   const teamUpdated = gitLastModified(['src/data/teamData.js']);
-  const servicesUpdated = gitLastModified(['src/data/servicesData.ts']);
 
   const entries = [
     s('/', latest([projectsUpdated, articlesUpdated])),
-    s('/services', servicesUpdated),
-    ...SERVICES.map((svc) => s(`/services/${svc.slug}`, servicesUpdated)),
     s('/projects', projectsUpdated),
     ...projects.map(({ p, lastModified }) => ({ ...s(`/projects/${p.slug}`, lastModified), ...img(p.image) })),
     s('/articles', articlesUpdated),

@@ -17,8 +17,6 @@ import { JsonLd } from '@/seo/JsonLd';
 import { webPage, itemList, projectWork, breadcrumb, qaSchema } from '@/seo/schemas';
 import { projectLastModified } from '@/lib/content/lastModified';
 import { localizeHtmlLinks, type Lang } from '@/i18n/locale';
-import { RelatedServiceCallout } from '@/features/services/RelatedServiceCallout';
-import { serviceForProject } from '@/features/services/relatedService';
 
 export const projectParams = () => getAllProjects().map((p) => ({ slug: p.slug }));
 
@@ -132,7 +130,6 @@ export async function ProjectRoute({ lang, slug }: { lang: Lang; slug: string })
           related={related}
           qa={
             <>
-              <RelatedServiceCallout lang={lang} service={serviceForProject(project)} />
               <ContentQA items={qaItems} title="الأسئلة الشائعة حول المشروع"  titleEn="Frequently Asked Questions" />
             </>
           }

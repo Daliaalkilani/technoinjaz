@@ -49,9 +49,9 @@ export const faqData: FaqItem[] = [
     questionEn: 'What is Techno Enjaz?',
     answer: 'تكنو إنجاز شركة برمجة ومكتب هندسي مقره حماة، سوريا، يخدم الشركات في السعودية والخليج عن بُعد: تصميم المواقع والمتاجر الإلكترونية، برامج المحاسبة وأنظمة ERP، تطبيقات الجوال، البرمجيات المخصصة مع تدريب الموظفين عليها، وحلول الذكاء الاصطناعي وإنترنت الأشياء. كما ينفّذ المشاريع الهندسية وينشر مقالات تقنية عربية مجانية.',
     answerEn: 'Techno Enjaz is a software company and engineering office based in Hama, Syria, serving companies in Saudi Arabia and the Gulf remotely: website and online store design, accounting and ERP software, mobile apps, custom software with staff training, and AI and IoT solutions. It also delivers engineering projects and publishes free Arabic technical articles.',
-    actionLabel: 'خدماتنا',
-    actionLabelEn: 'Our Services',
-    actionTarget: '/services',
+    actionLabel: 'مشاريعنا',
+    actionLabelEn: 'Our Projects',
+    actionTarget: '/projects',
     actionIconKey: 'sparkles'
   },
   {
@@ -149,9 +149,9 @@ export const faqData: FaqItem[] = [
     questionEn: 'Do you develop native or cross-platform mobile apps?',
     answer: 'نعم، نطوّر تطبيقات متعددة المنصات بتقنية Flutter تعمل على أندرويد وiOS، مثل تطبيق FocusBac لتنظيم الدراسة والتطبيق السياحي الذكي.',
     answerEn: 'Yes, we build high-performance cross-platform mobile apps utilizing Google Flutter for both Android and iOS, including our FocusBac study organizer and smart interactive tourism applications.',
-    actionLabel: 'برمجة تطبيقات الجوال',
-    actionLabelEn: 'Mobile App Development',
-    actionTarget: '/services/mobile-app-development',
+    actionLabel: 'شاهد مشاريعنا',
+    actionLabelEn: 'See our projects',
+    actionTarget: '/projects',
     actionIconKey: 'messageCircle'
   },
   {
@@ -161,9 +161,9 @@ export const faqData: FaqItem[] = [
     questionEn: 'Can you build accounting software tailored to my company?',
     answer: 'نعم. نبرمج برنامج محاسبة سحابياً أو نظام ERP حسب طريقة عمل شركتك: فواتير ومخزون ونقاط بيع وتقارير مالية وضريبة القيمة المضافة، مع تصميم يراعي متطلبات الفوترة الإلكترونية في السعودية. يمكنك تجربة نظام Hisab ERP الحي قبل البدء.',
     answerEn: 'Yes. We build cloud accounting software or an ERP around how your company works: invoices, inventory, point of sale, financial reports and VAT, designed around Saudi e-invoicing requirements. You can try the live Hisab ERP demo before starting.',
-    actionLabel: 'برامج المحاسبة وERP',
-    actionLabelEn: 'Accounting Software & ERP',
-    actionTarget: '/services/accounting-software',
+    actionLabel: 'شاهد مشاريعنا',
+    actionLabelEn: 'See our projects',
+    actionTarget: '/projects',
     actionIconKey: 'code2'
   },
   {
@@ -173,9 +173,9 @@ export const faqData: FaqItem[] = [
     questionEn: 'Do you train our staff on the software you build for us?',
     answer: 'نعم. كل نظام نبرمجه يُسلَّم مع تدريب لموظفيك عن بُعد أو حضورياً، وأدلة استخدام مكتوبة ومصورة بالعربية، ودعم فني بعد الإطلاق، حتى يعمل فريقك على البرنامج باستقلالية.',
     answerEn: 'Yes. Every system we build is handed over with staff training (remote or on site), written and video user guides in Arabic, and technical support after launch, so your team can run the software independently.',
-    actionLabel: 'البرمجيات المخصصة والتدريب',
-    actionLabelEn: 'Custom Software & Training',
-    actionTarget: '/services/custom-software',
+    actionLabel: 'شاهد مشاريعنا',
+    actionLabelEn: 'See our projects',
+    actionTarget: '/projects',
     actionIconKey: 'sparkles'
   },
   {
@@ -185,9 +185,9 @@ export const faqData: FaqItem[] = [
     questionEn: 'How much does a company website cost in Saudi Arabia?',
     answer: 'تعتمد التكلفة على عدد الصفحات واللغات والوظائف (متجر، حجز، لوحة تحكم، ربط دفع). نرسل لك عرضاً مكتوباً بالنطاق والمراحل والسعر بعد جلسة تحليل مجانية، ويُقسَّم الدفع عادةً على مراحل التسليم.',
     answerEn: 'It depends on the number of pages, languages and features (store, booking, dashboard, payment integration). After a free discovery call we send a written proposal with scope, milestones and price, and payment is usually split by milestone.',
-    actionLabel: 'تصميم المواقع',
-    actionLabelEn: 'Website Design',
-    actionTarget: '/services/website-design',
+    actionLabel: 'شاهد مشاريعنا',
+    actionLabelEn: 'See our projects',
+    actionTarget: '/projects',
     actionIconKey: 'dollarSign'
   },
 
