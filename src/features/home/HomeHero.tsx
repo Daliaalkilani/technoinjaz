@@ -110,7 +110,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
         title={
           <div className="initial-content-wrapper" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <h1 className="initial-title">
-              <span className="initial-kicker">{t.hero.kicker}</span>
+              <span className="initial-kicker">{t.hero.kicker}</span>{' '}
               {t.hero.title}
             </h1>
           </div>

@@ -58,6 +58,198 @@ export const ARTICLE_AUTHOR: BlogArticle['author'] = {
 
 export const blogArticlesData: BlogArticle[] = [
   {
+    id: 'website-cost-saudi',
+    slug: 'website-cost-saudi',
+    title: 'كم تكلفة تصميم موقع إلكتروني في السعودية 2027؟ الأسعار والعوامل',
+    titleEn: 'How Much Does a Website Cost in Saudi Arabia in 2027? Prices and Factors',
+    seoTitle: 'كم تكلفة تصميم موقع إلكتروني في السعودية 2027؟',
+    metaDescription: 'تكلفة تصميم موقع إلكتروني في السعودية بالريال: نطاقات منشورة للموقع التعريفي والمتجر، سبعة عوامل تغيّر السعر، تكاليف سنوية مخفية، وجدول لمقارنة العروض.',
+    seoTitleEn: 'Website Cost in Saudi Arabia 2027: Prices and Factors',
+    metaDescriptionEn: 'Website cost in Saudi Arabia in riyals: published ranges for company sites and stores, seven price factors, yearly costs and a quote comparison table.',
+    category: 'تصميم المواقع',
+    categoryEn: 'Web Development',
+    categoryColor: '#3b82f6',
+    image: '/images/articles/website-cost-saudi.jpg',
+    publishDate: '22 ديسمبر 2026',
+    publishDateEn: 'Dec 22, 2026',
+    publishedAt: '2026-12-22',
+    readTime: '5 دقائق قراءة',
+    readTimeEn: '5 min read',
+    author: ARTICLE_AUTHOR,
+    excerpt: 'نطاقات أسعار منشورة بالريال للموقع التعريفي والمتجر الإلكتروني، والعوامل التي ترفع السعر أو تخفضه، وجدول جاهز لمقارنة عروض الأسعار.',
+    excerptEn: 'Published riyal price ranges for company sites and online stores, the factors that move the price, and a ready table for comparing quotes.',
+    content: [
+      'نطاقات أسعار منشورة بالريال للموقع التعريفي والمتجر الإلكتروني، والعوامل التي ترفع السعر أو تخفضه، وجدول جاهز لمقارنة عروض الأسعار.'
+    ],
+    contentEn: [
+      'Published riyal price ranges for company sites and online stores, the factors that move the price, and a ready table for comparing quotes.'
+    ],
+    tags: ['تصميم_مواقع', 'تكلفة_موقع', 'السعودية', 'متجر_إلكتروني', 'عروض_الأسعار'],
+    tagsEn: ['Website Cost', 'Web Design', 'Saudi Arabia', 'Online Store', 'Quotes'],
+    initialLikes: 0,
+    initialComments: []
+  },
+  {
+    id: 'zatca-wave-25-guide',
+    slug: 'zatca-wave-25-guide',
+    title: 'الموجة 25 من الفوترة الإلكترونية: من تشملها وكيف تستعد قبل 1 فبراير 2027',
+    titleEn: 'ZATCA E-Invoicing Wave 25: Who Is Covered and How to Prepare by 1 February 2027',
+    seoTitle: 'الموجة 25 من الفوترة الإلكترونية: من تشمل وكيف تستعد',
+    metaDescription: 'الموجة 25 من الفوترة الإلكترونية تشمل من تجاوزت إيراداته 187,500 ريال، والربط قبل 1 فبراير 2027. الفرق بين المرحلتين وخطة استعداد من 7 خطوات.',
+    seoTitleEn: 'ZATCA E-Invoicing Wave 25: Who Is Covered, How to Prepare',
+    metaDescriptionEn: 'ZATCA wave 25 covers businesses with taxable revenue above SAR 187,500, with integration due by 1 February 2027. Phase differences and a 7-step plan.',
+    category: 'برامج المحاسبة',
+    categoryEn: 'Accounting Software',
+    categoryColor: '#10b981',
+    image: '/images/articles/zatca-wave-25-guide.jpg',
+    publishDate: '22 ديسمبر 2026',
+    publishDateEn: 'Dec 22, 2026',
+    publishedAt: '2026-12-22',
+    readTime: '6 دقائق قراءة',
+    readTimeEn: '6 min read',
+    author: ARTICLE_AUTHOR,
+    excerpt: 'تشمل الموجة 25 المنشآت التي تجاوزت إيراداتها الخاضعة للضريبة 187,500 ريال، والربط مع منصة فاتورة قبل 1 فبراير 2027. إليك ما يتغير وخطة استعداد عملية.',
+    excerptEn: 'Wave 25 covers businesses with taxable revenue above SAR 187,500, which must integrate with Fatoora by 1 February 2027. Here is what changes and a practical plan.',
+    content: [
+      'تشمل الموجة 25 المنشآت التي تجاوزت إيراداتها الخاضعة للضريبة 187,500 ريال، والربط مع منصة فاتورة قبل 1 فبراير 2027. إليك ما يتغير وخطة استعداد عملية.'
+    ],
+    contentEn: [
+      'Wave 25 covers businesses with taxable revenue above SAR 187,500, which must integrate with Fatoora by 1 February 2027. Here is what changes and a practical plan.'
+    ],
+    tags: ['الفوترة_الإلكترونية', 'الموجة_25', 'زاتكا', 'منصة_فاتورة', 'ضريبة_القيمة_المضافة'],
+    tagsEn: ['E-Invoicing', 'ZATCA', 'Wave 25', 'Fatoora', 'VAT'],
+    initialLikes: 0,
+    initialComments: []
+  },
+  {
+    id: 'custom-vs-ready-accounting',
+    slug: 'custom-vs-ready-accounting',
+    title: 'إنشاء تطبيق محاسبة خاص بشركتك أم شراء برنامج جاهز؟ دليل القرار',
+    titleEn: 'Custom Accounting System or Ready-Made Software? A Decision Guide',
+    seoTitle: 'إنشاء تطبيق محاسبة خاص أم برنامج جاهز؟ دليل القرار',
+    metaDescription: 'متى تحتاج إنشاء تطبيق محاسبة خاص بشركتك ومتى يكفي البرنامج الجاهز؟ جدول مقارنة، ست علامات واضحة، حساب التكلفة على خمس سنوات، وحل وسط يوفر عليك.',
+    seoTitleEn: 'Custom Accounting System or Ready-Made Software?',
+    metaDescriptionEn: 'When do you need a custom accounting system and when is ready-made software enough? A comparison, six clear signs, a five-year cost method and a middle path.',
+    category: 'برامج المحاسبة',
+    categoryEn: 'Accounting Software',
+    categoryColor: '#10b981',
+    image: '/images/articles/custom-vs-ready-accounting.jpg',
+    publishDate: '22 ديسمبر 2026',
+    publishDateEn: 'Dec 22, 2026',
+    publishedAt: '2026-12-22',
+    readTime: '6 دقائق قراءة',
+    readTimeEn: '6 min read',
+    author: ARTICLE_AUTHOR,
+    excerpt: 'متى يكفيك برنامج المحاسبة الجاهز ومتى تحتاج تطبيقاً خاصاً؟ ست علامات واضحة، وطريقة لحساب التكلفة على خمس سنوات، وحل وسط يناسب كثيراً من الشركات.',
+    excerptEn: 'When ready-made accounting software is enough and when you need your own: six clear signs, a five-year cost method, and a middle path that suits many companies.',
+    content: [
+      'متى يكفيك برنامج المحاسبة الجاهز ومتى تحتاج تطبيقاً خاصاً؟ ست علامات واضحة، وطريقة لحساب التكلفة على خمس سنوات، وحل وسط يناسب كثيراً من الشركات.'
+    ],
+    contentEn: [
+      'When ready-made accounting software is enough and when you need your own: six clear signs, a five-year cost method, and a middle path that suits many companies.'
+    ],
+    tags: ['برنامج_محاسبة', 'تطبيق_محاسبة', 'نظام_ERP', 'برمجة_خاصة', 'مقارنة'],
+    tagsEn: ['Accounting Software', 'Custom ERP', 'Comparison', 'Business Systems', 'Integration'],
+    initialLikes: 0,
+    initialComments: []
+  },
+  {
+    id: 'train-employees-new-system',
+    slug: 'train-employees-new-system',
+    title: 'كيف تدرّب موظفيك على نظام جديد دون تعطيل العمل؟ خطة من 6 خطوات',
+    titleEn: 'How to Train Employees on a New System Without Stopping Work: 6 Steps',
+    seoTitle: 'خطة تدريب الموظفين على نظام جديد في 6 خطوات',
+    metaDescription: 'خطة تدريب الموظفين على نظام جديد دون تعطيل العمل: حصر المهام، بيئة تجريبية، جلسات حسب الدور، تشغيل متوازٍ بتاريخ انتهاء، وقائمة تحقق قبل الإطلاق.',
+    seoTitleEn: 'How to Train Employees on a New System in 6 Steps',
+    metaDescriptionEn: 'A plan to train employees on a new system without stopping work: task lists, a sandbox, role-based sessions, a fixed parallel run and a launch checklist.',
+    category: 'البرمجيات المخصصة',
+    categoryEn: 'Custom Software',
+    categoryColor: '#8b5cf6',
+    image: '/images/articles/train-employees-new-system.jpg',
+    publishDate: '22 ديسمبر 2026',
+    publishDateEn: 'Dec 22, 2026',
+    publishedAt: '2026-12-22',
+    readTime: '5 دقائق قراءة',
+    readTimeEn: '5 min read',
+    author: ARTICLE_AUTHOR,
+    excerpt: 'لماذا يعود الموظفون إلى Excel بعد شراء نظام جديد؟ خطة عملية من ست خطوات لتدريب كل قسم حسب دوره، مع قائمة تحقق قبل يوم الإطلاق.',
+    excerptEn: 'Why do staff return to Excel after a new system arrives? A practical six-step plan to train each department by role, with a launch checklist.',
+    content: [
+      'لماذا يعود الموظفون إلى Excel بعد شراء نظام جديد؟ خطة عملية من ست خطوات لتدريب كل قسم حسب دوره، مع قائمة تحقق قبل يوم الإطلاق.'
+    ],
+    contentEn: [
+      'Why do staff return to Excel after a new system arrives? A practical six-step plan to train each department by role, with a launch checklist.'
+    ],
+    tags: ['تدريب_الموظفين', 'نظام_جديد', 'برمجيات_مخصصة', 'إدارة_التغيير', 'التحول_الرقمي'],
+    tagsEn: ['Staff Training', 'New System', 'Custom Software', 'Change Management', 'Digital Transformation'],
+    initialLikes: 0,
+    initialComments: []
+  },
+  {
+    id: 'choose-web-design-company',
+    slug: 'choose-web-design-company',
+    title: 'كيف تختار شركة تصميم مواقع في السعودية؟ 12 سؤالاً قبل التوقيع',
+    titleEn: 'How to Choose a Web Design Company in Saudi Arabia: 12 Questions Before You Sign',
+    seoTitle: 'كيف تختار شركة تصميم مواقع في السعودية؟ 12 سؤالاً',
+    metaDescription: 'كيف تختار شركة تصميم مواقع في السعودية؟ 12 سؤالاً عن الأعمال السابقة والسرعة وGoogle والملكية وما بعد الإطلاق، مع جدول تقييم جاهز من 20 نقطة.',
+    seoTitleEn: 'How to Choose a Web Design Company in Saudi Arabia',
+    metaDescriptionEn: 'How to choose a web design company in Saudi Arabia: 12 questions on past work, speed, Google, ownership and support, plus a ready 20-point scorecard.',
+    category: 'تصميم المواقع',
+    categoryEn: 'Web Development',
+    categoryColor: '#3b82f6',
+    image: '/images/articles/choose-web-design-company.jpg',
+    publishDate: '22 ديسمبر 2026',
+    publishDateEn: 'Dec 22, 2026',
+    publishedAt: '2026-12-22',
+    readTime: '6 دقائق قراءة',
+    readTimeEn: '6 min read',
+    author: ARTICLE_AUTHOR,
+    excerpt: '12 سؤالاً تكشف جودة شركة تصميم المواقع في مكالمة واحدة، مع الجواب المطمئن لكل سؤال وجدول تقييم جاهز تقارن به بين الشركات.',
+    excerptEn: 'Twelve questions that reveal the quality of a web design company in one call, with the answers to look for and a ready scorecard.',
+    content: [
+      '12 سؤالاً تكشف جودة شركة تصميم المواقع في مكالمة واحدة، مع الجواب المطمئن لكل سؤال وجدول تقييم جاهز تقارن به بين الشركات.'
+    ],
+    contentEn: [
+      'Twelve questions that reveal the quality of a web design company in one call, with the answers to look for and a ready scorecard.'
+    ],
+    tags: ['شركة_تصميم_مواقع', 'تصميم_مواقع', 'السعودية', 'نصائح_للشركات', 'SEO'],
+    tagsEn: ['Web Design Company', 'Web Design', 'Saudi Arabia', 'Business Advice', 'SEO'],
+    initialLikes: 0,
+    initialComments: []
+  },
+  {
+    id: 'mobile-app-cost-saudi',
+    slug: 'mobile-app-cost-saudi',
+    title: 'تكلفة برمجة تطبيق جوال في السعودية: من الفكرة إلى المتجر',
+    titleEn: 'Mobile App Development Cost in Saudi Arabia: From Idea to App Store',
+    seoTitle: 'تكلفة برمجة تطبيق جوال في السعودية 2027 بالريال',
+    metaDescription: 'تكلفة برمجة تطبيق في السعودية بالريال: نطاقات منشورة للتطبيق البسيط والمتوسط والمعقد، رسوم Apple وGoogle، تكلفة الصيانة، وكيف تبدأ بميزانية محدودة.',
+    seoTitleEn: 'Mobile App Development Cost in Saudi Arabia (2027)',
+    metaDescriptionEn: 'App development cost in Saudi Arabia in riyals: published ranges for simple to complex apps, Apple and Google fees, maintenance, and how to start small.',
+    category: 'تطبيقات الجوال',
+    categoryEn: 'Mobile Apps',
+    categoryColor: '#f97316',
+    image: '/images/articles/mobile-app-cost-saudi.jpg',
+    publishDate: '22 ديسمبر 2026',
+    publishDateEn: 'Dec 22, 2026',
+    publishedAt: '2026-12-22',
+    readTime: '5 دقائق قراءة',
+    readTimeEn: '5 min read',
+    author: ARTICLE_AUTHOR,
+    excerpt: 'نطاقات منشورة بالريال للتطبيق البسيط والمتوسط والمعقد، ورسوم متجري Apple وGoogle، وما الذي يرفع التكلفة فعلاً، وكيف تبدأ بنسخة أولى صغيرة.',
+    excerptEn: 'Published riyal ranges for simple, medium and complex apps, Apple and Google store fees, what really raises the cost, and how to start with a small first version.',
+    content: [
+      'نطاقات منشورة بالريال للتطبيق البسيط والمتوسط والمعقد، ورسوم متجري Apple وGoogle، وما الذي يرفع التكلفة فعلاً، وكيف تبدأ بنسخة أولى صغيرة.'
+    ],
+    contentEn: [
+      'Published riyal ranges for simple, medium and complex apps, Apple and Google store fees, what really raises the cost, and how to start with a small first version.'
+    ],
+    tags: ['تكلفة_تطبيق', 'برمجة_تطبيقات', 'تطبيقات_الجوال', 'Flutter', 'السعودية'],
+    tagsEn: ['App Cost', 'Mobile Apps', 'App Development', 'Flutter', 'Saudi Arabia'],
+    initialLikes: 0,
+    initialComments: []
+  },
+  {
     id: 'digital-twin',
     slug: 'digital-twin',
     title: 'التوأم الرقمي: ما هو وكيف يعمل وما أهم تطبيقاته؟',
@@ -686,6 +878,10 @@ export const blogArticlesData: BlogArticle[] = [
 
 export const blogCategories = [
   { id: 'all', name: 'الكل', nameEn: 'All' },
+  { id: 'web', name: 'تصميم المواقع', nameEn: 'Web Development' },
+  { id: 'accounting', name: 'برامج المحاسبة', nameEn: 'Accounting Software' },
+  { id: 'custom', name: 'البرمجيات المخصصة', nameEn: 'Custom Software' },
+  { id: 'mobile', name: 'تطبيقات الجوال', nameEn: 'Mobile Apps' },
   { id: 'ai', name: 'ذكاء اصطناعي', nameEn: 'Artificial Intelligence' },
   { id: 'vision', name: 'رؤية حاسوبية', nameEn: 'Computer Vision' },
   { id: 'iot', name: 'إنترنت الأشياء', nameEn: 'Internet of Things' },

@@ -6,6 +6,8 @@ import { Globe, Calculator, Smartphone, Code, BrainCircuit, Cpu, MessageCircle, 
 import { ORG } from '@/config/site';
 import { localePath, type Lang } from '@/i18n/locale';
 import { getProjectMeta } from '@/lib/content/projects';
+import { getAllArticles } from '@/lib/content/articles';
+import { articlesForService } from './relatedService';
 import { projectReelsData } from '@/data/projectReelsData';
 import {
   SERVICES,
@@ -45,6 +47,8 @@ const COPY = {
     audiences: 'لمن هذه الخدمة؟',
     work: 'من أعمالنا',
     live: 'منصة حية',
+    guides: 'أدلة تساعدك على القرار',
+    allArticles: 'كل المقالات',
     other: 'خدمات أخرى',
     ctaTitle: 'جاهز لبدء مشروعك؟',
     ctaText: 'احجز جلسة تحليل مجانية، وسنرسل لك عرضاً فنياً ومالياً واضحاً خلال أيام.',
@@ -68,6 +72,8 @@ const COPY = {
     audiences: 'Who is this for?',
     work: 'Our work',
     live: 'Live platform',
+    guides: 'Guides to help you decide',
+    allArticles: 'All articles',
     other: 'Other services',
     ctaTitle: 'Ready to start your project?',
     ctaText: 'Book a free discovery call and we will send you a clear technical and price proposal within days.',
@@ -207,6 +213,7 @@ export function ServiceDetailView({ lang, service }: { lang: Lang; service: Serv
   const platforms = service.livePlatforms
     .map((u) => projectReelsData.find((r) => r.liveUrl === u))
     .filter((r): r is NonNullable<typeof r> => !!r);
+  const guides = articlesForService(service.slug, getAllArticles());
   const others = SERVICES.filter((s) => s.slug !== service.slug);
 
   return (
@@ -286,6 +293,26 @@ export function ServiceDetailView({ lang, service }: { lang: Lang; service: Serv
       <Process lang={lang} />
       <WhyUs lang={lang} />
       <Faq lang={lang} items={service.faqs} title={t.faq} />
+
+      {guides.length > 0 && (
+        <section className="svc-section" aria-labelledby="svc-guides">
+          <h2 id="svc-guides" className="svc-h2">{t.guides}</h2>
+          <ul className="svc-grid svc-grid-3">
+            {guides.map((a) => (
+              <li key={a.slug} className="svc-card svc-card-link">
+                <span className="svc-tag">{lang === 'en' ? a.categoryEn : a.category}</span>
+                <h3 className="svc-card-title">
+                  <NextLink href={L(lang, `/articles/${a.slug}`)}>{lang === 'en' ? a.titleEn : a.title}</NextLink>
+                </h3>
+                <p>{lang === 'en' ? a.excerptEn : a.excerpt}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="svc-more-link">
+            <NextLink href={L(lang, '/articles')}>{t.allArticles}</NextLink>
+          </p>
+        </section>
+      )}
 
       <section className="svc-section" aria-labelledby="svc-other">
         <h2 id="svc-other" className="svc-h2">{t.other}</h2>

@@ -37,7 +37,7 @@ The site is a bilingual (Arabic-first, English toggle) Next.js application deplo
 | --- | --- | --- |
 | Home | `/` | 3D hero, project spiral, video deck, team section |
 | Projects | `/projects`, `/projects/[slug]` | 44 documented engineering projects (Markdown, AR + EN) with PDF reports |
-| Articles | `/articles`, `/articles/[slug]` | 13 long-form technical articles, likes and threaded comments |
+| Articles | `/articles`, `/articles/[slug]` | 24 long-form articles (technical and business guides), likes and threaded comments |
 | Videos | `/videos` | Engineering demo videos and live-platform reels |
 | Library | `/library` | 3D bookcase and flipbook viewer for technical files |
 | Team | `/about`, `/team/[id]` | About page with a WebGL team carousel; one profile page per member |
