@@ -1,14 +1,209 @@
 <div align="center">
-  <img src="public/images/brand/techno-logo.png" alt="Techno Enjaz logo" width="96" />
-  <h1>Techno Enjaz · تكنو إنجاز</h1>
-  <p><strong>Official website of Techno Enjaz, an engineering office in Hama, Syria.</strong><br/>
-  AI, embedded systems, robotics, IoT and software projects, technical articles and the team behind them.</p>
-  <p><a href="https://technoenjaz.com">technoenjaz.com</a></p>
+
+<img src="public/images/brand/techno-logo.png" alt="Techno Enjaz logo" width="96" />
+
+# Techno Enjaz · تكنو إنجاز
+
+**الموقع الرسمي لمكتب تكنو إنجاز الهندسي في حماة، سوريا**  
+*Official website of Techno Enjaz, an engineering office in Hama, Syria.*
+
+<kbd>⚡ Next.js 15</kbd> &nbsp; <kbd>⚛️ React 19</kbd> &nbsp; <kbd>🟦 TypeScript 6</kbd> &nbsp; <kbd>☁️ Cloudflare Workers</kbd> &nbsp; <kbd>🗄️ Cloudflare D1</kbd> &nbsp; <kbd>🧊 WebGL / 3D</kbd> &nbsp; <kbd>©️ All Rights Reserved</kbd>
+
+<br>
+
+🌐 [**technoenjaz.com**](https://technoenjaz.com)
+
+[🇸🇾 النسخة العربية](#-النسخة-العربية) • [🇬🇧 English Version](#-english-version)
+
 </div>
 
 ---
 
-## Table of contents
+<div dir="rtl">
+
+## 🇸🇾 النسخة العربية
+
+### فهرس المحتويات
+
+1. [نظرة عامة](#-نظرة-عامة)
+2. [التقنيات المستخدمة](#-التقنيات-المستخدمة)
+3. [هيكل المستودع](#-هيكل-المستودع)
+4. [التشغيل المحلي](#-التشغيل-المحلي)
+5. [البناء والنشر](#-البناء-والنشر)
+6. [الإعدادات والمتغيرات السرية](#-الإعدادات-والمتغيرات-السرية)
+7. [قاعدة البيانات والمهام المجدولة](#-قاعدة-البيانات-والمهام-المجدولة)
+8. [الأمان وواجهات البرمجة](#-الأمان-وواجهات-البرمجة)
+9. [تحسين محركات البحث والذكاء الاصطناعي (SEO & GEO)](#-تحسين-محركات-البحث-والذكاء-الاصطناعي-seo--geo)
+10. [فحوصات الجودة والاختبارات](#-فحوصات-الجودة-والاختبارات)
+11. [المساهمة وحقوق الملكية](#-المساهمة-وحقوق-الملكية)
+
+---
+
+### 🌍 نظرة عامة
+
+منصة **تكنو إنجاز (Techno Enjaz)** هي تطبيق ويب ثنائي اللغة (**العربية افتراضياً** مع التبديل الفوري إلى **الإنجليزية**) مبني باستخدام **Next.js** ومنشور كـ **Cloudflare Worker** متكامل، يعرض مشاريع المكتب في الذكاء الاصطناعي والأنظمة المدمجة والروبوتيك وإنترنت الأشياء والبرمجيات، إلى جانب المقالات التقنية وفريق العمل.
+
+| القسم | المسارات | الوصف |
+| :--- | :--- | :--- |
+| **الرئيسية** | `/` | واجهة ثلاثية الأبعاد (3D Hero)، حلزون المشاريع، عرض الفيديو، وفريق العمل |
+| **المشاريع** | `/projects`, `/projects/[slug]` | **77 مشروعاً هندسياً** موثقاً (Markdown بالعربية والإنجليزية)؛ 75 منها تفتح تقرير التخرج ككتاب ثلاثي الأبعاد (`pdfUrl`) |
+| **المقالات** | `/articles`, `/articles/[slug]` | **27 مقالاً** تقنياً وتجارياً مطوّلاً، مع نظام إعجاب وتعليقات متشعبة |
+| **الفيديوهات** | `/videos` | فيديوهات تجريبية هندسية وعروض حية للمنصات |
+| **المكتبة** | `/library` | مكتبة ثلاثية الأبعاد وعارض كتب (`Flipbook`) للملفات التقنية |
+| **فريق العمل** | `/about`, `/team/[id]` | صفحة تعريفية مع عرض WebGL للفريق، وصفحة مستقلة لكل عضو |
+| **التواصل والأسئلة** | `/faq`, `/contact`, `/privacy-policy` | نموذج تواصل يرسل عبر البريد الإلكتروني وجسر واتساب مع الأرشفة في D1 |
+| **الحسابات** | `/register`, `/login`, `/account`, `/reset-password` | حسابات بالبريد وكلمة المرور، المحفوظات، وسجل التعليقات |
+| **النشرة البريدية** | `/newsletter` | اشتراك وإلغاء بنقرة واحدة، مع إشعارات تلقائية للمحتوى الجديد |
+| **الإدارة** | `/admin/messages`, `/admin/subscribers` | لوحة خاصة بالمالكين لمتابعة الرسائل والمشتركين وإرسالات النشرة |
+| **ملفات الفهرسة** | `/sitemap.xml`, `/robots.txt`, `/feed.xml`, `/llms.txt`, `/llms-full.txt`, `/manifest.webmanifest` | تُولَّد تلقائياً وقت البناء |
+
+> **ملاحظة معمارية:** جميع صفحات المحتوى تُولَّد مسبقاً وقت البناء (`force-static` + `generateStaticParams`) وتُقدَّم من الأصول الثابتة في Cloudflare Workers، بينما تُنفَّذ مسارات `/api/*` والـ middleware فقط عند كل طلب.
+
+---
+
+### 🛠️ التقنيات المستخدمة
+
+| الطبقة | التقنية |
+| :--- | :--- |
+| **إطار العمل** | Next.js 15 (App Router), React 19, TypeScript 6 |
+| **الاستضافة والتشغيل** | Cloudflare Workers عبر `@opennextjs/cloudflare` |
+| **قاعدة البيانات** | Cloudflare D1 (SQLite) عبر الربط `DB` |
+| **البريد الإلكتروني** | Workers `send_email` (`SEND_EMAIL`) عبر Cloudflare Email Routing من `info@technoenjaz.com` |
+| **المهام المجدولة** | Workers Cron Triggers (`*/15 * * * *`) |
+| **الرسوميات والحركة** | OGL و`gl-matrix` (WebGL)، GSAP، Framer Motion، `page-flip` |
+| **المحتوى والرياضيات** | Markdown عبر `marked`، والمعادلات عبر `KaTeX` |
+| **معالجة الصور** | مسار `sharp` (`scripts/optimize-images.mjs`) بصيغ AVIF وWebP وبأحجام متعددة |
+| **أدوات الجودة** | `oxlint`، `tsc`، Playwright (`axe-core`)، `wrangler` |
+
+---
+
+### 📁 هيكل المستودع
+
+```text
+.
+├── cron-entry.mjs            # نقطة دخول الـ Worker: معالج OpenNext + دالة scheduled() للمهام المجدولة
+├── wrangler.jsonc            # إعدادات الـ Worker: الربط مع D1 والبريد والـ Cron وأمر البناء
+├── open-next.config.ts       # إعدادات OpenNext للتخزين المؤقت الثابت
+├── next.config.ts            # ترويسات الأمان وإعادة التوجيه وخيارات البناء
+├── migrations/               # ملفات تهجير قاعدة بيانات D1 بالترتيب (001…007)
+├── public/                   # الأصول الثابتة والصور المحسّنة (public/_img/)
+├── scripts/                  # محسن الصور، التحقق من الموقع، جرد الروابط، وتوليد صور OG
+├── tests/                    # اختبارات Playwright (التحويلات، العرض بدون JS، المقارنة البصرية)
+├── docs/                     # التقارير، ملاحظات SEO، والمراجع
+└── src/
+    ├── app/                  # المسارات (الصفحات، مسارات API، وsitemap/robots/llms/feed)
+    ├── features/             # واجهات الصفحات مقسمة حسب القسم (home, projects, team, …)
+    ├── components/           # المكونات المشتركة والتخطيط وتأثيرات WebGL/3D
+    ├── content/              # مصادر Markdown للمقالات والمشاريع بالعربية والإنجليزية
+    ├── data/                 # بيانات الفريق، الفيديوهات، الأسئلة الشائعة، والمنصات الحية
+    ├── lib/                  # منطق الخادم (D1، الجلسات، البريد، التحقق) وأدوات العميل
+    ├── locales/              # نصوص الواجهة (translations.ts)
+    ├── seo/                  # البيانات الوصفية، JSON-LD، وقواعد GEO
+    └── middleware.ts         # فرض النطاق الأساسي (Canonical Host)
+```
+
+---
+
+### 💻 التشغيل المحلي
+
+```bash
+npm ci
+npm run dev          # http://localhost:3000
+```
+
+لتهيئة قاعدة بيانات D1 محلياً وتجربة مسارات `/api/*`:
+
+```bash
+for f in migrations/*.sql; do npx wrangler d1 execute technoenjaz-db --local --file "$f"; done
+```
+
+تُوضع الأسرار المحلية في ملف `.dev.vars` (غير مرفوع على Git). ولتشغيل نسخة الإنتاج محلياً بعد البناء:
+
+```bash
+npx opennextjs-cloudflare build
+npm run preview      # wrangler dev
+```
+
+---
+
+### 🚀 البناء والنشر
+
+```bash
+npm run build        # تحسين الصور ثم next build
+npm run deploy       # wrangler deploy
+```
+
+- النطاق المخصص `technoenjaz.com` مربوط كـ Workers Custom Domain مع تعطيل `workers_dev`.
+- يقوم `src/middleware.ts` بتحويل أي نطاق آخر (بما في ذلك `www` و`*.workers.dev`) بتحويل `301` إلى النطاق الأساسي.
+- تجنب نشر مجلد `.open-next/` قديم أو تخطي `populateCache` حتى لا تعود صفحات `/articles/*` و`/projects/*` و`/team/*` بخطأ `404`.
+
+---
+
+### 🔐 الإعدادات والمتغيرات السرية
+
+تُضبط الأسرار في الإنتاج عبر `wrangler secret put <NAME>`:
+
+| الاسم | النوع | مطلوب؟ | الغرض |
+| :--- | :--- | :--- | :--- |
+| `DB` | D1 Binding | نعم | قاعدة بيانات `technoenjaz-db` |
+| `SEND_EMAIL` | `send_email` Binding | نعم | إرسال البريد من `info@technoenjaz.com` |
+| `ASSETS` | Assets Binding | نعم | تقديم الأصول الثابتة والصفحات المولّدة |
+| `CRON_SECRET` | Secret | نعم (لأتمتة النشرة) | رمز التحقق لمسار `/api/cron/newsletter` |
+| `ADMIN_EMAILS` | Variable | لا | بريد المالكين المسموح لهم بدخول `/admin/*` |
+| `WA_BRIDGE_URL` | Secret | لا | نقطة اتصال جسر واتساب لإشعارات نموذج التواصل |
+| `WA_BRIDGE_KEY` | Secret | لا | مفتاح API لجسر واتساب (`X-Notify-Key`) |
+
+---
+
+### 🗄️ قاعدة البيانات والمهام المجدولة
+
+- تُطبّق التعديلات على قاعدة D1 عبر ملفات `migrations/001…007.sql`:
+  `npx wrangler d1 execute technoenjaz-db --remote --file migrations/00X_name.sql`
+- تشمل الجداول: `users`، `sessions`، `email_verification_tokens`، `comments`، `comment_likes`، `article_likes`، `saved_items`، `contact_messages`، `password_reset_tokens`، `rate_limits`، `newsletter_subscribers`، `newsletter_sends`، `newsletter_auto`، و`newsletter_auto_cursor`.
+- **المهام المجدولة (Cron):** يعمل كل **15 دقيقة** (`*/15 * * * *`) عبر `cron-entry.mjs` لاستكمال إرسال دفعات النشرة البريدية (25 مشتركاً في كل دفعة) أو اكتشاف المقالات والمشاريع الجديدة وإرسالها بعد نافذة سماح مدتها **60 دقيقة** (ما لم يتم تعليقها من لوحة الإدارة).
+
+---
+
+### 🛡️ الأمان وواجهات البرمجة
+
+- **الجلسات وكلمات المرور:** رمز جلسة عشوائي (32 بايت) يُخزّن كـ `SHA-256` في D1 داخل كوكي `HttpOnly; Secure; SameSite=Lax`، وتُشفّر كلمات المرور بـ `PBKDF2-SHA256` (100 ألف دورة) مع مقارنة ثابتة الزمن.
+- **حماية CSRF وتحديد المعدل (Rate Limiting):** التحقق من تطابق `Origin` في طلبات التعديل، وتحديد معدل الطلبات عبر D1 على تسجيل الدخول، التسجيل، استعادة كلمة المرور، التعليقات، التواصل، والنشرة.
+- **ترويسات الأمان (`next.config.ts`):** HSTS (Preload)، `X-Frame-Options: SAMEORIGIN`، COOP، `nosniff`، وCSP مع `require-trusted-types-for 'script'`.
+- للإبلاغ عن أي ثغرة أمنية بشكل خاص: `info@technoenjaz.com`.
+
+---
+
+### 🔍 تحسين محركات البحث والذكاء الاصطناعي (SEO & GEO)
+
+- توليد تلقائي لـ `Canonical URLs` و`hreflang` (`ar`, `en`, `x-default`)، ومخططات **JSON-LD** (`Organization`, `WebSite`, `BlogPosting`, `CreativeWork`, `FAQPage`, `ProfilePage`)، وخريطة الموقع `sitemap.xml` وخلاصة RSS `feed.xml`.
+- **تهيئة محركات الإجابة بالذكاء الاصطناعي (GEO):** توفير ملفي `/llms.txt` (فهرس موجز) و`/llms-full.txt` (قاعدة معرفة كاملة باللغتين العربية والإنجليزية)، بالإضافة لأسئلة وأجوبة ثنائية اللغة في كل صفحة.
+
+---
+
+### ✅ فحوصات الجودة والاختبارات
+
+```bash
+npm run typecheck    # فحص الأنواع عبر tsc --noEmit
+npm run lint         # فحص الكود عبر oxlint
+npm run build        # التحقق من نجاح البناء قبل أي رفع
+npm run test:e2e     # اختبارات Playwright (التحويلات، العرض بدون JS، المقارنة البصرية)
+npm run verify       # التحقق من الموقع عبر scripts/verify-site.mjs
+```
+
+---
+
+### 🤝 المساهمة وحقوق الملكية
+
+**حقوق الملكية الفكرية © 2026 تكنو إنجاز (Techno Enjaz). جميع الحقوق محفوظة.**  
+هذا المستودع خاص ومملوك لفريق **تكنو إنجاز** (راجع [`LICENSE`](LICENSE)). يُمنع نسخ الكود المصدري أو المحتوى أو الصور أو أصول الهوية البصرية أو إعادة توزيعها دون إذن خطي مسبق.
+
+</div>
+
+---
+
+## 🇬🇧 English Version
+
+### Table of contents
 
 1. [Overview](#overview)
 2. [Tech stack](#tech-stack)
@@ -31,7 +226,7 @@
 
 ## Overview
 
-The site is a bilingual (Arabic-first, English toggle) Next.js application deployed as a single **Cloudflare Worker**. It has:
+The site is a bilingual (Arabic-first, English toggle) Next.js application deployed as a single **Cloudflare Worker**. It showcases AI, embedded systems, robotics, IoT, and software projects, alongside technical articles and team profiles:
 
 | Area | Routes | Notes |
 | --- | --- | --- |
@@ -65,7 +260,7 @@ Every content page is **prerendered at build time** (`force-static` + `generateS
 
 ## Repository layout
 
-```
+```text
 .
 ├── cron-entry.mjs            Worker entry: OpenNext fetch handler + scheduled() for cron
 ├── wrangler.jsonc            Worker config: bindings, cron trigger, build command
@@ -81,21 +276,19 @@ Every content page is **prerendered at build time** (`force-static` + `generateS
     ├── features/             Page-level UI grouped by section (home, projects, team, …)
     ├── components/           Shared UI, layout, effects (WebGL, 3D), error views
     ├── content/              Markdown sources: articles, articles-en, projects, projects-en
-    ├── data/                 Typed content data: team, projects, articles, videos, FAQ, Q&A
-    ├── lib/                  Client helpers; lib/server/ = D1, auth, mail, newsletter, rate limiting
-    ├── seo/                  Metadata builders, JSON-LD schemas, team SEO helpers
-    ├── config/site.ts        Canonical URL, organisation details, founder profiles
-    ├── locales/              UI translations
-    ├── context/              Theme / language and loader providers
-    └── middleware.ts         Canonical-host 301 redirect
+    ├── data/                 Static metadata: team, videos, FAQ, live platforms
+    ├── lib/                  Server logic (D1, auth, mail, validation) and client helpers
+    ├── locales/              UI strings (translations.ts)
+    ├── seo/                  Metadata builders, JSON-LD graphs, GEO rules
+    └── middleware.ts         Canonical host enforcement
 ```
 
 ## Getting started
 
 ### Prerequisites
 
-- Node.js 22 LTS and npm
-- A Cloudflare account with access to the `technoenjaz` Worker and the `technoenjaz-db` D1 database (only needed for deployment and remote D1 work)
+- Node.js 20+ (22 LTS recommended) and npm.
+- A Cloudflare account with `wrangler` authenticated if you plan to deploy or touch remote D1.
 
 ### Install and run
 
@@ -130,7 +323,7 @@ npm run deploy       # wrangler deploy
 
 `wrangler deploy` runs the build command declared in `wrangler.jsonc`:
 
-```
+```text
 npx opennextjs-cloudflare build && npx opennextjs-cloudflare populateCache local
 ```
 
@@ -215,6 +408,9 @@ Owners can hold, release or send manually from `/admin/subscribers` (via `/api/a
 
 All routes live under `src/app/api/` and are dynamic (never cached: `Cache-Control: no-store`). Errors are JSON `{ ok: false, error: "<code>" }` with a stable machine code that the UI maps to Arabic or English text.
 
+<details>
+<summary>View all API endpoints</summary>
+
 | Method & path | Auth | Description |
 | --- | --- | --- |
 | `GET /api/health` | none | Liveness probe |
@@ -241,6 +437,8 @@ All routes live under `src/app/api/` and are dynamic (never cached: `Cache-Contr
 | `GET /api/admin/subscribers` | admin | Subscriber list and counts. `?format=csv` downloads all rows |
 | `GET/POST /api/admin/newsletter` | admin | Items, send history, test / start / continue / hold |
 | `GET/POST /api/cron/newsletter` | `CRON_SECRET` bearer | Cron tick, and hold / release |
+
+</details>
 
 ## Security model
 
@@ -273,50 +471,14 @@ Report vulnerabilities privately to `info@technoenjaz.com` rather than opening a
 - `/llms.txt` gives a concise index: identity, main sections, team (Arabic and English names), articles, projects, live platforms, videos.
 - `/llms-full.txt` is the full knowledge base: team bios and skills in both languages, article summaries with Q&A pairs, project overviews with technologies and PDF report links, video metadata, the FAQ and founder details.
 - Per-page Q&A (`src/data/qa/*`) is rendered visibly and emitted as `FAQPage` JSON-LD in both languages. `speakable` selectors cover articles and projects.
-- Every page is prerendered HTML that works without JavaScript (covered by `tests/no-js.spec.ts`).
-
-**Conventions when adding pages:**
-
-- Build metadata with `pageMetadata({ title, description, path, image })`. Do not hand-roll `openGraph`: a page-level `openGraph` replaces the root one entirely, losing `og:locale` and `og:site_name`.
-- When a page sets `robots`, repeat `GOOGLE_BOT_PREVIEW`, since Next replaces `robots` wholesale.
-- Use JPEG or PNG for `og:image`. Facebook, WhatsApp and LinkedIn do not render AVIF.
-- Every `<img>` needs a meaningful `alt` (or `alt=""` when decorative) and explicit `width`/`height`.
-- New indexable routes must be added to `sitemap.ts`, and private ones to `robots.ts`.
-- Do not add `loading.tsx` to an indexable route. It wraps the page in a Suspense boundary, so the prerendered HTML ships an empty `<main>` and the real content in a hidden `<div hidden id="S:0">` that only JavaScript moves into place. Google renders it, but AI crawlers (GPTBot, ClaudeBot, PerplexityBot) read raw HTML. `tests/no-js.spec.ts` catches this.
-- The services pages were removed in December 2026 (owner decision): `/services`, `/services/*` and their English twins redirect to the home page (`redirects()` in `next.config.ts`). Do not re-add service links, callouts or sitemap entries without an explicit request.
-- After each deploy run `npm run indexnow` (Bing / ChatGPT search / Copilot are notified of every sitemap URL; the key file sits in `public/`).
-- After a deploy that touches routes or content, audit the sitemap end to end: unique URLs, counts that match `src/content`, `hreflang` on every entry, and HTTP 200 for every page, image and video URL it lists.
 
 ## Content management
 
-| Content | Source of truth |
-| --- | --- |
-| Articles | `src/content/articles/<slug>.md` (AR) + `src/content/articles-en/<slug>.md` (EN), metadata in `src/data/blogArticlesData.ts` |
-| Projects | `src/content/projects/<slug>.md` + `src/content/projects-en/<slug>.md`, metadata in `src/data/projectsData.ts`, PDF in `public/docs/projects/<slug>.pdf` |
-| Article / project Q&A | `src/data/qa/articles.ts`, `src/data/qa/projects.ts` |
-| Team | `src/data/teamData.js` |
-| Videos / reels | `src/data/videosData.ts`, `src/data/projectReelsData.ts` |
-| FAQ | `src/data/faqData.ts` |
-| Project covers | `public/images/projects/<slug>.jpg` (1600×900 or larger) — cinematic night-navy scene with real hardware and holographic lines, **no text and no logo** |
-| Article covers | `public/images/articles/<slug>.jpg` (1280×720) — same scene style **with** the Arabic headline, a sub-line and the brand logo overlaid |
-| Project books | `public/docs/projects/<slug>.pdf` — the graduation report, compressed with Ghostscript (`-dPDFSETTINGS=/ebook`) to stay under ~3 MB because Workers assets do not serve byte ranges |
+Articles, projects, team members and live platforms live under `src/content/` and `src/data/`.
 
-**Adding a project:**
-
-1. Write `src/content/projects/<slug>.md` and `src/content/projects-en/<slug>.md` (title, facts table, problem, the office's role, images under `public/images/projects/body/`).
-2. Add the entry to `PROJECTS_DATA` in `src/data/projectsData.ts`: both language variants, SEO fields, `image`, `tags` and — when a report exists — `pdfUrl`.
-3. Generate the cover in the brand style (prompt template in `docs/image-prompts/new-project-covers.md`) and save it as `public/images/projects/<slug>.jpg`. Never add text or a logo to a project cover.
-4. `npm run build` regenerates the responsive variants under `public/_img/` and the manifest; commit them together with the source image.
-5. Verify the page in both languages, the PDF opens in the flipbook, and the sitemap gains the two URLs.
-
-**Adding a team member:**
-
-1. Add a square photo (≥ 640 px) to `public/images/team/` as `<name>.640.avif` **and** `<name>.jpg`. The JPEG is used for `og:image`, `Person.image` and the image sitemap. Use a new filename when replacing a photo, so caches are busted.
-2. Add an entry to `teamMembers` in `src/data/teamData.js`, with both language variants of every field (`name`/`nameEn`, `role`/`roleEn`, `bio`/`bioEn`, `skills`/`skillsEn`, …) and `link: '/team/<id>'`.
-3. If the photo is a stand-in, set `photoPending: true`. The visible avatar stays, but it is not published as the person's picture in metadata.
-4. The profile page, sitemap entry, About-page directory link, JSON-LD and `llms*.txt` entries are generated automatically.
-
-**Publishing an article or project** announces it to newsletter subscribers about 60–75 minutes after the deploy (grace window + cron interval), unless it is put on hold from the admin page within that window.
+- **Articles and projects:** Markdown files in `src/content/{articles,articles-en,projects,projects-en}/` paired with metadata in `src/data/articles.ts` and `src/data/projects.ts`. Place a project's graduation report under `public/library/` and set `pdfUrl` to open it in the 3D flipbook.
+- **Team members:** metadata in `src/data/team.ts`, portraits in `public/images/team/`, SEO overrides in `src/seo/team.ts`. If a member uses a placeholder avatar, set `usesGenericAvatar: true`.
+- **Publishing:** new articles or projects are announced to newsletter subscribers about 60–75 minutes after deploy (grace window + cron interval), unless placed on hold from `/admin/subscribers`.
 
 ## Internationalisation (Arabic / English)
 
