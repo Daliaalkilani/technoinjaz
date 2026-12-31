@@ -1,0 +1,445 @@
+/* Projects Orbit 3D WebGL Spiral Showcase (scoped to .te-orbit-root) */
+
+.te-orbit-root {
+  position: relative;
+  height: 760vh;
+  height: calc(730svh + 30dvh);
+  background: #050309;
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.te-orbit-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.te-orbit-space,
+.te-orbit-wall,
+.te-orbit-vignette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.te-orbit-space {
+  background: radial-gradient(
+    ellipse at 50% 52%,
+    #200e39 0%,
+    #0e051c 28%,
+    #040109 62%,
+    #020104 100%
+  );
+}
+
+.te-orbit-pool,
+.te-orbit-person {
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.te-orbit-pool {
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 44%,
+    #e1baff 0%,
+    #bf82ff 9%,
+    #943bff 24%,
+    #7119ed 38%,
+    #44099d 53%,
+    #23055796 63%,
+    transparent 73%
+  );
+  filter: blur(3px);
+}
+
+.te-orbit-pool-inner {
+  position: absolute;
+  width: 28%;
+  height: 55%;
+  top: 45%;
+  left: 36%;
+  background: radial-gradient(ellipse at center, #0c0128ad 12%, transparent 67%);
+  transform: skewX(-9deg);
+}
+
+.te-orbit-person img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  -webkit-mask-image: linear-gradient(transparent, #000 1%);
+  mask-image: linear-gradient(transparent, #000 1%);
+}
+
+.te-orbit-person::before {
+  content: '';
+  position: absolute;
+  top: 90%;
+  left: 0;
+  width: 90%;
+  height: 68%;
+  background: url('/images/projects-orbit-visitor.png') center / 100% 100% no-repeat;
+  transform: scaleY(-1) skewX(8deg);
+  filter: blur(7px) brightness(0);
+  opacity: 0.68;
+  -webkit-mask-image: linear-gradient(transparent, #000 74%);
+  mask-image: linear-gradient(transparent, #000 74%);
+}
+
+.te-orbit-person::after {
+  content: '';
+  position: absolute;
+  bottom: -3%;
+  left: 13%;
+  width: 70%;
+  height: 11%;
+  background: radial-gradient(ellipse, #0c011f9e, transparent 68%);
+  z-index: -1;
+}
+
+.te-orbit-vignette {
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 38%, #04010b26 65%, #030108a6 100%),
+    linear-gradient(transparent 63%, #05030955 74%, #050309e8 98%);
+}
+
+.te-orbit-intro {
+  position: absolute;
+  isolation: isolate;
+  text-align: center;
+  bottom: 5.5%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  pointer-events: none;
+  text-shadow: 0 4px 25px #000;
+  z-index: 4;
+}
+
+.te-orbit-intro::before {
+  content: '';
+  position: absolute;
+  inset: -38% 0 -40%;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, #05020bdf, transparent);
+}
+
+.te-orbit-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(2.15rem, min(5vw, 7vh), 5.2rem);
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.te-orbit-begin {
+  margin: 1.4vh auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+  color: #e8ddff;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.te-orbit-mouse {
+  width: 16px;
+  height: 24px;
+  border: 1.5px solid #ceb3ff;
+  border-radius: 12px;
+  display: grid;
+  justify-items: center;
+}
+
+.te-orbit-mouse::before {
+  content: '';
+  background: #ddc7ff;
+  width: 2px;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 2px;
+  animation: teOrbitScroll 1.65s ease-in-out infinite;
+}
+
+@keyframes teOrbitScroll {
+  65% {
+    transform: translateY(6px);
+    opacity: 0.3;
+  }
+}
+
+.te-orbit-tools {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(18px, 3.2vh, 36px) clamp(18px, 3.5vw, 64px);
+  z-index: 5;
+  pointer-events: none;
+  direction: ltr;
+}
+
+.te-orbit-tools > * {
+  pointer-events: auto;
+}
+
+.te-orbit-tools-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.te-orbit-round,
+.te-orbit-jump {
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  background: #100c1b9c;
+  backdrop-filter: blur(16px);
+  border: 1px solid #ffffff45;
+  border-radius: 999px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.te-orbit-round {
+  height: 44px;
+  width: 44px;
+  padding: 0;
+}
+
+.te-orbit-jump {
+  font-size: 0.88rem;
+  padding: 0 18px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.te-orbit-round:hover,
+.te-orbit-jump:hover {
+  border-color: #d5b5ff;
+  background: #362453;
+}
+
+.te-orbit-wave {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 20px;
+}
+
+.te-orbit-wave i {
+  width: 2px;
+  background: #e9d8ff;
+  height: 6px;
+  border-radius: 4px;
+  display: block;
+}
+
+.te-orbit-wave i:nth-child(2) {
+  height: 14px;
+  animation-delay: -0.35s !important;
+}
+
+.te-orbit-wave i:nth-child(3) {
+  height: 20px;
+  animation-delay: -0.5s !important;
+}
+
+.te-orbit-wave i:nth-child(4) {
+  height: 11px;
+  animation-delay: -0.12s !important;
+}
+
+.te-orbit-round[aria-pressed='true'] .te-orbit-wave i {
+  animation: teOrbitBeat 0.6s ease infinite alternate;
+  background: #ce9eff;
+}
+
+@keyframes teOrbitBeat {
+  to {
+    transform: scaleY(0.32);
+  }
+}
+
+.te-orbit-hint {
+  position: absolute;
+  pointer-events: none;
+  padding: 6px 12px;
+  background: #0b0415e6;
+  border: 1px solid #a875ff55;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  border-radius: 8px;
+  z-index: 6;
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Smooth fade into the rest of Techno Enjaz /projects page */
+.te-orbit-bridge {
+  position: relative;
+  height: 120px;
+  margin-top: -120px;
+  background: linear-gradient(transparent, var(--bg-primary, #070913));
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Quick Preview Modal */
+.te-orbit-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(3, 1, 8, 0.85);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.te-orbit-modal {
+  width: min(94vw, 960px);
+  border: 1px solid #433454;
+  border-radius: 20px;
+  background: #100c18;
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+}
+
+.te-orbit-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  border-bottom: 1px solid #2b2138;
+}
+
+.te-orbit-modal-bar h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.te-orbit-modal-bar p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: #bfb6cd;
+}
+
+.te-orbit-modal-preview {
+  max-height: 55vh;
+  overflow: hidden;
+  background: #07040d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.te-orbit-modal-preview img {
+  width: 100%;
+  max-height: 55vh;
+  object-fit: cover;
+  display: block;
+}
+
+.te-orbit-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #2b2138;
+}
+
+.te-orbit-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.te-orbit-btn {
+  color: #d4cbdf;
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #453c50;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.te-orbit-btn:hover {
+  color: #180e27;
+  background: #decaff;
+  border-color: transparent;
+}
+
+.te-orbit-btn-primary {
+  background: #decaff;
+  color: #180e27;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.te-orbit-btn-primary:hover {
+  background: #ffffff;
+}
+
+@media (max-width: 650px) {
+  .te-orbit-intro {
+    bottom: 9%;
+  }
+  .te-orbit-round {
+    height: 40px;
+    width: 40px;
+  }
+  .te-orbit-jump {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 0.84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .te-orbit-root {
+    height: 100svh;
+  }
+  .te-orbit-mouse::before,
+  .te-orbit-round[aria-pressed='true'] .te-orbit-wave i {
+    animation: none !important;
+  }
+}

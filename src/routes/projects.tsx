@@ -6,6 +6,7 @@ import { getAllProjects, getProjectMeta, getProjectMarkdown, getProjectMarkdownE
 import { renderMarkdown } from '@/lib/markdown';
 import { plainExcerpt } from '@/lib/text';
 import ProjectsHeader from '@/features/projects/ProjectsHeader';
+import ProjectsOrbitHero from '@/features/projects/ProjectsOrbitHero';
 import { LiveProjectsShowcase } from '@/features/projects/LiveProjectsShowcase';
 import ProjectsCatalogSection from '@/features/projects/ProjectsCatalogSection';
 import ProjectDetailView from '@/features/projects/ProjectDetailView';
@@ -62,12 +63,15 @@ export function ProjectsRoute({ lang }: { lang: Lang }) {
         ]}
       />
       <div className="tab-page-container tab-page-projects" style={{ padding: 0, maxWidth: '100%' }}>
-        {/* 1. Live Projects & Web Systems Showcase at the beginning */}
-        <ProjectsHeader />
-        <LiveProjectsShowcase />
+        {/* 1. Interactive 3D WebGL Projects Orbit Showcase */}
+        <ProjectsOrbitHero projects={projects} />
 
-        {/* 2. Full Projects & Research Catalog */}
-        <ProjectsCatalogSection projects={projects} />
+        {/* 2. Original Live Projects & Full Catalog */}
+        <div id="projects-after-orbit">
+          <ProjectsHeader />
+          <LiveProjectsShowcase />
+          <ProjectsCatalogSection projects={projects} />
+        </div>
       </div>
     </>
   );
