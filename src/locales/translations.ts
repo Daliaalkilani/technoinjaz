@@ -21,7 +21,7 @@ export interface Translations {
   };
   hero: {
     title: string;
-    /** Keyword line inside the home <h1>, above the slogan (what we do and for whom). */
+    /** Service offer (H1); title is the brand slogan on expansion. */
     kicker: string;
     subtitle: string;
     tagline: string;
@@ -151,8 +151,8 @@ export const translations: Record<'ar' | 'en', Translations> = {
     },
     hero: {
       title: 'نحول الأفكار إلى واقع',
-      kicker: 'شركة برمجة وتصميم مواقع وتطبيقات في السعودية والخليج',
-      subtitle: 'منظومة رائدة في الحلول الهندسية والبرمجية',
+      kicker: 'تصميم مواقع وتطبيقات وبرامج محاسبة للشركات والمؤسسات في السعودية والخليج',
+      subtitle: 'يعمل مهندسونا مع فريقك عن بُعد من تحليل المتطلبات إلى التسليم.',
       tagline: 'أفكار هندسية تتحول إلى حلول واقعية',
       exploreProjects: 'استكشف كافة المشاريع',
       exploreVideos: 'شاهد الآن',
@@ -283,8 +283,8 @@ export const translations: Record<'ar' | 'en', Translations> = {
       subtitle: 'نخبة من المهندسين والمطورين المتخصصين في بناء الأنظمة المتطورة'
     },
     contact: {
-      title: 'تواصل معنا',
-      subtitle: 'نسعد دائماً باستقبال استفساراتكم الهندسية والتقنية',
+      title: 'اطلب عرض سعر لمشروعك',
+      subtitle: 'نراجع طلبك ونردّ خلال يوم عمل. في جلسة تحليل مجانية، نحدّد معك نطاق العمل قبل إعداد العرض.',
       fullName: 'الاسم الكامل',
       major: 'الاختصاص الأكاديمي أو المهني',
       university: 'الجامعة أو جهة العمل',
@@ -293,8 +293,8 @@ export const translations: Record<'ar' | 'en', Translations> = {
       inquiry: 'نص الاستفسار أو تفاصيل المشروع',
       submit: 'إرسال الاستفسار وتأكيد التواصل',
       backHome: 'العودة للرئيسية',
-      panelTitle: 'هل لديك أي استشكال أو استفهام أو استفسار؟',
-      panelSubtitle: 'املأ البيانات التالية ليتم إرسال استفسارك مباشرة إلى البريد الرسمي info@technoenjaz.com وسيقوم فريق تكنو إنجاز بالرد وتقديم كامل الدعم لك.',
+      panelTitle: 'ما الذي نحتاجه لتقدير التكلفة؟',
+      panelSubtitle: 'أدخل اسمك الكامل والبريد الإلكتروني ورقم الهاتف. في تفاصيل المشروع، اذكر ما تريد بناءه والوظائف التي تحتاجها.',
       namePlaceholder: 'مثال: أحمد العلي',
       specializationPlaceholder: 'مثال: هندسة المعلوماتية / ذكاء اصطناعي',
       universityPlaceholder: 'مثال: جامعة حماة',
@@ -371,8 +371,8 @@ export const translations: Record<'ar' | 'en', Translations> = {
     },
     hero: {
       title: 'Transforming Ideas into Reality',
-      kicker: 'Software, website & app development company for Saudi Arabia and the Gulf',
-      subtitle: 'A Leading Ecosystem for Engineering & Software Solutions',
+      kicker: 'Websites, apps and accounting software for companies and organizations in Saudi Arabia and the Gulf',
+      subtitle: 'Our engineers work remotely with your team from the first brief to delivery.',
       tagline: 'Engineering Concepts Transformed Into Real Solutions',
       exploreProjects: 'Explore All Projects',
       exploreVideos: 'Watch Now',
@@ -503,8 +503,8 @@ export const translations: Record<'ar' | 'en', Translations> = {
       subtitle: 'An elite team of specialized engineers and developers building advanced systems'
     },
     contact: {
-      title: 'Contact Us',
-      subtitle: 'We are always glad to receive your technical inquiries and project briefs',
+      title: 'Request a project quote',
+      subtitle: 'We review your request and reply within one business day. We discuss the scope with you on a free discovery call before preparing your quote.',
       fullName: 'Full Name',
       major: 'Academic or Professional Major',
       university: 'University or Organization',
@@ -513,8 +513,8 @@ export const translations: Record<'ar' | 'en', Translations> = {
       inquiry: 'Inquiry Details or Project Requirements',
       submit: 'Send Inquiry & Confirm Contact',
       backHome: 'Back to Home',
-      panelTitle: 'Have an inquiry, project concept, or technical question?',
-      panelSubtitle: 'Fill out the form below to send your inquiry directly to our official email info@technoenjaz.com, and the Techno Enjaz engineering team will assist you.',
+      panelTitle: 'What do we need to estimate the cost?',
+      panelSubtitle: 'Enter your full name, email and phone number. In the project details, tell us what you want to build and which features you need.',
       namePlaceholder: 'e.g. John Smith',
       specializationPlaceholder: 'e.g. Computer Science / AI Engineering',
       universityPlaceholder: 'e.g. University / Company Name',

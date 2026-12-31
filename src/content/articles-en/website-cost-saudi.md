@@ -66,7 +66,7 @@ Still choosing a provider? Read [12 questions to ask a web design company before
 
 ## Summary
 
-Decide on the type of site, list its pages and features on one sheet, and send that same sheet to everyone you ask. You will then be comparing prices for one project. See our [website design and development](/services/website-design) service, or [send us your scope](/contact) for a written quote.
+Decide on the type of site, list its pages and features on one sheet, and send that same sheet to everyone you ask. You will then be comparing prices for one project. [Request a written quote for website design and development](/contact) and send us your list of pages and features.
 
 ## References
 

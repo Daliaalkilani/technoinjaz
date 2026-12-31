@@ -110,8 +110,9 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
         title={
           <div className="initial-content-wrapper" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <h1 className="initial-title">
-              {t.hero.title}
+              {t.hero.kicker}
             </h1>
+            <p className="initial-kicker">{t.hero.subtitle}</p>
           </div>
         }
       >
@@ -147,6 +148,15 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
           </div>
         </div>
       </ScrollExpand>
+
+      <nav className="home-featured-links" aria-label={lang === 'ar' ? 'دليل ومشروع من أعمالنا' : 'Guide and featured project'}>
+        <Link href="/articles/website-cost-saudi" prefetch={false}>
+          {lang === 'ar' ? 'كم يكلف تصميم موقع في السعودية؟' : 'How much does a website cost in Saudi Arabia?'}
+        </Link>
+        <Link href="/projects/smart-attendance-antispoofing" prefetch={false}>
+          {lang === 'ar' ? 'مشروع الحضور بالوجه وكشف الانتحال' : 'Face recognition attendance with anti-spoofing'}
+        </Link>
+      </nav>
 
       {/* Dedicated Projects section placed immediately after Hero */}
       <ProjectsSection onNavigateToProjects={onNavigateToProjects} />

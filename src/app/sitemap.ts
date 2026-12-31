@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const teamUpdated = gitLastModified(['src/data/teamData.js']);
 
   const entries = [
-    s('/', latest([projectsUpdated, articlesUpdated])),
+    s('/', latest([projectsUpdated, articlesUpdated, gitLastModified(['src/features/home/HomeHero.tsx', 'src/routes/home.tsx'])])),
     s('/projects', projectsUpdated),
     ...projects.map(({ p, lastModified }) => ({ ...s(`/projects/${p.slug}`, lastModified), ...img(p.image) })),
     s('/articles', articlesUpdated),
@@ -62,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     s('/library'),
     s('/faq', gitLastModified(['src/data/faqData.ts'])),
     s('/about', teamUpdated),
-    s('/contact'),
+    s('/contact', gitLastModified(['src/routes/contact.tsx', 'src/features/contact/ContactPage.jsx'])),
     s('/privacy-policy'),
     // Real team member profiles (placeholders like "team-slot-5" are excluded —
     // they're unfilled seats, not searchable content).
