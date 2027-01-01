@@ -50,7 +50,7 @@ Ask yourself before you pay:
 - Does it need notifications, a camera, location or offline use?
 - Is there a reason to download it rather than visit your website?
 
-If the answers are "no", a fast mobile-first website may do the job for less. Compare with [the cost of a website in Saudi Arabia](/articles/website-cost-saudi).
+If the answers are "no", a fast mobile-first website may do the job for less. Compare with [the cost of a website in Saudi Arabia](/en/articles/website-cost-saudi).
 
 ## Starting on a limited budget
 
@@ -59,7 +59,7 @@ If the answers are "no", a fast mobile-first website may do the job for less. Co
 3. Launch to a small group of real customers.
 4. Add the next feature based on what they asked for, not on what you expected.
 
-For an example of an app with several parties, see [how smart ride-pooling platforms work](/articles/smart-ai-ride-pooling).
+For an example of an app with several parties, see [how smart ride-pooling platforms work](/en/articles/smart-ai-ride-pooling).
 
 ## What to put in a quote request
 
@@ -71,7 +71,7 @@ For an example of an app with several parties, see [how smart ride-pooling platf
 
 ## Summary
 
-The number of user types and integrations sets the price more than the number of screens. Start with one task, and budget for maintenance from day one. See our [mobile app development](/services/mobile-app-development) service, or [send us your idea](/contact) and we will define the first version with you.
+The number of user types and integrations sets the price more than the number of screens. Start with one task, and budget for maintenance from day one. Browse [our work](/en/projects), or [send us your idea](/en/contact) and we will define the first version with you.
 
 ## References
 

@@ -71,7 +71,7 @@ A nearby company suits you if you need on-site photography or frequent face-to-f
 
 ## Summary
 
-Send the twelve questions to three companies and compare the answers before the prices. For the price range to expect, read [how much a website costs in Saudi Arabia](/articles/website-cost-saudi). You can also browse [our work](/projects), then [request a website design quote](/contact) and send us your questions.
+Send the twelve questions to three companies and compare the answers before the prices. For the price range to expect, read [how much a website costs in Saudi Arabia](/en/articles/website-cost-saudi). You can also browse [our work](/en/projects), then [tell us about your website](/en/contact) and send us your questions.
 
 ## References
 

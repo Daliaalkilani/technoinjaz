@@ -283,8 +283,8 @@ export const translations: Record<'ar' | 'en', Translations> = {
       subtitle: 'نخبة من المهندسين والمطورين المتخصصين في بناء الأنظمة المتطورة'
     },
     contact: {
-      title: 'اطلب عرض سعر لمشروعك',
-      subtitle: 'نراجع طلبك ونردّ خلال يوم عمل. في جلسة تحليل مجانية، نحدّد معك نطاق العمل قبل إعداد العرض.',
+      title: 'احكِ لنا عن مشروعك',
+      subtitle: 'نراجع طلبك ونردّ خلال يوم عمل. في جلسة تحليل مجانية، نحدّد معك نطاق العمل والخطوة التالية.',
       fullName: 'الاسم الكامل',
       major: 'الاختصاص الأكاديمي أو المهني',
       university: 'الجامعة أو جهة العمل',
@@ -293,7 +293,7 @@ export const translations: Record<'ar' | 'en', Translations> = {
       inquiry: 'نص الاستفسار أو تفاصيل المشروع',
       submit: 'إرسال الاستفسار وتأكيد التواصل',
       backHome: 'العودة للرئيسية',
-      panelTitle: 'ما الذي نحتاجه لتقدير التكلفة؟',
+      panelTitle: 'تفاصيل مشروعك',
       panelSubtitle: 'أدخل اسمك الكامل والبريد الإلكتروني ورقم الهاتف. في تفاصيل المشروع، اذكر ما تريد بناءه والوظائف التي تحتاجها.',
       namePlaceholder: 'مثال: أحمد العلي',
       specializationPlaceholder: 'مثال: هندسة المعلوماتية / ذكاء اصطناعي',
@@ -503,8 +503,8 @@ export const translations: Record<'ar' | 'en', Translations> = {
       subtitle: 'An elite team of specialized engineers and developers building advanced systems'
     },
     contact: {
-      title: 'Request a project quote',
-      subtitle: 'We review your request and reply within one business day. We discuss the scope with you on a free discovery call before preparing your quote.',
+      title: 'Tell us about your project',
+      subtitle: 'We review your request and reply within one business day. On a free discovery call, we agree with you on the scope and the next step.',
       fullName: 'Full Name',
       major: 'Academic or Professional Major',
       university: 'University or Organization',
@@ -513,7 +513,7 @@ export const translations: Record<'ar' | 'en', Translations> = {
       inquiry: 'Inquiry Details or Project Requirements',
       submit: 'Send Inquiry & Confirm Contact',
       backHome: 'Back to Home',
-      panelTitle: 'What do we need to estimate the cost?',
+      panelTitle: 'Your project details',
       panelSubtitle: 'Enter your full name, email and phone number. In the project details, tell us what you want to build and which features you need.',
       namePlaceholder: 'e.g. John Smith',
       specializationPlaceholder: 'e.g. Computer Science / AI Engineering',

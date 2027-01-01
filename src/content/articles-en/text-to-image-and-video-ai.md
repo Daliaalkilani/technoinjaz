@@ -85,7 +85,7 @@ No score replaces your own eye. Try a tool on ten prompts from your real work an
 
 For the opposite task, where a computer recognises what is in an image, read our [guide to AI image classification](/en/articles/ai-image-classification). The article on [next-token prediction](/en/articles/next-token-prediction) explains how language models work.
 
-If you want to add image or video generation to a website or app in Saudi Arabia, the Gulf or Syria, Techno Enjaz can help through its [AI solutions](/en/services/ai-solutions) service with choosing a model, estimating cost and setting usage rules.
+If you want to add image or video generation to a website or app in Saudi Arabia, the Gulf or Syria, Techno Enjaz can help with choosing a model, estimating cost and setting usage rules. [Tell us about your idea](/en/contact).
 
 *Cover image (AI-generated) — Source: Prototyperspective, Wikimedia Commons, CC0.*
 
