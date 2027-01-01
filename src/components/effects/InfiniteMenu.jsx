@@ -794,12 +794,10 @@ class InfiniteGridMenu {
 
     const itemCount = Math.max(1, this.items.length);
     this.atlasSize = Math.ceil(Math.sqrt(itemCount));
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
     const cellSize = 512;
-
-    canvas.width = this.atlasSize * cellSize;
-    canvas.height = this.atlasSize * cellSize;
+    const size = this.atlasSize * cellSize;
+    gl.bindTexture(gl.TEXTURE_2D, this.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
 
     Promise.all(
       this.items.map(
@@ -827,15 +825,25 @@ class InfiniteGridMenu {
           })
       )
     ).then(images => {
-      images.forEach((img, i) => {
-        const x = (i % this.atlasSize) * cellSize;
-        const y = Math.floor(i / this.atlasSize) * cellSize;
-        ctx.drawImage(img, x, y, cellSize, cellSize);
-      });
-
-      gl.bindTexture(gl.TEXTURE_2D, this.tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
-      gl.generateMipmap(gl.TEXTURE_2D);
+      // One photo per task: uploading the whole atlas at once froze the scroll on phones. No mipmaps: the
+      // texture is sampled with LINEAR only.
+      const cell = document.createElement('canvas');
+      cell.width = cellSize;
+      cell.height = cellSize;
+      const ctx = cell.getContext('2d');
+      const upload = i => {
+        if (i >= images.length || gl.isContextLost()) return;
+        ctx.clearRect(0, 0, cellSize, cellSize);
+        ctx.drawImage(images[i], 0, 0, cellSize, cellSize);
+        gl.bindTexture(gl.TEXTURE_2D, this.tex);
+        gl.texSubImage2D(
+          gl.TEXTURE_2D, 0,
+          (i % this.atlasSize) * cellSize, Math.floor(i / this.atlasSize) * cellSize,
+          gl.RGBA, gl.UNSIGNED_BYTE, cell
+        );
+        window.setTimeout(() => upload(i + 1), 0);
+      };
+      upload(0);
     });
   }
 

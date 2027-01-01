@@ -60,6 +60,11 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
   let clear!: () => void;
   // 24 slices per screen on desktop; 12 on phones halves the draw calls (the jank the owner saw on scroll).
   let slices = 24;
+  /** Cover uploads (draw + mipmaps) are the costly part of a scroll frame: at most this many per frame, the rest wait. */
+  const UPLOADS_PER_FRAME = 2;
+  let uploads = 0, deferred = false, warmHandle = 0;
+  /** Uploads one downloaded cover that has no texture yet; false when there is none (WebGL only). */
+  let warmOne: () => boolean = () => false;
   const N = o.items.length;
   /** Follows the site theme (`html.light` / `data-theme`): white ambience in light mode, navy in dark. */
   const isLight = () => {
@@ -142,8 +147,17 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
       g.generateMipmap(g.TEXTURE_2D);
       return tex;
     }
+    const loaded = (p: Panel) => p.item.img.complete && p.item.img.naturalWidth > 0;
+    warmOne = () => {
+      for (const ring of geometry) for (const p of ring) if (!textures[p.id] && loaded(p)) { textures[p.id] = texture(p); return true; }
+      return false;
+    };
     draw = (p) => {
-      const ready = p.item.img.complete && p.item.img.naturalWidth > 0;
+      let ready = loaded(p);
+      if (ready && !textures[p.id]) {
+        if (uploads < UPLOADS_PER_FRAME) uploads++;
+        else { ready = false; deferred = true; }
+      }
       const tex = ready ? (textures[p.id] ?? (textures[p.id] = texture(p))) : blank;
       g.bindTexture(g.TEXTURE_2D, tex);
       g.uniform4f(lightLoc, p.lum ?? 0, p.alpha ?? 0, p.hot ?? 0, min(.024, max(.009, 1.65 / (p.height ?? 1))));
@@ -282,6 +296,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     if (reveal > .92) intro.setAttribute('inert', ''); else intro.removeAttribute('inert');
     intro.style.transform = 'translateY(' + 40 * reveal + 'px)';
     panels = [];
+    uploads = 0; deferred = false;
     clear();
     for (let d = TURNS - 1; d >= 0; d--) {
       const spin = rotation + (-.035 + .105 * d) * tilt + (2.32 + .54 * d) * landing + px * .025;
@@ -310,6 +325,15 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     }
     panels.sort((a, b) => a.z! - b.z!);
     for (const p of panels) draw(p);
+    if (deferred) request();
+  }
+
+  /** Uploads downloaded covers one by one while the browser is idle, so scrolling finds them ready. */
+  const idleApi = window as unknown as { requestIdleCallback?: (cb: () => void) => number; cancelIdleCallback?: (h: number) => void };
+  function warm() {
+    if (warmHandle || !gl) return;
+    const run = () => { warmHandle = 0; if (gl && warmOne()) warm(); };
+    warmHandle = idleApi.requestIdleCallback ? idleApi.requestIdleCallback(run) : window.setTimeout(run, 120);
   }
 
   function request() { if (!frame) frame = requestAnimationFrame(tick); }
@@ -331,6 +355,8 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     request();
   }
   function resize() {
+    // Resizing the canvas clears it: skip it when only the phone's address bar moved (the stage keeps its size).
+    if (W === stage.clientWidth && H === stage.clientHeight) { onScroll(); return; }
     W = stage.clientWidth; H = stage.clientHeight; portrait = W / H < .95;
     // Phones: fewer slices and a lower pixel ratio keep the full-viewport redraw within budget.
     const nextSlices = W < 760 ? 12 : 24;
@@ -374,16 +400,18 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     } catch { fallback(); }
   } else fallback();
   bindWall();
-  const loadHooks: Array<[HTMLImageElement, () => void]> = o.items.map(it => [it.img, request]);
+  const loadHooks: Array<[HTMLImageElement, () => void]> = o.items.map(it => [it.img, () => { request(); warm(); }]);
   for (const [img, fn] of loadHooks) img.addEventListener('load', fn);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', resize);
   reduced.addEventListener('change', resize);
   window.addEventListener('pageshow', request);
   resize();
+  warm();
 
   return () => {
     themeObserver.disconnect();
+    if (warmHandle) { if (idleApi.cancelIdleCallback) idleApi.cancelIdleCallback(warmHandle); else window.clearTimeout(warmHandle); }
     if (frame) cancelAnimationFrame(frame);
     for (const [img, fn] of loadHooks) img.removeEventListener('load', fn);
     window.removeEventListener('scroll', onScroll);

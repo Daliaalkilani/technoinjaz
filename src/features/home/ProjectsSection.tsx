@@ -87,8 +87,12 @@ const ProjectsSection = ({
   });
 
   useEffect(() => {
+    let lastWidth = 0;
     const handleResize = () => {
       const w = window.innerWidth;
+      // Phones fire resize whenever the address bar slides: only a new width matters here.
+      if (w === lastWidth) return;
+      lastWidth = w;
       if (w < 480) {
         // Small phones & compact Androids (320px - 480px)
         setSpiralConfig({

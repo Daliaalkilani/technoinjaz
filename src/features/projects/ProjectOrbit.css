@@ -16,7 +16,7 @@
 .project-orbit-next {
   position: relative;
   z-index: 7;
-  margin-top: -100dvh;
+  margin-top: -100vh; /* same unit as the stage height */
   background: var(--bg-main, #030508);
 }
 
@@ -34,8 +34,9 @@
 .project-orbit-stage {
   position: sticky;
   top: 0;
+  /* 100vh on purpose, not dvh: on phones vh stays the same while the address bar slides in and out. With dvh
+     every slide resized the scene and moved the page under the finger. */
   height: 100vh;
-  height: 100dvh;
   overflow: hidden;
   isolation: isolate;
   background:

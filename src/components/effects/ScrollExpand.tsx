@@ -169,6 +169,7 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
     let current = 0;
     let target = 0;
     let stageH = 0;
+    let stageW = 0;
     let running = false;
 
     if (isReducedMotion) {
@@ -181,14 +182,16 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
 
     const measure = () => {
       const c = propsRef.current;
-      stageH = c.useWindowScroll
-        ? (window.visualViewport ? window.visualViewport.height : window.innerHeight)
-        : root.clientHeight;
+      // Window mode: the stylesheet's 100vh, which does not change when a phone's address bar slides in or out.
+      // Measuring the visible height instead resized the track (~1.6x the bar) and made the page jump mid-scroll.
+      if (c.useWindowScroll) stage.style.height = '';
+      stageH = c.useWindowScroll ? stage.offsetHeight : root.clientHeight;
       if (stageH <= 0) return;
       stage.style.height = `${stageH}px`;
       track.style.height = `${stageH * (1 + Math.max(0, c.scrollDistance) + Math.max(0, c.holdDistance))}px`;
 
       const w = root.clientWidth || window.innerWidth || stageH;
+      stageW = w;
       stage.style.setProperty('--se-title-size', `${clamp(w * 0.065, 22, 68)}px`);
 
       if (c.useWindowScroll) {
@@ -236,8 +239,14 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
     };
 
     const onResize = () => {
+      const h = stageH, w = stageW;
       measure();
       target = readProgress();
+      if (stageH === h && stageW === w) {
+        // Same stage (only the address bar moved): keep easing instead of snapping.
+        kick();
+        return;
+      }
       current = target;
       applyProgress(current);
     };
