@@ -12,6 +12,24 @@
   direction: ltr; /* the stage is symmetrical; the intro sets its own direction */
 }
 
+/* The orbit starts under a clean arch (owner's choice, 2027-01-01, instead of a fade that turned the dark covers
+   grey): page background with an elliptical hole. It is absolute, not part of the sticky stage, so it scrolls away
+   with the page and the pinned scene is full-bleed, at no per-frame cost. */
+.project-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 32vh;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 97vh at 50% 100vh,
+    transparent calc(100% - 1px), var(--bg-main, #030508) 100%);
+}
+
+.projects-page-subtitle {
+  text-wrap: balance;
+}
+
 /* The block after the orbit climbs over the orbit's last viewport, like the original page:
    the rings keep zooming underneath while the content arrives on an opaque page background. */
 .project-orbit-next {
@@ -147,7 +165,6 @@ html.light .project-orbit-person::after,
   z-index: 3;
   pointer-events: none;
   background:
-    linear-gradient(var(--bg-dark, #030508), transparent 16%),
     radial-gradient(ellipse at center, transparent 38%, #03050826 65%, #030508a6 100%),
     linear-gradient(transparent 63%, #03050855 74%, #030508e8 98%);
 }
@@ -321,7 +338,6 @@ html.light .project-orbit-pool,
 html.light .project-orbit-vignette,
 [data-theme="light"] .project-orbit-vignette {
   background:
-    linear-gradient(var(--bg-main, #f8fafc), transparent 14%),
     radial-gradient(ellipse at center, transparent 42%, rgba(15, 23, 42, 0.05) 72%, rgba(15, 23, 42, 0.12) 100%),
     linear-gradient(transparent 84%, rgba(248, 250, 252, 0.35) 94%, var(--bg-main, #f8fafc) 100%);
 }
