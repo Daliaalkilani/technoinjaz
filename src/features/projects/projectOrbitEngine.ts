@@ -350,7 +350,11 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
   }
   function onScroll() {
     const top = section.getBoundingClientRect().top + window.scrollY;
-    target = reduced.matches ? 0 : clamp((window.scrollY - top) / max(1, section.offsetHeight - H));
+    const travel = max(1, section.offsetHeight - H), p = clamp((window.scrollY - top) / travel);
+    // The next block climbs over the orbit during the last viewport of travel. The shorter the section, the earlier
+    // that starts: ease out so the rings have always landed (t = .78) by then. 5.5 screens gives a linear scroll.
+    const ease = min(2, max(1, Math.log(.22) / Math.log(min(.9, H / travel))));
+    target = reduced.matches ? 0 : 1 - (1 - p) ** ease;
     hover = null; hint.hidden = true; canvas.style.cursor = '';
     request();
   }
