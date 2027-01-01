@@ -53,7 +53,8 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
   let ctx: CanvasRenderingContext2D | null = null;
   let draw!: (p: Panel) => void;
   let clear!: () => void;
-  const slices = 24;
+  // 24 slices per screen on desktop; 12 on phones halves the draw calls (the jank the owner saw on scroll).
+  let slices = 24;
   const N = o.items.length;
   /** Follows the site theme (`html.light` / `data-theme`): white ambience in light mode, navy in dark. */
   const isLight = () => {
@@ -104,7 +105,8 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
         col+=vec3(.10,.20,.42)*pow(max(0.,1.-uv.y),6.)*.26*(1.-uLight*.7);
         col=mix(rim*(.74+lights.z*.42),col,inner);
         float glow=exp(-max(0.,d)*34.)*(.49+lights.z*.35);
-        gl_FragColor=vec4(mix(mix(vec3(.0,.72,1.),vec3(.0,.62,.9),uLight),col,edge),max(edge,glow)*lights.y);
+        float fade=mix(1.,clamp(lights.x*1.7,0.,1.),.5*uLight);  /* light theme: far screens thin out into the sky */
+        gl_FragColor=vec4(mix(mix(vec3(.0,.72,1.),vec3(.0,.62,.9),uLight),col,edge),max(edge,glow)*lights.y*fade);
       }`);
     g.linkProgram(program);
     if (!g.getProgramParameter(program, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(program) || 'link');
@@ -155,7 +157,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
         img = document.createElement('canvas'); img.width = portrait ? 480 : 768; img.height = img.width * 9 / 16;
         img.getContext('2d')!.drawImage(original, 0, 0, img.width, img.height); thumbs.set(p.id, img);
       }
-      c.save(); c.globalAlpha = p.alpha!;
+      c.save(); c.globalAlpha = p.alpha! * (light ? .45 + .55 * clamp((p.lum ?? 0) * 1.5) : 1);
       c.shadowColor = light ? '#1aa3e0' : '#00d2ff'; c.shadowBlur = ((p.height || 0) > 65 ? 10 : 3) * ratio; c.strokeStyle = light ? '#2aa9dd' : '#3ad9ff'; c.lineWidth = 1.5; c.stroke(p.path!); c.shadowBlur = 0;
       c.clip(p.path!);
       // Extend from the wider edge of each slice. The near half of the tunnel has its wide edge at the bottom.
@@ -310,8 +312,11 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     request();
   }
   function resize() {
-    W = stage.clientWidth; H = stage.clientHeight; ratio = min(devicePixelRatio || 1, 2, 2560 / max(W, H));
-    portrait = W / H < .95;
+    W = stage.clientWidth; H = stage.clientHeight; portrait = W / H < .95;
+    // Phones: fewer slices and a lower pixel ratio keep the full-viewport redraw within budget.
+    const nextSlices = W < 760 ? 12 : 24;
+    if (nextSlices !== slices) { slices = nextSlices; for (const ring of geometry) for (const p of ring) p.mesh = new Float32Array((slices + 1) * 8); }
+    ratio = min(devicePixelRatio || 1, portrait ? 1.5 : 2, 2560 / max(W, H));
     const u = portrait ? min(H, W * 2.05) : H;
     person.style.width = u * .633 + 'px'; person.style.height = u + 'px';
     pool.style.width = u * (portrait ? 2.46 : 3.17) + 'px'; pool.style.height = u * 1.61 + 'px';

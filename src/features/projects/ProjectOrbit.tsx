@@ -42,18 +42,35 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
     const pool = poolRef.current, person = personRef.current, intro = introRef.current, hint = hintRef.current;
     if (!section || !stage || !canvas || !pool || !person || !intro || !hint || projects.length === 0) return;
     const narrow = window.matchMedia('(max-width: 760px)').matches;
+    // Covers load in waves: the first two turns (what the visitor sees first) at once, the rest while the
+    // browser is idle — 77 requests at once on a phone starve the first paint and make the scroll stutter.
+    const FIRST_WAVE = 16, WAVE = 12;
     const items = projects.map((p) => {
       const img = new Image();
       img.decoding = 'async';
       img.fetchPriority = 'low';
-      img.src = narrow && p.imageSmall ? p.imageSmall : p.image;
-      return { slug: p.slug, name: p.name, img, href: p.href };
+      return { slug: p.slug, name: p.name, img, href: p.href, src: narrow && p.imageSmall ? p.imageSmall : p.image };
     });
+    items.slice(0, FIRST_WAVE).forEach((it) => { it.img.fetchPriority = 'high'; it.img.src = it.src; });
+    let idle = 0;
+    const loadWave = () => {
+      idle = 0;
+      items.slice(loaded, loaded + WAVE).forEach((it) => { it.img.src = it.src; });
+      loaded += WAVE;
+      if (loaded < items.length) schedule();
+    };
+    let loaded = FIRST_WAVE;
+    const idleApi = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void };
+    const schedule = () => { idle = idleApi.requestIdleCallback ? idleApi.requestIdleCallback(loadWave, { timeout: 1500 }) : window.setTimeout(loadWave, 400); };
+    schedule();
     const destroy = createProjectOrbit({
       section, stage, canvas, pool, person, intro, hint, items, turns,
       onSelect: (item) => router.push(item.href),
     });
-    return destroy;
+    return () => {
+      if (idle) { if (idleApi.cancelIdleCallback) idleApi.cancelIdleCallback(idle); else window.clearTimeout(idle); }
+      destroy();
+    };
   }, [projects, router, turns]);
 
   const labels = useMemo(() => isEn

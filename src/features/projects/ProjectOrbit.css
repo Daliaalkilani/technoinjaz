@@ -129,6 +129,7 @@ html.light .project-orbit-person::after,
   z-index: 3;
   pointer-events: none;
   background:
+    linear-gradient(var(--bg-dark, #030508), transparent 16%),
     radial-gradient(ellipse at center, transparent 38%, #03050826 65%, #030508a6 100%),
     linear-gradient(transparent 63%, #03050855 74%, #030508e8 98%);
 }
@@ -275,6 +276,7 @@ html.light .project-orbit-pool,
 html.light .project-orbit-vignette,
 [data-theme="light"] .project-orbit-vignette {
   background:
+    linear-gradient(var(--bg-main, #f8fafc), transparent 14%),
     radial-gradient(ellipse at center, transparent 42%, rgba(15, 23, 42, 0.05) 72%, rgba(15, 23, 42, 0.12) 100%),
     linear-gradient(transparent 68%, rgba(248, 250, 252, 0.4) 82%, var(--bg-main, #f8fafc) 100%);
 }
