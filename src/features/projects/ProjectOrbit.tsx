@@ -34,18 +34,18 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
   const personRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
-  // Full shaft: one turn per 8 covers (the owner tried a 7-turn cut and asked for the original depth back).
-  const turns = Math.max(3, Math.ceil(projects.length / 8));
+  // The flight starts close to the visitor (START in the engine), where only the last 5 turns of 8 covers can be
+  // seen: the other covers are neither downloaded nor drawn. Every project is in the catalog below.
+  const turns = Math.min(5, Math.max(3, Math.ceil(projects.length / 8)));
 
   useEffect(() => {
     const section = sectionRef.current, stage = stageRef.current, canvas = canvasRef.current;
     const pool = poolRef.current, person = personRef.current, intro = introRef.current, hint = hintRef.current;
     if (!section || !stage || !canvas || !pool || !person || !intro || !hint || projects.length === 0) return;
     const narrow = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
-    // Covers load in waves: the first two turns (what the visitor sees first) at once, the rest while the
-    // browser is idle — 77 requests at once on a phone starve the first paint and make the scroll stutter.
-    const FIRST_WAVE = 16, WAVE = 12;
-    const items = projects.map((p) => {
+    // Covers load in waves: the three rings around the visitor at once, the outer turns while the browser is idle.
+    const FIRST_WAVE = 24, WAVE = 12;
+    const items = projects.slice(0, turns * 8).map((p) => {
       const img = new Image();
       img.decoding = 'async';
       img.fetchPriority = 'low';
@@ -77,7 +77,6 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
     <section
       ref={sectionRef}
       className={`project-orbit ${isEn ? 'project-orbit--ltr' : 'project-orbit--rtl'}`}
-      style={{ '--orbit-turns': turns } as React.CSSProperties}
       aria-label={isEn ? 'Project orbit' : 'مدار المشاريع'}
     >
       <div className="project-orbit-stage" ref={stageRef}>
