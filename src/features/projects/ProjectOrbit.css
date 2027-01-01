@@ -301,6 +301,15 @@ html.light .project-orbit,
   background: var(--bg-main, #f8fafc);
 }
 
+/* Light only: the arch keeps its shape but ends in a short sky-blue haze. The owner found the hard cut of the dark
+   covers against the white page harsh (2027-01-01) and likes it as it is in dark. */
+html.light .project-orbit::before,
+[data-theme="light"] .project-orbit::before {
+  height: 45vh; /* the haze starts lower than the hard edge */
+  background: radial-gradient(ellipse 75% 97vh at 50% 100vh,
+    transparent 88%, rgba(140, 212, 250, 0.3) 92%, rgba(184, 230, 253, 0.75) 96%, #eaf6fd 99%, var(--bg-main, #f8fafc) 102%);
+}
+
 html.light .project-orbit-stage,
 [data-theme="light"] .project-orbit-stage {
   background:
