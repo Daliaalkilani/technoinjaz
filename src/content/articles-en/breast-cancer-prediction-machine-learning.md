@@ -77,7 +77,7 @@ Cancers that appeared between two screening rounds fell by 12% with AI-supported
 
 Start with the Wisconsin dataset to build the full pipeline, then move to mammograms or tissue images if licensed data is available. Our [breast cancer diagnosis project](/en/projects/breast-cancer-diagnosis-ai) shows a related system, and the article on [AI image classification](/en/articles/ai-image-classification) explains the move from tables to images.
 
-If you are planning a medical decision-support system for a clinic or university in Saudi Arabia, the Gulf or Syria, Techno Enjaz can help through its [AI solutions](/en/services/ai-solutions) service to define the data you need and build a measurable prototype.
+If you are planning a medical decision-support system for a clinic or university in Saudi Arabia, the Gulf or Syria, Techno Enjaz can help define the data you need and build a measurable prototype. [Contact us](/en/contact).
 
 > This article is technical education, not medical advice. See a doctor about any lump or change in the breast, even if it does not hurt.
 

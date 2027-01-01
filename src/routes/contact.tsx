@@ -8,10 +8,10 @@ import type { Lang } from '@/i18n/locale';
 export const contactMetadata = (lang: Lang): Metadata =>
   pageMetadata({
     lang,
-    title: lang === 'en' ? 'Request a Quote: Website, App or Accounting Software' : 'اطلب عرض سعر لموقعك أو تطبيقك أو برنامج المحاسبة',
+    title: lang === 'en' ? 'Start Your Project: Website, App or Accounting Software' : 'ابدأ مشروعك: موقع أو تطبيق أو برنامج محاسبة',
     description:
       lang === 'en'
-        ? 'Request a website, app or accounting software quote in Saudi Arabia and the Gulf. Get a free discovery call and a reply within one business day.'
+        ? 'Tell us about your website, app or accounting software project in Saudi Arabia and the Gulf. Get a free discovery call and a reply within one business day.'
         : 'تواصل مع مهندسي تكنو إنجاز بخصوص موقعك أو تطبيقك أو برنامج المحاسبة أو نظامك الخاص. للشركات في السعودية والخليج: جلسة تحليل مجانية ورد خلال يوم عمل.',
     path: '/contact'
   });

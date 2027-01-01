@@ -62,11 +62,11 @@ The cheapest quote that answers "no" to half the table can become the most expen
 - **Write down what you do not want.** Stating what is out of scope prevents more disputes than describing what is in it.
 - **Do not pay for a feature if you cannot name who will use it.**
 
-Still choosing a provider? Read [12 questions to ask a web design company before you sign](/articles/choose-web-design-company).
+Still choosing a provider? Read [12 questions to ask a web design company before you sign](/en/articles/choose-web-design-company).
 
 ## Summary
 
-Decide on the type of site, list its pages and features on one sheet, and send that same sheet to everyone you ask. You will then be comparing prices for one project. [Request a written quote for website design and development](/contact) and send us your list of pages and features.
+Decide on the type of site, list its pages and features on one sheet, and send that same sheet to everyone you ask. You will then be comparing prices for one project. [Tell us about your website](/en/contact) and send us your list of pages and features.
 
 ## References
 

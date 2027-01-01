@@ -55,8 +55,8 @@ Many questions only appear after training. In the first month:
 
 ## What to ask of the company that built the system
 
-Make training a contract item, not a verbal promise: how many sessions, for which roles, whether there is a written guide in Arabic, and who answers questions after launch and for how long. If you are still choosing, read [when you need a custom accounting system and when ready-made is enough](/articles/custom-vs-ready-accounting).
+Make training a contract item, not a verbal promise: how many sessions, for which roles, whether there is a written guide in Arabic, and who answers questions after launch and for how long. If you are still choosing, read [when you need a custom accounting system and when ready-made is enough](/en/articles/custom-vs-ready-accounting).
 
 ## Summary
 
-Good training starts with the employee's tasks and ends with closing the old route. We build systems and train teams on them as part of our [custom software and team training](/services/custom-software) service. If you have a system your staff do not use, [tell us about it](/contact).
+Good training starts with the employee's tasks and ends with closing the old route. We build systems and train teams on them. If you have a system your staff do not use, [tell us about it](/en/contact).

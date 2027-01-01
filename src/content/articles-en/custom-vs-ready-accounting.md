@@ -20,7 +20,7 @@ The common question is "which is better?". A more useful one is "where does the 
 
 - The business is small or new and its way of working has not settled.
 - You trade or provide services with ordinary invoices.
-- A regulatory deadline is close, such as [ZATCA Wave 25](/articles/zatca-wave-25-guide), and there is no time to build.
+- A regulatory deadline is close, such as [ZATCA Wave 25](/en/articles/zatca-wave-25-guide), and there is no time to build.
 - Nobody in the company can follow a software project and make its decisions.
 
 In these cases, a custom system is money spent too early.
@@ -66,4 +66,4 @@ The manual hours often decide the result. As a purely arithmetical example, two 
 
 ## Summary
 
-List everything your team does outside the current software. If the list is short, look for a better ready-made product. If it is long and repeats daily, it is the specification of your own system. We can help you assess it as part of our [accounting software](/services/accounting-software) service: [send us the list](/contact).
+List everything your team does outside the current software. If the list is short, look for a better ready-made product. If it is long and repeats daily, it is the specification of your own system. [Send us the list](/en/contact) and we will help you assess it.

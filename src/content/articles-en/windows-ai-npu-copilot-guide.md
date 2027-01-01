@@ -74,7 +74,7 @@ Ask these questions before buying:
 
 Training may matter more than hardware. We collected practical steps in [training employees on a new system](/en/articles/train-employees-new-system).
 
-If you want a Windows program or internal system that uses these capabilities for a company in Saudi Arabia, the Gulf or Syria, Techno Enjaz can help through its [custom software](/en/services/custom-software) service to decide what runs locally and what runs in the cloud.
+If you want a Windows program or internal system that uses these capabilities for a company in Saudi Arabia, the Gulf or Syria, Techno Enjaz can help you decide what runs locally and what runs in the cloud. [Tell us about your system](/en/contact).
 
 *Cover image — Source: DigitalIceAge, Wikimedia Commons, CC BY 4.0.*
 

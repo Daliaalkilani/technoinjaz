@@ -43,13 +43,13 @@ If you issue both, make sure the software supports both routes and not only poin
 6. **Train whoever issues invoices** on what to do when one is rejected or the internet drops.
 7. **Run in parallel for at least a week** before the deadline.
 
-For the training step, read [how to train employees on a new system without stopping work](/articles/train-employees-new-system).
+For the training step, read [how to train employees on a new system without stopping work](/en/articles/train-employees-new-system).
 
 ## Upgrade your software or replace it?
 
 - **Upgrade** if the vendor confirms Phase 2 support in writing and the software already suits your business.
 - **Replace it with ready-made software** if your work is standard and the vendor gives no clear date.
-- **Consider a custom system** if invoices come from several systems or your document cycle is unusual. Do not start a large custom project weeks before a deadline, though: integrate with a ready-made solution first, then build calmly. The full comparison is in [custom accounting system or ready-made software](/articles/custom-vs-ready-accounting).
+- **Consider a custom system** if invoices come from several systems or your document cycle is unusual. Do not start a large custom project weeks before a deadline, though: integrate with a ready-made solution first, then build calmly. The full comparison is in [custom accounting system or ready-made software](/en/articles/custom-vs-ready-accounting).
 
 ## What about fines?
 
@@ -57,7 +57,7 @@ When Phase 1 launched in 2021, ZATCA announced fines starting at SAR 5,000 for n
 
 ## Summary
 
-Check your revenue for the four years, then ask your vendor for a written answer this week. If you are considering a system built around how you work, see our [accounting software](/services/accounting-software) service or [contact us](/contact). This article is for general awareness and does not replace advice from your accountant or tax adviser.
+Check your revenue for the four years, then ask your vendor for a written answer this week. If you are considering a system built around how you work, read [when ready-made software is enough and when you need your own system](/en/articles/custom-vs-ready-accounting) or [contact us](/en/contact). This article is for general awareness and does not replace advice from your accountant or tax adviser.
 
 ## References
 
