@@ -2,11 +2,10 @@
  * Palette: brand navy background + cyan/teal rim light (same tokens as the rest of the site). */
 
 .project-orbit {
-  /* One helix turn per 35svh of scroll: 10 turns = 3.5 screens. Was 93svh, then 55svh; the owner found it long
-     (2027-01-01) but wants the full depth, so shorten the scroll here, not the number of turns. */
-  --orbit-turns: 10;
   position: relative;
-  height: calc(var(--orbit-turns) * 35svh);
+  /* 1.4 screens of flight + the stage itself. Was 3.5 screens in total: the owner cut the far-away first part
+     (START in the engine, 2027-01-01); the rest scrolls at the same speed as before. */
+  height: 240svh;
   /* Always dark, like the home hero — the orbit is a cinematic block in both themes. */
   background: var(--bg-dark, #030508);
   direction: ltr; /* the stage is symmetrical; the intro sets its own direction */
