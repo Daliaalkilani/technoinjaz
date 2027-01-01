@@ -373,6 +373,8 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
   reduced.addEventListener('change', resize);
   window.addEventListener('pageshow', request);
   resize();
+  // The static poster (server-rendered) hands over to the live scene after the first real frame.
+  stage.dataset.live = '1';
 
   return () => {
     themeObserver.disconnect();
