@@ -90,10 +90,10 @@
   z-index: 2;
   pointer-events: none;
   transform: translate(-50%, -50%);
-  /* Unsized until the engine's first layout: otherwise the figure flashes at its intrinsic size on load. */
+  /* Unsized until the engine's first layout: otherwise the figure flashes at its intrinsic size on load (everything
+     inside is sized in %). No overflow: hidden: it cut the reflection and the shadow in a straight line at the soles. */
   width: 0;
   height: 0;
-  overflow: hidden;
   /* No will-change here on purpose: a promoted layer is rasterised at the tiny far-away scale and then
      stretched while the visitor approaches — that was the "pixelated person" on phones. Without it the
      figure is rasterised at layout size and only ever scaled down. */
@@ -119,9 +119,10 @@
   background: url(/images/orbit/visitor.webp) center / 100% 100%;
   transform: scaleY(-1) skewX(8deg);
   filter: blur(7px) brightness(0);
-  opacity: 0.68;
-  -webkit-mask-image: linear-gradient(transparent, #000 74%);
-  mask-image: linear-gradient(transparent, #000 74%);
+  opacity: 0.45;
+  /* Flipped with the figure: strongest at the shoes, gone before the knees. */
+  -webkit-mask-image: linear-gradient(transparent 62%, rgba(0, 0, 0, 0.25) 78%, #000 96%);
+  mask-image: linear-gradient(transparent 62%, rgba(0, 0, 0, 0.25) 78%, #000 96%);
 }
 
 .project-orbit-person::after {
