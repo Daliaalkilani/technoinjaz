@@ -54,6 +54,14 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
   let clear!: () => void;
   const slices = 24;
   const N = o.items.length;
+  /** Follows the site theme (`html.light` / `data-theme`): white ambience in light mode, navy in dark. */
+  const isLight = () => {
+    const root = document.documentElement;
+    return root.dataset.theme ? root.dataset.theme === 'light' : root.classList.contains('light');
+  };
+  let light = isLight();
+  const themeObserver = new MutationObserver(() => { light = isLight(); request(); });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
 
   function initGL() {
     const g = gl!;
@@ -71,11 +79,12 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
         uv=vertex.zw;
         gl_Position=vec4((vertex.xy/resolution*2.-1.)*vec2(1.,-1.),0.,1.);
       }`);
-    // Rounded, rim-lit screens; the rim/glow colours follow the brand (cyan / teal on navy).
+    // Rounded, rim-lit screens; the rim/glow colours follow the brand (cyan / teal), the ambience follows the theme.
     shader(g.FRAGMENT_SHADER, `
       precision mediump float;
       uniform sampler2D photo;
       uniform vec4 lights;
+      uniform float uLight;
       varying vec2 uv;
       void main(){
         vec2 q=(abs(uv-.5)-.5)*vec2(1.78,1.);
@@ -84,27 +93,28 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
         float d=length(max(corner,0.))+min(max(corner.x,corner.y),0.)-r;
         float border=lights.w;
         float gloss=.52+.39*cos(uv.x*4.6-uv.y*2.+.4);
-        vec3 rim=mix(vec3(.02,.22,.30),vec3(.55,.93,1.),gloss);
+        vec3 rim=mix(mix(vec3(.02,.22,.30),vec3(.55,.93,1.),gloss),mix(vec3(.03,.40,.58),vec3(.0,.72,.95),gloss),uLight);
         float inner=1.-smoothstep(-border,-border*.48,d);
         float edge=1.-smoothstep(-border*.15,border*.2,d);
         vec3 col=texture2D(photo,clamp(uv,0.,1.)).rgb;
-        col=col*lights.x+vec3(.004,.012,.03);
-        col+=vec3(.0,.30,.36)*pow(abs(uv.x-.5)*2.,6.)*.23;
-        col+=vec3(.10,.20,.42)*pow(max(0.,1.-uv.y),6.)*.26;
+        vec3 ambient=mix(vec3(.035,.008,.062),vec3(.97,.98,.99),uLight);
+        col=mix(ambient,col,mix(lights.x,1.,.5*uLight));
+        col+=vec3(.0,.30,.36)*pow(abs(uv.x-.5)*2.,6.)*.23*(1.-uLight*.7);
+        col+=vec3(.10,.20,.42)*pow(max(0.,1.-uv.y),6.)*.26*(1.-uLight*.7);
         col=mix(rim*(.74+lights.z*.42),col,inner);
         float glow=exp(-max(0.,d)*34.)*(.49+lights.z*.35);
-        gl_FragColor=vec4(mix(vec3(.0,.72,1.),col,edge),max(edge,glow)*lights.y);
+        gl_FragColor=vec4(mix(mix(vec3(.0,.72,1.),vec3(.0,.62,.9),uLight),col,edge),max(edge,glow)*lights.y);
       }`);
     g.linkProgram(program);
     if (!g.getProgramParameter(program, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(program) || 'link');
     g.useProgram(program);
     const loc = g.getAttribLocation(program, 'vertex');
-    const res = g.getUniformLocation(program, 'resolution'), light = g.getUniformLocation(program, 'lights');
+    const res = g.getUniformLocation(program, 'resolution'), lightLoc = g.getUniformLocation(program, 'lights'), uLight = g.getUniformLocation(program, 'uLight');
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
     g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 4, g.FLOAT, false, 0, 0);
     g.enable(g.BLEND); g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE_MINUS_SRC_ALPHA);
     g.clearColor(0, 0, 0, 0);
-    clear = () => { g.viewport(0, 0, canvas.width, canvas.height); g.uniform2f(res, W, H); g.clear(g.COLOR_BUFFER_BIT); };
+    clear = () => { g.viewport(0, 0, canvas.width, canvas.height); g.uniform2f(res, W, H); g.uniform1f(uLight, light ? 1 : 0); g.clear(g.COLOR_BUFFER_BIT); };
     const textures: WebGLTexture[] = [];
     function texture(p: Panel) {
       const tex = g.createTexture()!; g.bindTexture(g.TEXTURE_2D, tex);
@@ -122,7 +132,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
       if (!p.item.img.complete || !p.item.img.naturalWidth) return;
       const tex = textures[p.id] ?? (textures[p.id] = texture(p));
       g.bindTexture(g.TEXTURE_2D, tex);
-      g.uniform4f(light, p.lum ?? 0, p.alpha ?? 0, p.hot ?? 0, min(.024, max(.009, 1.65 / (p.height ?? 1))));
+      g.uniform4f(lightLoc, p.lum ?? 0, p.alpha ?? 0, p.hot ?? 0, min(.024, max(.009, 1.65 / (p.height ?? 1))));
       g.bufferData(g.ARRAY_BUFFER, p.mesh, g.DYNAMIC_DRAW);
       g.drawArrays(g.TRIANGLE_STRIP, 0, p.mesh.length / 4);
     };
@@ -145,7 +155,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
         img.getContext('2d')!.drawImage(original, 0, 0, img.width, img.height); thumbs.set(p.id, img);
       }
       c.save(); c.globalAlpha = p.alpha!;
-      c.shadowColor = '#00d2ff'; c.shadowBlur = ((p.height || 0) > 65 ? 10 : 3) * ratio; c.strokeStyle = '#3ad9ff'; c.lineWidth = 1.5; c.stroke(p.path!); c.shadowBlur = 0;
+      c.shadowColor = light ? '#1aa3e0' : '#00d2ff'; c.shadowBlur = ((p.height || 0) > 65 ? 10 : 3) * ratio; c.strokeStyle = light ? '#2aa9dd' : '#3ad9ff'; c.lineWidth = 1.5; c.stroke(p.path!); c.shadowBlur = 0;
       c.clip(p.path!);
       // Extend from the wider edge of each slice. The near half of the tunnel has its wide edge at the bottom.
       const n = p.segments!, sw = img.width / n;
@@ -161,8 +171,8 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
         x = a; y = b; cd = e; d = f;
       }
       c.setTransform(ratio, 0, 0, ratio, 0, 0);
-      c.fillStyle = 'rgba(3,5,8,' + clamp(1 - p.lum!) + ')'; c.fill(p.path!);
-      c.strokeStyle = '#8ee9ff'; c.lineWidth = 3; c.stroke(p.path!); c.restore();
+      c.fillStyle = light ? 'rgba(248,250,252,' + clamp(1 - p.lum!) * .5 + ')' : 'rgba(3,5,8,' + clamp(1 - p.lum!) + ')'; c.fill(p.path!);
+      c.strokeStyle = light ? '#1b9ed6' : '#8ee9ff'; c.lineWidth = 3; c.stroke(p.path!); c.restore();
     };
   }
 
@@ -343,6 +353,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
   resize();
 
   return () => {
+    themeObserver.disconnect();
     if (frame) cancelAnimationFrame(frame);
     for (const [img, fn] of loadHooks) img.removeEventListener('load', fn);
     window.removeEventListener('scroll', onScroll);

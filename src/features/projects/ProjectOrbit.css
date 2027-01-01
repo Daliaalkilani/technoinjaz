@@ -195,6 +195,89 @@
   direction: rtl;
 }
 
+/* ───────── Light theme (html.light / data-theme="light", the site default) ─────────
+   The orbit stays cinematic but turns into a bright, airy shaft: pale sky ambience, deeper cyan rims,
+   dark text. The engine reads the same attribute and swaps its shader ambience (uLight). */
+html.light .project-orbit,
+[data-theme="light"] .project-orbit {
+  background: var(--bg-main, #f8fafc);
+}
+
+html.light .project-orbit-stage,
+[data-theme="light"] .project-orbit-stage {
+  background:
+    radial-gradient(ellipse at 50% 52%, #d9f1ff 0%, #eaf4fc 28%, #f4f8fc 62%, #f8fafc 100%);
+}
+
+html.light .project-orbit-pool,
+[data-theme="light"] .project-orbit-pool {
+  background: radial-gradient(ellipse at 50% 44%,
+    #e6f8ff 0%, #9fe3ff 9%, #3cc9f3 24%, #189fe0 38%, #1b8fd180 53%, #2b7cc433 63%, transparent 73%);
+  opacity: 0.8;
+}
+
+html.light .project-orbit-vignette,
+[data-theme="light"] .project-orbit-vignette {
+  background:
+    radial-gradient(ellipse at center, transparent 42%, rgba(15, 23, 42, 0.05) 72%, rgba(15, 23, 42, 0.12) 100%),
+    linear-gradient(transparent 68%, rgba(248, 250, 252, 0.4) 82%, var(--bg-main, #f8fafc) 100%);
+}
+
+html.light .project-orbit-intro,
+[data-theme="light"] .project-orbit-intro {
+  text-shadow: 0 4px 25px rgba(255, 255, 255, 0.9);
+}
+
+html.light .project-orbit-intro::before,
+[data-theme="light"] .project-orbit-intro::before {
+  background: radial-gradient(ellipse closest-side, rgba(248, 250, 252, 0.92), transparent);
+}
+
+html.light .project-orbit-kicker,
+[data-theme="light"] .project-orbit-kicker {
+  color: #0369a1;
+}
+
+html.light .project-orbit-title,
+[data-theme="light"] .project-orbit-title {
+  color: #0f172a;
+}
+
+html.light .project-orbit-begin,
+[data-theme="light"] .project-orbit-begin {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+
+html.light .project-orbit-begin:hover,
+[data-theme="light"] .project-orbit-begin:hover {
+  background: #ffffff;
+  border-color: #00a6e0;
+}
+
+html.light .project-orbit-mouse,
+[data-theme="light"] .project-orbit-mouse {
+  border-color: #0369a1;
+}
+
+html.light .project-orbit-mouse::before,
+[data-theme="light"] .project-orbit-mouse::before {
+  background: #0369a1;
+}
+
+html.light .project-orbit-skip,
+[data-theme="light"] .project-orbit-skip {
+  color: #475569;
+}
+
+html.light .project-orbit-hint,
+[data-theme="light"] .project-orbit-hint {
+  border-color: rgba(2, 132, 199, 0.35);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+}
+
 /* The intro reads right-to-left in Arabic and left-to-right in English. */
 .project-orbit--rtl .project-orbit-intro,
 .project-orbit--rtl .project-orbit-begin,
