@@ -2,10 +2,11 @@
  * Palette: brand navy background + cyan/teal rim light (same tokens as the rest of the site). */
 
 .project-orbit {
-  /* One helix turn per 55svh of scroll — a brisker descent than the original (93svh), as the owner asked. */
+  /* One helix turn per 35svh of scroll: 10 turns = 3.5 screens. Was 93svh, then 55svh; the owner found it long
+     (2027-01-01) but wants the full depth, so shorten the scroll here, not the number of turns. */
   --orbit-turns: 10;
   position: relative;
-  height: calc(var(--orbit-turns) * 55svh);
+  height: calc(var(--orbit-turns) * 35svh);
   /* Always dark, like the home hero — the orbit is a cinematic block in both themes. */
   background: var(--bg-dark, #030508);
   direction: ltr; /* the stage is symmetrical; the intro sets its own direction */
