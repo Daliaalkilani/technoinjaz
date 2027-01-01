@@ -1,9 +1,10 @@
 @import './tokens.css';
-/* Readex Pro self-hosted: see public/fonts/readex-pro.css, linked in layout head */
+/* Cairo self-hosted: see public/fonts/cairo.css, linked in layout head */
 
 :root {
-  --font-readex: 'Readex Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-arabic: 'Readex Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* The site font is Cairo; the --font-readex name is historical (used across the stylesheets). */
+  --font-readex: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
   --bg-main: #030508;
   --bg-surface: #0a0e1a;
   --bg-card: rgba(13, 16, 26, 0.65);
@@ -180,7 +181,7 @@ body {
   padding: 0;
   background-color: var(--bg-main);
   color: var(--text-main);
-  font-family: 'Readex Pro', var(--font-readex), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Cairo', var(--font-readex), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -192,7 +193,7 @@ input,
 button,
 textarea,
 select {
-  font-family: 'Readex Pro', var(--font-readex), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Cairo', var(--font-readex), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 a {

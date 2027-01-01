@@ -188,7 +188,7 @@ html.light .project-orbit-person::after,
 
 .project-orbit-title {
   margin: 0.35rem 0 0;
-  font-family: var(--font-readex, 'Readex Pro', sans-serif);
+  font-family: var(--font-readex, 'Cairo', sans-serif);
   font-weight: 700;
   font-size: clamp(2.25rem, min(5.3vw, 7.3vh), 6rem);
   line-height: 1.35;
@@ -207,7 +207,7 @@ html.light .project-orbit-person::after,
   border-radius: 999px;
   background: rgba(10, 14, 26, 0.55);
   color: #e6f7ff;
-  font: 500 0.95rem/1.4 var(--font-readex, 'Readex Pro', sans-serif);
+  font: 500 0.95rem/1.4 var(--font-readex, 'Cairo', sans-serif);
   cursor: pointer;
   pointer-events: auto;
   transition: background 0.25s, border-color 0.25s;
@@ -270,7 +270,7 @@ html.light .project-orbit-person::after,
   border-radius: 8px;
   background: rgba(3, 8, 16, 0.86);
   color: #fff;
-  font-family: var(--font-readex, 'Readex Pro', sans-serif);
+  font-family: var(--font-readex, 'Cairo', sans-serif);
   font-size: 0.9rem;
   white-space: nowrap;
   direction: rtl;
