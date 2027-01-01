@@ -82,7 +82,6 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
     >
       <div className="project-orbit-stage" ref={stageRef}>
         <div className="project-orbit-pool" ref={poolRef} aria-hidden="true" />
-        <div className="project-orbit-poster" aria-hidden="true" />
         <canvas className="project-orbit-wall" ref={canvasRef} aria-hidden="true" />
         <div className="project-orbit-person" ref={personRef} aria-hidden="true">
           {/* The visitor stands at the centre of the orbit (decorative, from the owner's orbit page); 2x source so he stays sharp on high-dpi phones */}

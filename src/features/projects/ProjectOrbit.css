@@ -72,36 +72,6 @@
      figure is rasterised at layout size and only ever scaled down. */
 }
 
-/* Server-rendered snapshot of the shaft at rest, one per theme and form factor. It is in the HTML, so the
-   section looks complete before any script runs; the engine fades it out after its first live frame. */
-.project-orbit-poster {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: url(/images/orbit/poster-light.webp) center / cover no-repeat;
-  opacity: 1;
-  transition: opacity 0.45s ease;
-}
-
-html.dark .project-orbit-poster,
-[data-theme="dark"] .project-orbit-poster {
-  background-image: url(/images/orbit/poster-dark.webp);
-}
-
-@media (max-width: 760px) {
-  .project-orbit-poster {
-    background-image: url(/images/orbit/poster-m-light.webp);
-  }
-  html.dark .project-orbit-poster,
-  [data-theme="dark"] .project-orbit-poster {
-    background-image: url(/images/orbit/poster-m-dark.webp);
-  }
-}
-
-.project-orbit-stage[data-live="1"] .project-orbit-poster {
-  opacity: 0;
-}
 
 .project-orbit-person img {
   display: block;
