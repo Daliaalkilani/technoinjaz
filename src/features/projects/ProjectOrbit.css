@@ -278,9 +278,22 @@ html.light .project-orbit-stage,
 
 html.light .project-orbit-pool,
 [data-theme="light"] .project-orbit-pool {
+  /* Soft, wide, low-saturation sky glow baked into the gradient. No CSS blur here: a blurred layer the size of
+     the pool, transformed every frame, stutters on mobile GPUs (owner: "the halo under the person janks on scroll"). */
   background: radial-gradient(ellipse at 50% 44%,
-    #e6f8ff 0%, #9fe3ff 9%, #3cc9f3 24%, #189fe0 38%, #1b8fd180 53%, #2b7cc433 63%, transparent 73%);
+    #f3fcff 0%, #dcf2fb 12%, #bde3f4 26%, #93d0ea 40%, #6dbbe0 52%, #55a6d0a0 62%, #4a95c24d 70%, #4a95c21a 78%, transparent 86%);
+  filter: none;
   opacity: 0.8;
+}
+
+/* Phones: no blurred layers on the two elements the engine transforms every frame (pool, visitor). */
+@media (max-width: 760px) {
+  .project-orbit-pool {
+    filter: none;
+  }
+  .project-orbit-person::before {
+    filter: brightness(0);
+  }
 }
 
 html.light .project-orbit-vignette,

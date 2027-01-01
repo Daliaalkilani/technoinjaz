@@ -34,7 +34,9 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
   const personRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
-  const turns = Math.max(3, Math.ceil(projects.length / 8));
+  // 7 turns max (4 of flight + the 3 ground rings): the owner found the full 10-turn shaft too deep.
+  // The covers beyond the first 56 still appear in the list right after the orbit.
+  const turns = Math.min(7, Math.max(3, Math.ceil(projects.length / 8)));
 
   useEffect(() => {
     const section = sectionRef.current, stage = stageRef.current, canvas = canvasRef.current;
@@ -83,8 +85,8 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
         <div className="project-orbit-pool" ref={poolRef} aria-hidden="true" />
         <canvas className="project-orbit-wall" ref={canvasRef} aria-hidden="true" />
         <div className="project-orbit-person" ref={personRef} aria-hidden="true">
-          {/* The visitor stands at the centre of the orbit (decorative, from the owner's orbit page) */}
-          <img src="/images/orbit/visitor.webp" alt="" width={1024} height={1536} />
+          {/* The visitor stands at the centre of the orbit (decorative, from the owner's orbit page); 2x source so he stays sharp on high-dpi phones */}
+          <img src="/images/orbit/visitor.webp" alt="" width={2048} height={3072} />
         </div>
         <div className="project-orbit-vignette" aria-hidden="true" />
         {/* No text overlay any more — kept empty because the engine drives its opacity/inert state. */}

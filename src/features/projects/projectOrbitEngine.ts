@@ -95,7 +95,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
         float d=length(max(corner,0.))+min(max(corner.x,corner.y),0.)-r;
         float border=lights.w;
         float gloss=.52+.39*cos(uv.x*4.6-uv.y*2.+.4);
-        vec3 rim=mix(mix(vec3(.02,.22,.30),vec3(.55,.93,1.),gloss),mix(vec3(.03,.40,.58),vec3(.0,.72,.95),gloss),uLight);
+        vec3 rim=mix(mix(vec3(.02,.22,.30),vec3(.55,.93,1.),gloss),mix(vec3(.14,.36,.46),vec3(.42,.74,.90),gloss),uLight);
         float inner=1.-smoothstep(-border,-border*.48,d);
         float edge=1.-smoothstep(-border*.15,border*.2,d);
         vec3 col=texture2D(photo,clamp(uv,0.,1.)).rgb;
@@ -106,7 +106,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
         col=mix(rim*(.74+lights.z*.42),col,inner);
         float glow=exp(-max(0.,d)*34.)*(.49+lights.z*.35);
         float fade=mix(1.,clamp(lights.x*1.7,0.,1.),.5*uLight);  /* light theme: far screens thin out into the sky */
-        gl_FragColor=vec4(mix(mix(vec3(.0,.72,1.),vec3(.0,.62,.9),uLight),col,edge),max(edge,glow)*lights.y*fade);
+        gl_FragColor=vec4(mix(mix(vec3(.0,.72,1.),vec3(.36,.68,.88),uLight),col,edge),max(edge,glow)*lights.y*fade);
       }`);
     g.linkProgram(program);
     if (!g.getProgramParameter(program, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(program) || 'link');
@@ -117,6 +117,12 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 4, g.FLOAT, false, 0, 0);
     g.enable(g.BLEND); g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE_MINUS_SRC_ALPHA);
     g.clearColor(0, 0, 0, 0);
+    // Screens that are still downloading draw as dim, unlit frames right away — the shaft is visible
+    // from the first frame instead of popping in after the covers arrive (the owner's "takes time to load").
+    const blank = g.createTexture()!; g.bindTexture(g.TEXTURE_2D, blank);
+    g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.NEAREST); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.NEAREST);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
     clear = () => { g.viewport(0, 0, canvas.width, canvas.height); g.uniform2f(res, W, H); g.uniform1f(uLight, light ? 1 : 0); g.clear(g.COLOR_BUFFER_BIT); };
     const textures: WebGLTexture[] = [];
     function texture(p: Panel) {
@@ -132,8 +138,8 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
       return tex;
     }
     draw = (p) => {
-      if (!p.item.img.complete || !p.item.img.naturalWidth) return;
-      const tex = textures[p.id] ?? (textures[p.id] = texture(p));
+      const ready = p.item.img.complete && p.item.img.naturalWidth > 0;
+      const tex = ready ? (textures[p.id] ?? (textures[p.id] = texture(p))) : blank;
       g.bindTexture(g.TEXTURE_2D, tex);
       g.uniform4f(lightLoc, p.lum ?? 0, p.alpha ?? 0, p.hot ?? 0, min(.024, max(.009, 1.65 / (p.height ?? 1))));
       g.bufferData(g.ARRAY_BUFFER, p.mesh, g.DYNAMIC_DRAW);
@@ -151,14 +157,19 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     const thumbs = new Map<number, HTMLCanvasElement>();
     clear = () => { ctx!.setTransform(ratio, 0, 0, ratio, 0, 0); ctx!.clearRect(0, 0, W, H); };
     draw = (p) => {
-      const c = ctx!, original = p.item.img; if (!original.complete || !original.naturalWidth) return;
+      const c = ctx!, original = p.item.img;
+      if (!original.complete || !original.naturalWidth) {
+        // Still downloading: an unlit frame keeps the shaft visible from the first frame.
+        c.save(); c.globalAlpha = p.alpha! * .9; c.fillStyle = light ? '#cfdde8' : '#0e1626'; c.fill(p.path!); c.restore();
+        return;
+      }
       let img = thumbs.get(p.id);
       if (!img) {
         img = document.createElement('canvas'); img.width = portrait ? 480 : 768; img.height = img.width * 9 / 16;
         img.getContext('2d')!.drawImage(original, 0, 0, img.width, img.height); thumbs.set(p.id, img);
       }
       c.save(); c.globalAlpha = p.alpha! * (light ? .45 + .55 * clamp((p.lum ?? 0) * 1.5) : 1);
-      c.shadowColor = light ? '#1aa3e0' : '#00d2ff'; c.shadowBlur = ((p.height || 0) > 65 ? 10 : 3) * ratio; c.strokeStyle = light ? '#2aa9dd' : '#3ad9ff'; c.lineWidth = 1.5; c.stroke(p.path!); c.shadowBlur = 0;
+      c.shadowColor = light ? '#5fb0d6' : '#00d2ff'; c.shadowBlur = ((p.height || 0) > 65 ? 10 : 3) * ratio; c.strokeStyle = light ? '#6ab5d8' : '#3ad9ff'; c.lineWidth = 1.5; c.stroke(p.path!); c.shadowBlur = 0;
       c.clip(p.path!);
       // Extend from the wider edge of each slice. The near half of the tunnel has its wide edge at the bottom.
       const n = p.segments!, sw = img.width / n;
