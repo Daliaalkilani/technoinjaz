@@ -41,7 +41,7 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
     const section = sectionRef.current, stage = stageRef.current, canvas = canvasRef.current;
     const pool = poolRef.current, person = personRef.current, intro = introRef.current, hint = hintRef.current;
     if (!section || !stage || !canvas || !pool || !person || !intro || !hint || projects.length === 0) return;
-    const narrow = window.matchMedia('(max-width: 760px)').matches;
+    const narrow = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
     // Covers load in waves: the first two turns (what the visitor sees first) at once, the rest while the
     // browser is idle — 77 requests at once on a phone starve the first paint and make the scroll stutter.
     const FIRST_WAVE = 16, WAVE = 12;
