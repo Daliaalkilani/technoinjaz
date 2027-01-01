@@ -264,7 +264,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     // The visitor stands on the pool: feet at the landing point, scaled with the rings.
     const sx = size / u;
     person.style.transform = 'translate(-50%,-50%) translate(' + (centerX - W / 2) + 'px,' + (feet - size * .5 - H / 2) + 'px) scale(' + sx + ')';
-    person.style.opacity = String(1 - exit);
+    person.style.opacity = String(1 - exit * .5);
     const diameter = mix(.44 * floorScale, .226, tilt) + .38 * near + .34 * exit;
     const poolY = mix(centerY, feet - size * .03, tilt);
     pool.style.transform = 'translate(-50%,-50%) translate(' + (centerX - W / 2) + 'px,' + (poolY - H / 2) + 'px) scale(' + diameter + ',' + diameter * mix(1.55, 1, tilt) + ')';

@@ -331,7 +331,7 @@ html.light .project-orbit-vignette,
   background:
     linear-gradient(var(--bg-main, #f8fafc), transparent 14%),
     radial-gradient(ellipse at center, transparent 42%, rgba(15, 23, 42, 0.05) 72%, rgba(15, 23, 42, 0.12) 100%),
-    linear-gradient(transparent 68%, rgba(248, 250, 252, 0.4) 82%, var(--bg-main, #f8fafc) 100%);
+    linear-gradient(transparent 84%, rgba(248, 250, 252, 0.35) 94%, var(--bg-main, #f8fafc) 100%);
 }
 
 html.light .project-orbit-intro,
