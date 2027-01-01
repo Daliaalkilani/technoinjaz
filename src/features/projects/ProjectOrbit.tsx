@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { createProjectOrbit } from './projectOrbitEngine';
 import './ProjectOrbit.css';
@@ -19,11 +19,10 @@ interface ProjectOrbitProps {
   lang: 'ar' | 'en';
 }
 
-/** Scroll length per helix turn, in `svh` (see --orbit-turns in the CSS) — matches the tuned pace of the original page. */
-
 /**
  * "مدار المشاريع" — a sticky, scroll-driven helix of the project covers on the Projects tab.
  * The covers come from the site (same images as the catalog), the palette from the brand tokens.
+ * Images only: the owner had the title/kicker/button/skip overlay removed — the covers speak for themselves.
  */
 export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
   const router = useRouter();
@@ -73,27 +72,12 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
     };
   }, [projects, router, turns]);
 
-  const labels = useMemo(() => isEn
-    ? { aria: 'Project orbit', kicker: `${projects.length} projects, one flight`, title: 'Project Orbit', begin: 'Scroll to descend', skip: 'Skip to the list' }
-    : { aria: 'مدار المشاريع', kicker: `${projects.length} مشروع بشاشة واحدة`, title: 'مدار المشاريع', begin: 'مرّر للنزول', skip: 'تخطي إلى القائمة' }, [isEn, projects.length]);
-
-  const begin = () => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const section = sectionRef.current;
-    if (!section) return;
-    const top = section.getBoundingClientRect().top + window.scrollY;
-    const y = reduced
-      ? top + section.offsetHeight
-      : Math.min(window.scrollY + window.innerHeight * 0.95, top + section.offsetHeight - window.innerHeight);
-    window.scrollTo({ top: y, behavior: reduced ? 'instant' as ScrollBehavior : 'smooth' });
-  };
-
   return (
     <section
       ref={sectionRef}
       className={`project-orbit ${isEn ? 'project-orbit--ltr' : 'project-orbit--rtl'}`}
       style={{ '--orbit-turns': turns } as React.CSSProperties}
-      aria-label={labels.aria}
+      aria-label={isEn ? 'Project orbit' : 'مدار المشاريع'}
     >
       <div className="project-orbit-stage" ref={stageRef}>
         <div className="project-orbit-pool" ref={poolRef} aria-hidden="true" />
@@ -103,15 +87,8 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
           <img src="/images/orbit/visitor.webp" alt="" width={1024} height={1536} />
         </div>
         <div className="project-orbit-vignette" aria-hidden="true" />
-        <div className="project-orbit-intro" ref={introRef}>
-          <span className="project-orbit-kicker">{labels.kicker}</span>
-          <h2 className="project-orbit-title">{labels.title}</h2>
-          <button type="button" className="project-orbit-begin" onClick={begin}>
-            <span className="project-orbit-mouse" aria-hidden="true" />
-            {labels.begin}
-          </button>
-          <a className="project-orbit-skip" href="#projects-catalog">{labels.skip}</a>
-        </div>
+        {/* No text overlay any more — kept empty because the engine drives its opacity/inert state. */}
+        <div className="project-orbit-intro" ref={introRef} aria-hidden="true" />
         <div className="project-orbit-hint" ref={hintRef} hidden />
       </div>
     </section>

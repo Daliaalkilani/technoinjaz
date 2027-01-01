@@ -2,10 +2,10 @@
  * Palette: brand navy background + cyan/teal rim light (same tokens as the rest of the site). */
 
 .project-orbit {
-  /* One helix turn per 93svh of scroll — the pace the original page was tuned for. */
+  /* One helix turn per 55svh of scroll — a brisker descent than the original (93svh), as the owner asked. */
   --orbit-turns: 10;
   position: relative;
-  height: calc(var(--orbit-turns) * 93svh);
+  height: calc(var(--orbit-turns) * 55svh);
   /* Always dark, like the home hero — the orbit is a cinematic block in both themes. */
   background: var(--bg-dark, #030508);
   direction: ltr; /* the stage is symmetrical; the intro sets its own direction */
@@ -134,7 +134,13 @@ html.light .project-orbit-person::after,
     linear-gradient(transparent 63%, #03050855 74%, #030508e8 98%);
 }
 
+/* The intro overlay (title / kicker / begin button / skip link) was removed on the owner's request —
+   the element stays empty in the DOM for the engine; never render anything in it. */
 .project-orbit-intro {
+  display: none;
+}
+
+.project-orbit-intro--legacy {
   position: absolute;
   inset-inline: 0;
   bottom: 5.3%;
