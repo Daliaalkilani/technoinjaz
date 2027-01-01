@@ -297,8 +297,19 @@ html.light .project-orbit-pool,
   opacity: 0.8;
 }
 
-/* Phones: no blurred layers on the two elements the engine transforms every frame (pool, visitor). */
-@media (max-width: 760px) {
+/* Touch: the visitor is a GPU layer; the engine keeps its layout size close to its on-screen size. */
+@media (pointer: coarse) {
+  .project-orbit-person {
+    will-change: transform;
+  }
+  .project-orbit-person img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Phones and touch: no blurred layers on the two elements the engine transforms every frame (pool, visitor). */
+@media (max-width: 760px), (pointer: coarse) {
   .project-orbit-pool {
     filter: none;
   }

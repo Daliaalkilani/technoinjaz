@@ -51,8 +51,12 @@ const POOL_SHRINK = 4;
 export function createProjectOrbit(o: OrbitOptions): () => void {
   let canvas = o.canvas, pool = o.pool, person = o.person, intro = o.intro, hint = o.hint, section = o.section, stage = o.stage;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  /** Touch devices get the light path whatever their width: a phone in "desktop site" mode is 980px wide. */
+  const touch = matchMedia('(pointer: coarse)').matches;
+  /** Canvas pixels on touch devices: the start value, and the floor the adaptive quality may drop to. */
+  const TOUCH_PIXELS = 1.4e6, MIN_PIXELS = .6e6;
   const TURNS = o.turns ?? Math.max(3, Math.ceil(o.items.length / 8));
-  let W = 0, H = 0, ratio = 1, portrait = false, frame = 0, pos = 0, target = 0, previous = 0, hover: Panel | null = null, panels: Panel[] = [];
+  let W = 0, H = 0, ratio = 1, personLevel = 0, slowFrames = 0, slowTime = 0, portrait = false, frame = 0, pos = 0, target = 0, previous = 0, hover: Panel | null = null, panels: Panel[] = [];
   let mx = 0, my = 0, px = 0, py = 0;
   let gl: WebGLRenderingContext | null = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, depth: false });
   let ctx: CanvasRenderingContext2D | null = null;
@@ -282,7 +286,13 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     const feet = centerY + mix(size * .48, u * (.13 + .185 * near + .10 * exit), tilt);
     // The visitor stands on the pool: feet at the landing point, scaled with the rings.
     const sx = size / u;
-    person.style.transform = 'translate(-50%,-50%) translate(' + (centerX - W / 2) + 'px,' + (feet - size * .5 - H / 2) + 'px) scale(' + sx + ')';
+    // Touch: the figure is its own GPU layer (ProjectOrbit.css), laid out at the power of two just above its
+    // on-screen size. It is redrawn only when that step changes (not every frame) and never shrunk more than 2x,
+    // so it stays sharp when far away.
+    let level = 1;
+    if (touch) while (level > .125 && level / 2 >= sx) level /= 2;
+    if (level !== personLevel) { personLevel = level; person.style.width = u * .633 * level + 'px'; person.style.height = u * level + 'px'; }
+    person.style.transform = 'translate(-50%,-50%) translate(' + (centerX - W / 2) + 'px,' + (feet - size * .5 - H / 2) + 'px) scale(' + sx / level + ')';
     person.style.opacity = String(1 - exit * .5);
     const diameter = mix(.44 * floorScale, .226, tilt) + .38 * near + .34 * exit;
     const poolY = mix(centerY, feet - size * .03, tilt);
@@ -337,8 +347,20 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
   }
 
   function request() { if (!frame) frame = requestAnimationFrame(tick); }
+  /** Touch: when 20 frames in a row average under ~40fps, draw fewer canvas pixels (the browser scales it up). */
+  function adapt(delta: number) {
+    if (!touch || !running) { slowFrames = slowTime = 0; return; }
+    slowTime += delta;
+    if (++slowFrames < 20) return;
+    const slow = slowTime / slowFrames > 25; slowFrames = slowTime = 0;
+    if (!slow || W * H * ratio * ratio <= MIN_PIXELS) return;
+    ratio = max(ratio * .8, Math.sqrt(MIN_PIXELS / (W * H)));
+    canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
+  }
+  let running = false;
   function tick(now: number) {
     frame = 0;
+    adapt(now - previous);
     const delta = previous ? min(50, now - previous) : 16; previous = now;
     const step = 1 - Math.exp(-delta / 58);
     pos += (target - pos) * step; px += (mx - px) * step; py += (my - py) * step;
@@ -346,7 +368,8 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     if (abs(mx - px) < .001) px = mx;
     if (abs(my - py) < .001) py = my;
     render();
-    if (pos !== target || px !== mx || py !== my) request();
+    running = pos !== target || px !== mx || py !== my;
+    if (running) request();
   }
   function onScroll() {
     const top = section.getBoundingClientRect().top + window.scrollY;
@@ -363,11 +386,12 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     if (W === stage.clientWidth && H === stage.clientHeight) { onScroll(); return; }
     W = stage.clientWidth; H = stage.clientHeight; portrait = W / H < .95;
     // Phones: fewer slices and a lower pixel ratio keep the full-viewport redraw within budget.
-    const nextSlices = W < 760 ? 12 : 24;
+    const nextSlices = touch || W < 760 ? 12 : 24;
     if (nextSlices !== slices) { slices = nextSlices; for (const ring of geometry) for (const p of ring) p.mesh = new Float32Array((slices + 1) * 8); }
     ratio = min(devicePixelRatio || 1, portrait ? 1.5 : 2, 2560 / max(W, H));
+    if (touch) ratio = min(ratio, Math.sqrt(TOUCH_PIXELS / (W * H)));
     const u = portrait ? min(H, W * 2.05) : H;
-    person.style.width = u * .633 + 'px'; person.style.height = u + 'px';
+    personLevel = 0; // sized by render()
     pool.style.width = u * (portrait ? 2.46 : 3.17) / POOL_SHRINK + 'px'; pool.style.height = u * 1.61 / POOL_SHRINK + 'px';
     canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
     onScroll(); pos = target;
