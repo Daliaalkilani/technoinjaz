@@ -32,14 +32,15 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const poolRef = useRef<HTMLDivElement>(null);
+  const personRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
   const turns = Math.max(3, Math.ceil(projects.length / 8));
 
   useEffect(() => {
     const section = sectionRef.current, stage = stageRef.current, canvas = canvasRef.current;
-    const pool = poolRef.current, intro = introRef.current, hint = hintRef.current;
-    if (!section || !stage || !canvas || !pool || !intro || !hint || projects.length === 0) return;
+    const pool = poolRef.current, person = personRef.current, intro = introRef.current, hint = hintRef.current;
+    if (!section || !stage || !canvas || !pool || !person || !intro || !hint || projects.length === 0) return;
     const narrow = window.matchMedia('(max-width: 760px)').matches;
     const items = projects.map((p) => {
       const img = new Image();
@@ -49,7 +50,7 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
       return { slug: p.slug, name: p.name, img, href: p.href };
     });
     const destroy = createProjectOrbit({
-      section, stage, canvas, pool, intro, hint, items, turns,
+      section, stage, canvas, pool, person, intro, hint, items, turns,
       onSelect: (item) => router.push(item.href),
     });
     return destroy;
@@ -80,6 +81,10 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
       <div className="project-orbit-stage" ref={stageRef}>
         <div className="project-orbit-pool" ref={poolRef} aria-hidden="true" />
         <canvas className="project-orbit-wall" ref={canvasRef} aria-hidden="true" />
+        <div className="project-orbit-person" ref={personRef} aria-hidden="true">
+          {/* The visitor stands at the centre of the orbit (decorative, from the owner's orbit page) */}
+          <img src="/images/orbit/visitor.webp" alt="" width={1024} height={1536} />
+        </div>
         <div className="project-orbit-vignette" aria-hidden="true" />
         <div className="project-orbit-intro" ref={introRef}>
           <span className="project-orbit-kicker">{labels.kicker}</span>

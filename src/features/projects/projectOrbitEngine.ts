@@ -16,6 +16,7 @@ export interface OrbitOptions {
   stage: HTMLElement;
   canvas: HTMLCanvasElement;
   pool: HTMLElement;
+  person: HTMLElement;
   intro: HTMLElement;
   hint: HTMLElement;
   items: OrbitItem[];
@@ -43,7 +44,7 @@ const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export function createProjectOrbit(o: OrbitOptions): () => void {
-  let canvas = o.canvas, pool = o.pool, intro = o.intro, hint = o.hint, section = o.section, stage = o.stage;
+  let canvas = o.canvas, pool = o.pool, person = o.person, intro = o.intro, hint = o.hint, section = o.section, stage = o.stage;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const TURNS = o.turns ?? Math.max(3, Math.ceil(o.items.length / 8));
   let W = 0, H = 0, ratio = 1, portrait = false, frame = 0, pos = 0, target = 0, previous = 0, hover: Panel | null = null, panels: Panel[] = [];
@@ -228,7 +229,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     const t = pos;
     const reducedView = reduced.matches;
     const exit = reducedView ? 0 : smooth(.9, .99, t);
-    if (t >= .99) { intro.style.opacity = '0'; intro.setAttribute('inert', ''); panels = []; return; }
+    if (t >= .99) { stage.style.opacity = '0'; intro.style.opacity = '0'; intro.setAttribute('inert', ''); panels = []; return; }
     const u = portrait ? min(H, W * 2.05) : H;
     const stretch = portrait ? max(.70, W / u * 1.12) : min(1.52, max(1, W / H * .705));
     const groundY = H * (portrait ? (H < 730 ? .46 : .482) : .458);
@@ -247,6 +248,10 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     const floorScale = .215 + .785 * Math.exp(-.55 * distance);
     const size = u * mix(.315 * floorScale, .226, tilt) + u * (.381 * near + .30 * exit);
     const feet = centerY + mix(size * .48, u * (.13 + .185 * near + .10 * exit), tilt);
+    // The visitor stands on the pool: feet at the landing point, scaled with the rings.
+    const sx = size / u;
+    person.style.transform = 'translate(-50%,-50%) translate(' + (centerX - W / 2) + 'px,' + (feet - size * .5 - H / 2) + 'px) scale(' + sx + ')';
+    person.style.opacity = String(1 - exit);
     const diameter = mix(.44 * floorScale, .226, tilt) + .38 * near + .34 * exit;
     const poolY = mix(centerY, feet - size * .03, tilt);
     pool.style.transform = 'translate(-50%,-50%) translate(' + (centerX - W / 2) + 'px,' + (poolY - H / 2) + 'px) scale(' + diameter + ',' + diameter * mix(1.55, 1, tilt) + ')';
@@ -308,6 +313,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     W = stage.clientWidth; H = stage.clientHeight; ratio = min(devicePixelRatio || 1, 2, 2560 / max(W, H));
     portrait = W / H < .95;
     const u = portrait ? min(H, W * 2.05) : H;
+    person.style.width = u * .633 + 'px'; person.style.height = u + 'px';
     pool.style.width = u * (portrait ? 2.46 : 3.17) + 'px'; pool.style.height = u * 1.61 + 'px';
     canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
     onScroll(); pos = target;
