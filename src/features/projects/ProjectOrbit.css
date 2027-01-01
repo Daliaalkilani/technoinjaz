@@ -1,0 +1,224 @@
+/* "مدار المشاريع" — sticky scroll stage for the project helix (see projectOrbitEngine.ts).
+ * Palette: brand navy background + cyan/teal rim light (same tokens as the rest of the site). */
+
+.project-orbit {
+  /* One helix turn per 93svh of scroll — the pace the original page was tuned for. */
+  --orbit-turns: 10;
+  position: relative;
+  height: calc(var(--orbit-turns) * 93svh);
+  /* Always dark, like the home hero — the orbit is a cinematic block in both themes. */
+  background: var(--bg-dark, #030508);
+  direction: ltr; /* the stage is symmetrical; the intro sets its own direction */
+}
+
+/* The block after the orbit climbs over the orbit's last viewport, like the original page:
+   the rings keep zooming underneath while the content arrives on an opaque page background. */
+.project-orbit-next {
+  position: relative;
+  z-index: 7;
+  margin-top: -100dvh;
+  background: var(--bg-main, #030508);
+}
+
+.project-orbit-next::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 20vh;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--bg-main, #030508));
+}
+
+.project-orbit-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 52%, #0b1f33 0%, #071425 28%, #040a16 62%, #030508 100%);
+}
+
+.project-orbit-wall,
+.project-orbit-vignette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.project-orbit-wall {
+  display: block;
+  z-index: 2;
+}
+
+.project-orbit-pool {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 44%,
+    #c6f4ff 0%, #7fe5ff 9%, #27c6f0 24%, #0f93d6 38%, #0a56a8 53%, #0a2a6696 63%, transparent 73%);
+  filter: blur(3px);
+  will-change: transform;
+}
+
+.project-orbit-vignette {
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 38%, #03050826 65%, #030508a6 100%),
+    linear-gradient(transparent 63%, #03050855 74%, #030508e8 98%);
+}
+
+.project-orbit-intro {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 5.3%;
+  z-index: 4;
+  isolation: isolate; /* keeps the ::before backdrop behind the text, above the tunnel */
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 4px 25px #000;
+  will-change: opacity, transform;
+}
+
+.project-orbit-intro::before {
+  content: "";
+  position: absolute;
+  inset: -38% 0 -40%;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, #030508df, transparent);
+}
+
+.project-orbit-kicker {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #7fe5ff; /* the stage is always dark: never theme-dependent text colours here */
+}
+
+.project-orbit-title {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-readex, 'Readex Pro', sans-serif);
+  font-weight: 700;
+  font-size: clamp(2.25rem, min(5.3vw, 7.3vh), 6rem);
+  line-height: 1.35;
+  color: #fff;
+}
+
+.project-orbit-begin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 1.5vh auto 0;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(10, 14, 26, 0.55);
+  color: #e6f7ff;
+  font: 500 0.95rem/1.4 var(--font-readex, 'Readex Pro', sans-serif);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.project-orbit-begin:hover {
+  background: rgba(14, 40, 60, 0.75);
+}
+
+.project-orbit-begin:focus-visible,
+.project-orbit-skip:focus-visible {
+  outline: 3px solid var(--accent-cyan, #00d2ff);
+  outline-offset: 5px;
+}
+
+.project-orbit-mouse {
+  width: 16px;
+  height: 24px;
+  border: 1.5px solid #a9e8ff;
+  border-radius: 12px;
+  display: grid;
+  justify-items: center;
+}
+
+.project-orbit-mouse::before {
+  content: "";
+  width: 2px;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: #d8f5ff;
+  animation: project-orbit-scroll 1.65s ease-in-out infinite;
+}
+
+@keyframes project-orbit-scroll {
+  65% { transform: translateY(6px); opacity: 0.3; }
+}
+
+.project-orbit-skip {
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: var(--fs-sm, 0.9rem);
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.project-orbit-skip:hover {
+  color: #fff;
+}
+
+.project-orbit-hint {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  padding: 5px 12px;
+  border: 1px solid rgba(0, 210, 255, 0.35);
+  border-radius: 8px;
+  background: rgba(3, 8, 16, 0.86);
+  color: #fff;
+  font-family: var(--font-readex, 'Readex Pro', sans-serif);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  direction: rtl;
+}
+
+/* The intro reads right-to-left in Arabic and left-to-right in English. */
+.project-orbit--rtl .project-orbit-intro,
+.project-orbit--rtl .project-orbit-begin,
+.project-orbit--rtl .project-orbit-hint {
+  direction: rtl;
+}
+
+.project-orbit--ltr .project-orbit-intro,
+.project-orbit--ltr .project-orbit-begin,
+.project-orbit--ltr .project-orbit-hint {
+  direction: ltr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-orbit {
+    height: 100svh;
+  }
+  .project-orbit-mouse::before {
+    animation: none;
+  }
+  .project-orbit-next {
+    margin-top: 0;
+  }
+  .project-orbit-next::before {
+    display: none;
+  }
+}

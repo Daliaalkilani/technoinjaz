@@ -6,6 +6,7 @@ import { getAllProjects, getProjectMeta, getProjectMarkdown, getProjectMarkdownE
 import { renderMarkdown } from '@/lib/markdown';
 import { plainExcerpt } from '@/lib/text';
 import ProjectsHeader from '@/features/projects/ProjectsHeader';
+import { ProjectOrbit, type OrbitProject } from '@/features/projects/ProjectOrbit';
 import { LiveProjectsShowcase } from '@/features/projects/LiveProjectsShowcase';
 import ProjectsCatalogSection from '@/features/projects/ProjectsCatalogSection';
 import ProjectDetailView from '@/features/projects/ProjectDetailView';
@@ -17,6 +18,15 @@ import { JsonLd } from '@/seo/JsonLd';
 import { webPage, itemList, projectWork, breadcrumb, qaSchema } from '@/seo/schemas';
 import { projectLastModified } from '@/lib/content/lastModified';
 import { localizeHtmlLinks, type Lang } from '@/i18n/locale';
+import imageManifest from '../../public/_img/manifest.json';
+
+type ManifestEntry = { base: string; widths: number[] };
+
+/** Responsive variant of a cover for the orbit (falls back to the source file when not optimised). */
+function orbitCover(src: string, width: number): string {
+  const entry = (imageManifest as Record<string, ManifestEntry>)[src.startsWith('/') ? src : `/${src}`];
+  return entry && entry.widths.includes(width) ? `${entry.base}.${width}.webp` : src;
+}
 
 export const projectParams = () => getAllProjects().map((p) => ({ slug: p.slug }));
 
@@ -51,6 +61,13 @@ export function ProjectsRoute({ lang }: { lang: Lang }) {
     name: en ? p.titleEn || p.title : p.title,
     path: `/projects/${p.slug}`
   }));
+  const orbitProjects: OrbitProject[] = projects.map((p) => ({
+    slug: p.slug,
+    name: en ? p.titleEn || p.title : p.title,
+    image: orbitCover(p.image, 960),
+    imageSmall: orbitCover(p.image, 640),
+    href: `${en ? '/en' : ''}/projects/${p.slug}`
+  }));
 
   return (
     <>
@@ -64,7 +81,13 @@ export function ProjectsRoute({ lang }: { lang: Lang }) {
       <div className="tab-page-container tab-page-projects" style={{ padding: 0, maxWidth: '100%' }}>
         {/* 1. Live Projects & Web Systems Showcase at the beginning */}
         <ProjectsHeader />
-        <LiveProjectsShowcase />
+        {/* 1. Project orbit — the scroll-driven helix of the project covers.
+            The next block overlaps the orbit's last viewport (see .project-orbit-next) so the
+            page slides in over the landed rings instead of fading into an empty band. */}
+        <ProjectOrbit projects={orbitProjects} lang={lang} />
+        <div className="project-orbit-next">
+          <LiveProjectsShowcase />
+        </div>
 
         {/* 2. Full Projects & Research Catalog */}
         <ProjectsCatalogSection projects={projects} />
