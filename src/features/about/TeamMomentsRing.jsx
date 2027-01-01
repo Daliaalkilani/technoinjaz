@@ -357,10 +357,10 @@ export default function TeamMomentsRing({ onScrollDown = undefined } = {}) {
       x.fillStyle = glow;
       x.fillRect(0, 0, W, H);
 
-      // النص الرئيسي بخط Readex Pro بحجم أكبر وأوضح
+      // النص الرئيسي بخط Cairo بحجم أكبر وأوضح
       x.save();
       const fontSize = Math.round(168 * K);
-      x.font = `800 ${fontSize}px "Readex Pro", "Segoe UI", system-ui, sans-serif`;
+      x.font = `800 ${fontSize}px "Cairo", "Segoe UI", system-ui, sans-serif`;
       x.textAlign = 'center';
       x.textBaseline = 'middle';
       x.direction = lang === 'ar' ? 'rtl' : 'ltr';
@@ -630,7 +630,7 @@ export default function TeamMomentsRing({ onScrollDown = undefined } = {}) {
     window.addEventListener('resize', resize);
     resize();
 
-    // إعادة رسم النصوص فور اكتمال تحميل خط Readex Pro
+    // إعادة رسم النصوص فور اكتمال تحميل خط Cairo
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (!isMounted) return;

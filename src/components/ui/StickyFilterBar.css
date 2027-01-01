@@ -445,7 +445,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  font-family: var(--font-arabic, 'Readex Pro'), var(--font-readex), sans-serif;
+  font-family: var(--font-arabic, 'Cairo'), var(--font-readex), sans-serif;
 }
 
 .sfb-sheet-backdrop {

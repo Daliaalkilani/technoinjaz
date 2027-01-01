@@ -117,7 +117,7 @@ export function Skiper19({ strokeColor = '#00d2ff', className = '' }) {
         >
           <span
             style={{
-              fontFamily: "'Readex Pro', sans-serif",
+              fontFamily: "'Cairo', sans-serif",
               fontSize: 'clamp(38px, 6vw, 72px)',
               fontWeight: 800,
               color: textColor,
@@ -177,7 +177,7 @@ export function Skiper19({ strokeColor = '#00d2ff', className = '' }) {
         >
           <span
             style={{
-              fontFamily: "'Readex Pro', sans-serif",
+              fontFamily: "'Cairo', sans-serif",
               fontSize: 'clamp(38px, 6vw, 72px)',
               fontWeight: 800,
               color: textColor,

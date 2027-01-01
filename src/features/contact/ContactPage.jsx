@@ -167,7 +167,7 @@ export default function ContactPage({ onBack } = {}) {
                 borderRadius: '8px',
                 color: 'var(--text-main, #ffffff)',
                 cursor: 'pointer',
-                fontFamily: "'Readex Pro', sans-serif",
+                fontFamily: "'Cairo', sans-serif",
                 fontSize: '13px',
                 transition: 'all 0.25s ease'
               }}
@@ -219,7 +219,7 @@ export default function ContactPage({ onBack } = {}) {
                       borderRadius: '8px',
                       color: '#25d366',
                       textDecoration: 'none',
-                      fontFamily: "'Readex Pro', sans-serif",
+                      fontFamily: "'Cairo', sans-serif",
                       fontSize: '12.5px',
                       fontWeight: 600,
                       display: 'inline-flex',
@@ -239,7 +239,7 @@ export default function ContactPage({ onBack } = {}) {
                       borderRadius: '8px',
                       color: 'var(--text-main, #ffffff)',
                       cursor: 'pointer',
-                      fontFamily: "'Readex Pro', sans-serif",
+                      fontFamily: "'Cairo', sans-serif",
                       fontSize: '12.5px'
                     }}
                   >
