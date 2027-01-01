@@ -16,7 +16,7 @@
 .project-orbit-next {
   position: relative;
   z-index: 7;
-  margin-top: -100dvh;
+  margin-top: -100vh; /* same unit as the stage height */
   background: var(--bg-main, #030508);
 }
 
@@ -34,8 +34,9 @@
 .project-orbit-stage {
   position: sticky;
   top: 0;
+  /* 100vh on purpose, not dvh: on phones vh stays the same while the address bar slides in and out. With dvh
+     every slide resized the scene and moved the page under the finger. */
   height: 100vh;
-  height: 100dvh;
   overflow: hidden;
   isolation: isolate;
   background:
@@ -128,7 +129,8 @@ html.light .project-orbit-person::after,
   border-radius: 50%;
   background: radial-gradient(ellipse at 50% 44%,
     #c6f4ff 0%, #7fe5ff 9%, #27c6f0 24%, #0f93d6 38%, #0a56a8 53%, #0a2a6696 63%, transparent 73%);
-  filter: blur(3px);
+  /* Laid out at a quarter of its size (POOL_SHRINK in the engine), so the blur is a quarter of 3px too. */
+  filter: blur(0.75px);
   will-change: transform;
 }
 

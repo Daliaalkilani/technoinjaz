@@ -167,14 +167,19 @@ export default function TeamMomentsRing({ onScrollDown = undefined } = {}) {
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
     }
 
+    let photoBuild = 0;
     function buildPhotoTextures() {
       const front = [];
       const back = [];
       const validImages = loadedImages.filter(Boolean);
       if (validImages.length === 0) return;
 
-      for (let i = 0; i < RING.n; i++) {
-        const img = validImages[i % validImages.length];
+      // One texture per photo (drawTile cycles through them), one per task: building all 12 cards in a single
+      // task froze the scroll on phones.
+      const build = ++photoBuild;
+      const buildNext = () => {
+        if (!isMounted || build !== photoBuild) return;
+        const img = validImages[front.length];
         const c = mkc(TS, TS);
         const x = c.getContext('2d');
 
@@ -222,10 +227,14 @@ export default function TeamMomentsRing({ onScrollDown = undefined } = {}) {
           y.fillRect(0, 0, TS, TS);
         }
         back.push(d);
-      }
-
-      textures = { front, back };
-      scheduleBake();
+        if (front.length < validImages.length) {
+          window.setTimeout(buildNext, 0);
+          return;
+        }
+        textures = { front, back };
+        scheduleBake();
+      };
+      buildNext();
     }
 
     /* ── Pre-baked tiles (performance) ─────────────────────────────────────
@@ -398,8 +407,12 @@ export default function TeamMomentsRing({ onScrollDown = undefined } = {}) {
       const rect = parent ? parent.getBoundingClientRect() : cv.getBoundingClientRect();
       const clientW = rect.width || window.innerWidth;
       const clientH = rect.height || window.innerHeight;
-      W = Math.round(clientW * dpr);
-      H = Math.round(clientH * dpr);
+      const nextW = Math.round(clientW * dpr);
+      const nextH = Math.round(clientH * dpr);
+      // Phones fire resize whenever the address bar slides: same size, nothing to rebuild.
+      if (nextW === W && nextH === H) return;
+      W = nextW;
+      H = nextH;
       cv.width = W;
       cv.height = H;
       const isMobile = clientW < 768;

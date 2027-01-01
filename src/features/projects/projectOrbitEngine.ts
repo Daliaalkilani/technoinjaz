@@ -43,6 +43,11 @@ const clamp = (x: number) => min(1, max(0, x));
 const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/** The glow is laid out this many times smaller and scaled back up by the engine. At full size its layer is about
+ * 5900x3900 device pixels (~90 MB) on a 3x phone, and Chrome on Android painted only its
+ * upper half (the blue circle was cut in a straight line). It is a smooth gradient, so upscaling does not show. */
+const POOL_SHRINK = 4;
+
 export function createProjectOrbit(o: OrbitOptions): () => void {
   let canvas = o.canvas, pool = o.pool, person = o.person, intro = o.intro, hint = o.hint, section = o.section, stage = o.stage;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,6 +60,11 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
   let clear!: () => void;
   // 24 slices per screen on desktop; 12 on phones halves the draw calls (the jank the owner saw on scroll).
   let slices = 24;
+  /** Cover uploads (draw + mipmaps) are the costly part of a scroll frame: at most this many per frame, the rest wait. */
+  const UPLOADS_PER_FRAME = 2;
+  let uploads = 0, deferred = false, warmHandle = 0;
+  /** Uploads one downloaded cover that has no texture yet; false when there is none (WebGL only). */
+  let warmOne: () => boolean = () => false;
   const N = o.items.length;
   /** Follows the site theme (`html.light` / `data-theme`): white ambience in light mode, navy in dark. */
   const isLight = () => {
@@ -137,8 +147,17 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
       g.generateMipmap(g.TEXTURE_2D);
       return tex;
     }
+    const loaded = (p: Panel) => p.item.img.complete && p.item.img.naturalWidth > 0;
+    warmOne = () => {
+      for (const ring of geometry) for (const p of ring) if (!textures[p.id] && loaded(p)) { textures[p.id] = texture(p); return true; }
+      return false;
+    };
     draw = (p) => {
-      const ready = p.item.img.complete && p.item.img.naturalWidth > 0;
+      let ready = loaded(p);
+      if (ready && !textures[p.id]) {
+        if (uploads < UPLOADS_PER_FRAME) uploads++;
+        else { ready = false; deferred = true; }
+      }
       const tex = ready ? (textures[p.id] ?? (textures[p.id] = texture(p))) : blank;
       g.bindTexture(g.TEXTURE_2D, tex);
       g.uniform4f(lightLoc, p.lum ?? 0, p.alpha ?? 0, p.hot ?? 0, min(.024, max(.009, 1.65 / (p.height ?? 1))));
@@ -267,7 +286,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     person.style.opacity = String(1 - exit * .5);
     const diameter = mix(.44 * floorScale, .226, tilt) + .38 * near + .34 * exit;
     const poolY = mix(centerY, feet - size * .03, tilt);
-    pool.style.transform = 'translate(-50%,-50%) translate(' + (centerX - W / 2) + 'px,' + (poolY - H / 2) + 'px) scale(' + diameter + ',' + diameter * mix(1.55, 1, tilt) + ')';
+    pool.style.transform = 'translate(-50%,-50%) translate(' + (centerX - W / 2) + 'px,' + (poolY - H / 2) + 'px) scale(' + diameter * POOL_SHRINK + ',' + diameter * POOL_SHRINK * mix(1.55, 1, tilt) + ')';
     // Only the live layers dissolve while the rings fly past — the stage keeps its own background, so the
     // page never shows through behind the shaft (owner: "the background turns transparent while scrolling").
     stage.style.opacity = '1';
@@ -277,6 +296,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     if (reveal > .92) intro.setAttribute('inert', ''); else intro.removeAttribute('inert');
     intro.style.transform = 'translateY(' + 40 * reveal + 'px)';
     panels = [];
+    uploads = 0; deferred = false;
     clear();
     for (let d = TURNS - 1; d >= 0; d--) {
       const spin = rotation + (-.035 + .105 * d) * tilt + (2.32 + .54 * d) * landing + px * .025;
@@ -305,6 +325,15 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     }
     panels.sort((a, b) => a.z! - b.z!);
     for (const p of panels) draw(p);
+    if (deferred) request();
+  }
+
+  /** Uploads downloaded covers one by one while the browser is idle, so scrolling finds them ready. */
+  const idleApi = window as unknown as { requestIdleCallback?: (cb: () => void) => number; cancelIdleCallback?: (h: number) => void };
+  function warm() {
+    if (warmHandle || !gl) return;
+    const run = () => { warmHandle = 0; if (gl && warmOne()) warm(); };
+    warmHandle = idleApi.requestIdleCallback ? idleApi.requestIdleCallback(run) : window.setTimeout(run, 120);
   }
 
   function request() { if (!frame) frame = requestAnimationFrame(tick); }
@@ -326,6 +355,8 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     request();
   }
   function resize() {
+    // Resizing the canvas clears it: skip it when only the phone's address bar moved (the stage keeps its size).
+    if (W === stage.clientWidth && H === stage.clientHeight) { onScroll(); return; }
     W = stage.clientWidth; H = stage.clientHeight; portrait = W / H < .95;
     // Phones: fewer slices and a lower pixel ratio keep the full-viewport redraw within budget.
     const nextSlices = W < 760 ? 12 : 24;
@@ -333,7 +364,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     ratio = min(devicePixelRatio || 1, portrait ? 1.5 : 2, 2560 / max(W, H));
     const u = portrait ? min(H, W * 2.05) : H;
     person.style.width = u * .633 + 'px'; person.style.height = u + 'px';
-    pool.style.width = u * (portrait ? 2.46 : 3.17) + 'px'; pool.style.height = u * 1.61 + 'px';
+    pool.style.width = u * (portrait ? 2.46 : 3.17) / POOL_SHRINK + 'px'; pool.style.height = u * 1.61 / POOL_SHRINK + 'px';
     canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
     onScroll(); pos = target;
   }
@@ -369,16 +400,18 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     } catch { fallback(); }
   } else fallback();
   bindWall();
-  const loadHooks: Array<[HTMLImageElement, () => void]> = o.items.map(it => [it.img, request]);
+  const loadHooks: Array<[HTMLImageElement, () => void]> = o.items.map(it => [it.img, () => { request(); warm(); }]);
   for (const [img, fn] of loadHooks) img.addEventListener('load', fn);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', resize);
   reduced.addEventListener('change', resize);
   window.addEventListener('pageshow', request);
   resize();
+  warm();
 
   return () => {
     themeObserver.disconnect();
+    if (warmHandle) { if (idleApi.cancelIdleCallback) idleApi.cancelIdleCallback(warmHandle); else window.clearTimeout(warmHandle); }
     if (frame) cancelAnimationFrame(frame);
     for (const [img, fn] of loadHooks) img.removeEventListener('load', fn);
     window.removeEventListener('scroll', onScroll);

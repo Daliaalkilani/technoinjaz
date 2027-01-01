@@ -31,8 +31,8 @@
   top: 0;
   left: 0;
   width: 100%;
+  /* vh, not dvh: constant while the phone's address bar slides in and out (see measure()). */
   height: 100vh;
-  height: 100dvh;
   overflow: hidden;
   background-color: #030508;
   --se-title-size: 3.5rem;

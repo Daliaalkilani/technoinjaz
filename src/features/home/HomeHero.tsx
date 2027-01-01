@@ -78,7 +78,9 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
   useEffect(() => {
     setConfig(getResponsiveConfig(window.innerWidth));
     const handleResize = () => {
-      setConfig(getResponsiveConfig(window.innerWidth));
+      // Phones fire resize whenever the address bar slides: re-render only when the breakpoint changes.
+      const next = getResponsiveConfig(window.innerWidth);
+      setConfig(prev => (prev.startWidth === next.startWidth ? prev : next));
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
