@@ -43,6 +43,11 @@ const clamp = (x: number) => min(1, max(0, x));
 const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/** The glow is laid out this many times smaller and scaled back up by the engine. At full size its layer is about
+ * 5900x3900 device pixels (~90 MB) on a 3x phone, and Chrome on Android painted only its
+ * upper half (the blue circle was cut in a straight line). It is a smooth gradient, so upscaling does not show. */
+const POOL_SHRINK = 4;
+
 export function createProjectOrbit(o: OrbitOptions): () => void {
   let canvas = o.canvas, pool = o.pool, person = o.person, intro = o.intro, hint = o.hint, section = o.section, stage = o.stage;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -267,7 +272,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     person.style.opacity = String(1 - exit * .5);
     const diameter = mix(.44 * floorScale, .226, tilt) + .38 * near + .34 * exit;
     const poolY = mix(centerY, feet - size * .03, tilt);
-    pool.style.transform = 'translate(-50%,-50%) translate(' + (centerX - W / 2) + 'px,' + (poolY - H / 2) + 'px) scale(' + diameter + ',' + diameter * mix(1.55, 1, tilt) + ')';
+    pool.style.transform = 'translate(-50%,-50%) translate(' + (centerX - W / 2) + 'px,' + (poolY - H / 2) + 'px) scale(' + diameter * POOL_SHRINK + ',' + diameter * POOL_SHRINK * mix(1.55, 1, tilt) + ')';
     // Only the live layers dissolve while the rings fly past — the stage keeps its own background, so the
     // page never shows through behind the shaft (owner: "the background turns transparent while scrolling").
     stage.style.opacity = '1';
@@ -333,7 +338,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     ratio = min(devicePixelRatio || 1, portrait ? 1.5 : 2, 2560 / max(W, H));
     const u = portrait ? min(H, W * 2.05) : H;
     person.style.width = u * .633 + 'px'; person.style.height = u + 'px';
-    pool.style.width = u * (portrait ? 2.46 : 3.17) + 'px'; pool.style.height = u * 1.61 + 'px';
+    pool.style.width = u * (portrait ? 2.46 : 3.17) / POOL_SHRINK + 'px'; pool.style.height = u * 1.61 / POOL_SHRINK + 'px';
     canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
     onScroll(); pos = target;
   }

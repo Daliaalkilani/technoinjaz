@@ -128,7 +128,8 @@ html.light .project-orbit-person::after,
   border-radius: 50%;
   background: radial-gradient(ellipse at 50% 44%,
     #c6f4ff 0%, #7fe5ff 9%, #27c6f0 24%, #0f93d6 38%, #0a56a8 53%, #0a2a6696 63%, transparent 73%);
-  filter: blur(3px);
+  /* Laid out at a quarter of its size (POOL_SHRINK in the engine), so the blur is a quarter of 3px too. */
+  filter: blur(0.75px);
   will-change: transform;
 }
 
