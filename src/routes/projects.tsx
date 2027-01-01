@@ -90,7 +90,9 @@ export function ProjectsRoute({ lang }: { lang: Lang }) {
         </div>
 
         {/* 2. Full Projects & Research Catalog */}
-        <ProjectsCatalogSection projects={projects} />
+        <div className="project-orbit-rest">
+          <ProjectsCatalogSection projects={projects} />
+        </div>
       </div>
     </>
   );

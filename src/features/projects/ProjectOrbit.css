@@ -25,10 +25,18 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 100%;
+  bottom: calc(100% - 1px); /* 1px overlap: no hairline of the scene at fractional positions */
   height: 20vh;
   pointer-events: none;
   background: linear-gradient(transparent, var(--bg-main, #030508));
+}
+
+/* The catalog: when the showcase above is shorter than the screen (tall phones, tablets), the catalog starts while
+   the orbit is still pinned behind it, so it needs its own full-width opaque background. No z-index here: it would
+   trap the filter bar and sheet under the site's header and dock. */
+.project-orbit-rest {
+  position: relative;
+  background: var(--bg-main, #030508);
 }
 
 .project-orbit-stage {
