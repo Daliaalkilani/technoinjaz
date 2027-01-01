@@ -268,7 +268,10 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
     const diameter = mix(.44 * floorScale, .226, tilt) + .38 * near + .34 * exit;
     const poolY = mix(centerY, feet - size * .03, tilt);
     pool.style.transform = 'translate(-50%,-50%) translate(' + (centerX - W / 2) + 'px,' + (poolY - H / 2) + 'px) scale(' + diameter + ',' + diameter * mix(1.55, 1, tilt) + ')';
-    stage.style.opacity = String(1 - exit);
+    // Only the live layers dissolve while the rings fly past — the stage keeps its own background, so the
+    // page never shows through behind the shaft (owner: "the background turns transparent while scrolling").
+    stage.style.opacity = '1';
+    canvas.style.opacity = String(1 - exit * .6);
     const reveal = smooth(.004, .059, t);
     intro.style.opacity = String(1 - reveal);
     if (reveal > .92) intro.setAttribute('inert', ''); else intro.removeAttribute('inert');
