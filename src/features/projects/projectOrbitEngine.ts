@@ -95,7 +95,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
         float d=length(max(corner,0.))+min(max(corner.x,corner.y),0.)-r;
         float border=lights.w;
         float gloss=.52+.39*cos(uv.x*4.6-uv.y*2.+.4);
-        vec3 rim=mix(mix(vec3(.02,.22,.30),vec3(.55,.93,1.),gloss),mix(vec3(.14,.36,.46),vec3(.42,.74,.90),gloss),uLight);
+        vec3 rim=mix(mix(vec3(.02,.22,.30),vec3(.55,.93,1.),gloss),mix(vec3(.03,.40,.58),vec3(.0,.72,.95),gloss),uLight);
         float inner=1.-smoothstep(-border,-border*.48,d);
         float edge=1.-smoothstep(-border*.15,border*.2,d);
         vec3 col=texture2D(photo,clamp(uv,0.,1.)).rgb;
@@ -106,7 +106,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
         col=mix(rim*(.74+lights.z*.42),col,inner);
         float glow=exp(-max(0.,d)*34.)*(.49+lights.z*.35);
         float fade=mix(1.,clamp(lights.x*1.7,0.,1.),.5*uLight);  /* light theme: far screens thin out into the sky */
-        gl_FragColor=vec4(mix(mix(vec3(.0,.72,1.),vec3(.36,.68,.88),uLight),col,edge),max(edge,glow)*lights.y*fade);
+        gl_FragColor=vec4(mix(mix(vec3(.0,.72,1.),vec3(.0,.62,.9),uLight),col,edge),max(edge,glow)*lights.y*fade);
       }`);
     g.linkProgram(program);
     if (!g.getProgramParameter(program, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(program) || 'link');
@@ -169,7 +169,7 @@ export function createProjectOrbit(o: OrbitOptions): () => void {
         img.getContext('2d')!.drawImage(original, 0, 0, img.width, img.height); thumbs.set(p.id, img);
       }
       c.save(); c.globalAlpha = p.alpha! * (light ? .45 + .55 * clamp((p.lum ?? 0) * 1.5) : 1);
-      c.shadowColor = light ? '#5fb0d6' : '#00d2ff'; c.shadowBlur = ((p.height || 0) > 65 ? 10 : 3) * ratio; c.strokeStyle = light ? '#6ab5d8' : '#3ad9ff'; c.lineWidth = 1.5; c.stroke(p.path!); c.shadowBlur = 0;
+      c.shadowColor = light ? '#1aa3e0' : '#00d2ff'; c.shadowBlur = ((p.height || 0) > 65 ? 10 : 3) * ratio; c.strokeStyle = light ? '#2aa9dd' : '#3ad9ff'; c.lineWidth = 1.5; c.stroke(p.path!); c.shadowBlur = 0;
       c.clip(p.path!);
       // Extend from the wider edge of each slice. The near half of the tunnel has its wide edge at the bottom.
       const n = p.segments!, sw = img.width / n;

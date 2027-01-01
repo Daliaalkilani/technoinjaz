@@ -34,9 +34,8 @@ export function ProjectOrbit({ projects, lang }: ProjectOrbitProps) {
   const personRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
-  // 7 turns max (4 of flight + the 3 ground rings): the owner found the full 10-turn shaft too deep.
-  // The covers beyond the first 56 still appear in the list right after the orbit.
-  const turns = Math.min(7, Math.max(3, Math.ceil(projects.length / 8)));
+  // Full shaft: one turn per 8 covers (the owner tried a 7-turn cut and asked for the original depth back).
+  const turns = Math.max(3, Math.ceil(projects.length / 8));
 
   useEffect(() => {
     const section = sectionRef.current, stage = stageRef.current, canvas = canvasRef.current;
