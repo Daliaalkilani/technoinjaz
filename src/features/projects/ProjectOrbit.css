@@ -64,6 +64,10 @@
   pointer-events: none;
   transform: translate(-50%, -50%);
   will-change: transform, opacity;
+  /* Unsized until the engine's first layout: otherwise the figure flashes at its intrinsic 1024×1536 on load. */
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
 .project-orbit-person img {
